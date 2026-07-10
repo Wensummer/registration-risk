@@ -1,0 +1,528 @@
+// ============================================
+// Element Plus ConfigProvider 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-config-provider.css
+// ============================================
+
+// ==================== 配置提供者容器 ====================
+
+.el-config-provider {
+  // ==================== 全局命名空间 ====================
+
+  &[data-el-namespace] {
+    // 命名空间样式
+  }
+
+  // ==================== 全局尺寸 ====================
+
+  &--small {
+    --el-component-size: small;
+  }
+
+  &--default {
+    --el-component-size: default;
+  }
+
+  &--large {
+    --el-component-size: large;
+  }
+
+  // ==================== 按钮组 ====================
+
+  .el-button {
+    font-weight: 500;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &--small {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    &--default {
+      padding: 7px 16px;
+      font-size: 14px;
+    }
+
+    &--large {
+      padding: 9px 20px;
+      font-size: 16px;
+    }
+  }
+
+  // ==================== 输入框 ====================
+
+  .el-input {
+    .el-input__wrapper {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+      border-radius: var(--radius);
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+      }
+    }
+
+    .el-input__inner {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 选择器 ====================
+
+  .el-select {
+    .el-select__wrapper {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+      border-radius: var(--radius);
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+      }
+    }
+  }
+
+  // ==================== 日期选择器 ====================
+
+  .el-date-picker {
+    .el-input__wrapper {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+      border-radius: var(--radius);
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+      }
+    }
+  }
+
+  // ==================== 复选框 ====================
+
+  .el-checkbox {
+    .el-checkbox__input {
+      .el-checkbox__inner {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+        border-radius: 2px;
+
+        &:hover {
+          border-color: hsl(var(--primary));
+        }
+      }
+
+      &.is-checked {
+        .el-checkbox__inner {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+
+      &.is-indeterminate {
+        .el-checkbox__inner {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+    }
+
+    .el-checkbox__label {
+      font-size: 14px;
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 单选框 ====================
+
+  .el-radio {
+    .el-radio__input {
+      .el-radio__inner {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+        border-radius: 50%;
+
+        &:hover {
+          border-color: hsl(var(--primary));
+        }
+      }
+
+      &.is-checked {
+        .el-radio__inner {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+    }
+
+    .el-radio__label {
+      font-size: 14px;
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 开关 ====================
+
+  .el-switch {
+    background-color: hsl(var(--background));
+
+    &.is-checked {
+      background-color: hsl(var(--background));
+    }
+
+    .el-switch__core {
+      background-color: hsl(var(--background));
+      border: 1px solid hsl(var(--background));
+      border-radius: 10px;
+    }
+
+    .el-switch__action {
+      background-color: hsl(var(--background));
+      border-radius: 50%;
+    }
+  }
+
+  // ==================== 滑块 ====================
+
+  .el-slider {
+    .el-slider__runway {
+      background-color: hsl(var(--background));
+      border-radius: calc(var(--radius) / 2);
+    }
+
+    .el-slider__bar {
+      background-color: hsl(var(--background) / 100%);
+      border-radius: calc(var(--radius) / 2);
+    }
+
+    .el-slider__button {
+      background-color: hsl(var(--background) / 100%);
+      border-color: hsl(var(--border) / 100%);
+      border-radius: 50%;
+    }
+
+    .el-slider__stop {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: 50%;
+    }
+  }
+
+  // ==================== 时间选择器 ====================
+
+  .el-time-picker {
+    .el-input__wrapper {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+      border-radius: var(--radius);
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+      }
+    }
+  }
+
+  // ==================== 时间轴 ====================
+
+  .el-timeline {
+    .el-timeline-item__node {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: 50%;
+    }
+
+    .el-timeline-item__tail {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 分割线 ====================
+
+  .el-divider {
+    background-color: hsl(var(--background));
+    border-top: 1px solid hsl(var(--background));
+
+    .el-divider__text {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 链接 ====================
+
+  .el-link {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+    }
+  }
+
+  // ==================== 标签 ====================
+
+  .el-tag {
+    height: 28px;
+    padding: 4px 10px;
+    font-size: 12px;
+    line-height: 20px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) / 2);
+
+    &--primary {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--primary) / 20%);
+    }
+
+    &--success {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--success) / 10%);
+      border-color: hsl(var(--success) / 20%);
+    }
+
+    &--warning {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--warning) / 10%);
+      border-color: hsl(var(--warning) / 20%);
+    }
+
+    &--danger {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--destructive) / 10%);
+      border-color: hsl(var(--destructive) / 20%);
+    }
+
+    &--info {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--info) / 10%);
+      border-color: hsl(var(--info) / 20%);
+    }
+  }
+
+  // ==================== 徽章 ====================
+
+  .el-badge {
+    .el-badge__content {
+      height: 18px;
+      padding: 0 6px;
+      font-size: 12px;
+      line-height: 18px;
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: 10px;
+
+      &.is-primary {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &.is-success {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--success));
+      }
+
+      &.is-warning {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--warning));
+      }
+
+      &.is-info {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+    }
+  }
+
+  // ==================== 头像 ====================
+
+  .el-avatar {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-radius: 50%;
+
+    &--circle {
+      border-radius: 50%;
+    }
+
+    &--square {
+      border-radius: var(--radius);
+    }
+  }
+
+  // ==================== 进度条 ====================
+
+  .el-progress {
+    .el-progress__bar {
+      background-color: hsl(var(--background));
+      border-radius: 10px;
+
+      .el-progress__bar__outer {
+        background-color: hsl(var(--background));
+        border-radius: 10px;
+      }
+
+      .el-progress__bar__inner {
+        background-color: hsl(var(--background));
+        border-radius: 10px;
+
+        &.is-success {
+          background-color: hsl(var(--background));
+        }
+
+        &.is-warning {
+          background-color: hsl(var(--background));
+        }
+
+        &.is-exception {
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+
+    .el-progress__text {
+      font-size: 14px;
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 面包屑 ====================
+
+  .el-breadcrumb {
+    font-size: 14px;
+    line-height: 22px;
+
+    .el-breadcrumb__item {
+      .el-breadcrumb__inner {
+        color: hsl(var(--foreground));
+
+        &:hover {
+          color: hsl(var(--foreground));
+        }
+
+        &.is-link {
+          color: hsl(var(--foreground));
+          cursor: pointer;
+
+          &:hover {
+            color: hsl(var(--foreground));
+          }
+        }
+      }
+
+      &:last-child {
+        .el-breadcrumb__inner {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          cursor: default;
+
+          &:hover {
+            color: hsl(var(--foreground));
+          }
+        }
+      }
+
+      .el-breadcrumb__separator {
+        margin: 0 8px;
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
+// ==================== RTL 支持 ====================
+
+.el-config-provider[dir='rtl'] {
+  direction: rtl;
+
+  .el-breadcrumb__separator {
+    transform: scaleX(-1);
+  }
+}
+
+// ==================== 暗色模式 ====================
+
+.el-config-provider.is-dark {
+  --el-bg-color: hsl(var(--foreground));
+  --el-text-color: hsl(var(--foreground));
+  --el-text-color-primary: hsl(var(--foreground));
+  --el-text-color-regular: hsl(var(--foreground));
+  --el-text-color-secondary: hsl(var(--foreground));
+  --el-text-color-placeholder: hsl(var(--foreground));
+  --el-border-color: hsl(var(--foreground));
+  --el-border-color-light: hsl(var(--foreground));
+  --el-border-color-lighter: hsl(var(--foreground));
+  --el-border-color-extra-light: hsl(var(--foreground));
+  --el-border-color-dark: hsl(var(--foreground));
+  --el-border-color-darker: hsl(var(--foreground));
+  --el-fill-color: hsl(var(--foreground));
+  --el-fill-color-light: hsl(var(--foreground));
+  --el-fill-color-lighter: hsl(var(--foreground));
+  --el-fill-color-extra-light: hsl(var(--foreground));
+  --el-fill-color-dark: hsl(var(--foreground));
+  --el-fill-color-darker: hsl(var(--foreground));
+  --el-fill-color-blank: hsl(var(--foreground));
+}
+
+// ==================== 空状态 ====================
+
+.el-empty {
+  padding: 32px 16px;
+  text-align: center;
+
+  .el-empty__image {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 16px;
+  }
+
+  .el-empty__description {
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 结果页面 ====================
+
+.el-result {
+  padding: 32px 16px;
+  text-align: center;
+
+  .el-result__title {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}

@@ -1,0 +1,219 @@
+// ============================================
+// Element Plus Progress 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-progress.css
+// ============================================
+
+.el-progress {
+  // ==================== 进度条容器 ====================
+
+  .el-progress-bar__outer {
+    height: 6px;
+    overflow: hidden;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+  }
+
+  // ==================== 进度条内容 ====================
+
+  .el-progress-bar__inner {
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+    transition: width 0.3s ease;
+
+    // 条纹动画
+    &.el-progress-bar__inner--striped {
+      background-image: linear-gradient(
+        45deg,
+        hsl(var(--primary)) 25%,
+        transparent 25%,
+        transparent 50%,
+        hsl(var(--primary)) 50%,
+        hsl(var(--primary)) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 20px 20px;
+      animation: progress-stripes 1s linear infinite;
+    }
+  }
+
+  // ==================== 进度条文字 ====================
+
+  .el-progress__text {
+    margin-left: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 进度条类型 ====================
+
+  // 成功进度条
+  &.el-progress--success {
+    .el-progress-bar__inner {
+      background-color: hsl(var(--background));
+    }
+
+    .el-progress__text {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // 警告进度条
+  &.el-progress--warning {
+    .el-progress-bar__inner {
+      background-color: hsl(var(--background));
+    }
+
+    .el-progress__text {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // 异常进度条
+  &.el-progress--exception {
+    .el-progress-bar__inner {
+      background-color: hsl(var(--background));
+    }
+
+    .el-progress__text {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 进度条位置 ====================
+
+  // 环形进度条
+  &.el-progress--circle {
+    display: inline-block;
+
+    .el-progress-circle__track {
+      stroke: hsl(var(--foreground));
+    }
+
+    .el-progress-circle__path {
+      stroke: hsl(var(--foreground));
+      transition: stroke-dashoffset 0.3s ease;
+    }
+
+    .el-progress-circle__text {
+      font-size: 14px;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+    }
+
+    &.el-progress--success {
+      .el-progress-circle__path {
+        stroke: hsl(var(--foreground));
+      }
+
+      .el-progress-circle__text {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    &.el-progress--warning {
+      .el-progress-circle__path {
+        stroke: hsl(var(--foreground));
+      }
+
+      .el-progress-circle__text {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    &.el-progress--exception {
+      .el-progress-circle__path {
+        stroke: hsl(var(--foreground));
+      }
+
+      .el-progress-circle__text {
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+
+  // 仪表盘进度条
+  &.el-progress--dashboard {
+    .el-progress-circle__path {
+      stroke: hsl(var(--foreground));
+    }
+
+    .el-progress-circle__text {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 进度条尺寸 ====================
+
+  // 小号进度条
+  &--small {
+    .el-progress-bar__outer {
+      height: 4px;
+    }
+
+    .el-progress__text {
+      font-size: 12px;
+    }
+  }
+
+  // 大号进度条
+  &--large {
+    .el-progress-bar__outer {
+      height: 8px;
+    }
+
+    .el-progress__text {
+      font-size: 16px;
+    }
+  }
+
+  // ==================== 线性进度条 ====================
+
+  &.el-progress--line {
+    .el-progress__text {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    &.el-progress--text-inside {
+      .el-progress-bar__outer {
+        padding-right: 0;
+        margin-right: 0;
+      }
+
+      .el-progress__text {
+        position: static;
+        margin-left: 12px;
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
+// ==================== 仪表盘进度条 ====================
+
+.el-progress-dashboard {
+  .el-progress-circle__r {
+    stroke: hsl(var(--foreground));
+  }
+
+  .el-progress-circle__underlay {
+    stroke: hsl(var(--foreground));
+  }
+}
+
+// ==================== 条纹动画 ====================
+
+@keyframes progress-stripes {
+  from {
+    background-position: 20px 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}

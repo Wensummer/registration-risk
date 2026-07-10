@@ -1,0 +1,277 @@
+// ============================================
+// Element Plus Collapse 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-collapse.css
+// ============================================
+
+// ==================== 折叠面板容器 ====================
+
+.el-collapse {
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+
+  // ==================== 手风琴模式 ====================
+
+  &.is-accordion {
+    .el-collapse-item {
+      &:not(.is-active) {
+        .el-collapse-item__header {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 折叠面板项 ====================
+
+.el-collapse-item {
+  border-bottom: 1px solid hsl(var(--foreground));
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  // ==================== 折叠面板头部 ====================
+
+  .el-collapse-item__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    background-color: hsl(var(--background));
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    // ==================== 折叠图标 ====================
+
+    .el-collapse-item__arrow {
+      margin-left: 8px;
+      font-size: 14px;
+      color: hsl(var(--foreground));
+      transition: transform 0.3s;
+    }
+
+    // =================── 激活状态 ====================
+
+    &.is-active {
+      color: hsl(var(--foreground));
+
+      .el-collapse-item__arrow {
+        color: hsl(var(--foreground));
+        transform: rotate(90deg);
+      }
+    }
+
+    // ==================== 禁用状态 ====================
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+
+      &:hover {
+        color: hsl(var(--foreground-disabled));
+        background-color: hsl(var(--background));
+      }
+
+      .el-collapse-item__arrow {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+  }
+
+  // ==================== 折叠面板内容包装 ====================
+
+  .el-collapse-item__wrap {
+    overflow: hidden;
+    background-color: hsl(var(--background));
+    border-bottom: 1px solid hsl(var(--background));
+    transition: height 0.3s ease-in-out;
+    will-change: height;
+
+    &.is-will-transition {
+      transition: height 0.3s ease-in-out;
+    }
+  }
+
+  // ==================== 折叠面板内容 ====================
+
+  .el-collapse-item__content {
+    padding: 16px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 尺寸变体 ====================
+
+.el-collapse--small {
+  .el-collapse-item__header {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .el-collapse-item__content {
+    padding: 12px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .el-collapse-item__arrow {
+    font-size: 12px;
+  }
+}
+
+.el-collapse--large {
+  .el-collapse-item__header {
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+
+  .el-collapse-item__content {
+    padding: 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .el-collapse-item__arrow {
+    font-size: 16px;
+  }
+}
+
+// ==================== 边框变体 ====================
+
+.el-collapse--border {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+
+  .el-collapse-item {
+    border-bottom: 1px solid hsl(var(--foreground));
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.el-collapse--no-border {
+  border: none;
+
+  .el-collapse-item {
+    border-bottom: none;
+
+    .el-collapse-item__wrap {
+      border-bottom: none;
+    }
+  }
+}
+
+// ==================== 自定义图标 ====================
+
+.el-collapse-item__header {
+  .el-collapse-item__arrow {
+    &.is-custom-icon {
+      .el-icon {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// ==================== 左侧图标 / 隐藏图标 ====================
+
+.el-collapse-item__header {
+  &.is-left-icon {
+    .el-collapse-item__arrow {
+      margin-right: 8px;
+      margin-left: 0;
+    }
+  }
+
+  &.is-hide-icon {
+    .el-collapse-item__arrow {
+      display: none;
+    }
+  }
+}
+
+// =================── 内容背景色 ====================
+
+.el-collapse-item__content {
+  background-color: hsl(var(--background));
+}
+
+// ==================== 过渡动画 ====================
+
+.el-collapse-item__wrap {
+  &.is-transitioning {
+    transition: height 0.3s ease-in-out;
+  }
+}
+
+// ==================== 卡片样式 ====================
+
+.el-collapse--card {
+  border: none;
+
+  .el-collapse-item {
+    margin-bottom: 8px;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .el-collapse-item__header {
+      background-color: hsl(var(--background));
+      border-bottom: 1px solid hsl(var(--background));
+    }
+
+    .el-collapse-item__wrap {
+      border-bottom: none;
+    }
+  }
+}
+
+// ==================== 幽灵模式 ====================
+
+.el-collapse--ghost {
+  background-color: transparent;
+  border: none;
+
+  .el-collapse-item {
+    border-bottom: none;
+
+    .el-collapse-item__header {
+      background-color: transparent;
+      border-bottom: 1px solid hsl(var(--background));
+
+      &:hover {
+        background-color: hsl(var(--accent) / 50%);
+      }
+    }
+
+    .el-collapse-item__wrap {
+      background-color: transparent;
+      border-bottom: none;
+    }
+
+    .el-collapse-item__content {
+      background-color: transparent;
+    }
+  }
+}

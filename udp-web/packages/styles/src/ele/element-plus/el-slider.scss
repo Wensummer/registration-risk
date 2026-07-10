@@ -1,0 +1,252 @@
+// ============================================
+// Element Plus Slider 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-slider.css
+// ============================================
+
+// ==================== 滑块组件 ====================
+
+.el-slider {
+  // ==================== 滑块轨道 ====================
+
+  .el-slider__runway {
+    height: 6px;
+    background-color: hsl(var(--background));
+    border-radius: calc(var(--radius) / 2);
+
+    &.is-disabled {
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+    }
+
+    &.show-stops {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 滑块进度条 ====================
+
+  .el-slider__bar {
+    height: 6px;
+
+    &.el-slider__bar {
+      background-color: hsl(var(--background));
+      border-radius: calc(var(--radius) / 2);
+    }
+
+    &::after {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 滑块按钮 ====================
+
+  .el-slider__button-wrapper {
+    width: 36px;
+    height: 36px;
+
+    .el-slider__button {
+      width: 16px;
+      height: 16px;
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+      transition: all 0.2s;
+
+      &:hover {
+        box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+        transform: scale(1.1);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+  }
+
+  // ==================== 停止点 ====================
+
+  .el-slider__stop {
+    width: 8px;
+    height: 8px;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 输入框 ====================
+
+  .el-slider__input {
+    .el-input__wrapper {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: var(--radius);
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+      }
+    }
+
+    .el-input__inner {
+      color: hsl(var(--foreground));
+      text-align: center;
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-slider__bar {
+      background-color: hsl(var(--input-background));
+
+      &::after {
+        background-color: hsl(var(--background));
+      }
+    }
+
+    .el-slider__button-wrapper {
+      cursor: not-allowed;
+
+      .el-slider__button {
+        border-color: hsl(var(--border));
+      }
+    }
+
+    .el-slider__stop {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+
+  // ==================== 垂直滑块 ====================
+
+  &.el-slider--vertical {
+    .el-slider__runway {
+      width: 6px;
+      height: 100%;
+    }
+
+    .el-slider__bar {
+      width: 6px;
+    }
+
+    .el-slider__button-wrapper {
+      width: 36px;
+      height: 36px;
+
+      .el-slider__button {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    .el-slider__stop {
+      width: 8px;
+      height: 8px;
+    }
+  }
+}
+
+// ==================== 带输入框的滑块 ====================
+
+.el-input-number {
+  width: 160px;
+
+  .el-input__wrapper {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--primary));
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-focus {
+      border-color: hsl(var(--primary));
+      box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+    }
+  }
+
+  .el-input__inner {
+    color: hsl(var(--foreground));
+    text-align: center;
+  }
+
+  .el-input-number__decrease,
+  .el-input-number__increase {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:disabled {
+      color: hsl(var(--foreground-disabled));
+    }
+  }
+}
+
+// ==================== 滑块尺寸变体 ====================
+
+.el-slider--small {
+  .el-slider__runway {
+    height: 4px;
+  }
+
+  .el-slider__bar {
+    height: 4px;
+  }
+
+  .el-slider__button-wrapper {
+    width: 28px;
+    height: 28px;
+
+    .el-slider__button {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .el-slider__stop {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+.el-slider--large {
+  .el-slider__runway {
+    height: 8px;
+  }
+
+  .el-slider__bar {
+    height: 8px;
+  }
+
+  .el-slider__button-wrapper {
+    width: 40px;
+    height: 40px;
+
+    .el-slider__button {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .el-slider__stop {
+    width: 10px;
+    height: 10px;
+  }
+}

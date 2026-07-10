@@ -1,0 +1,17 @@
+// ============================================
+// Element Plus InputNumber 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-input-number.css
+// ============================================
+
+// ==================== 计数器 ====================
+
+.el-input-tag {
+  &.el-input-tag--small {
+    .el-input-tag__inner .el-tag {
+      .el-tag__content {
+        line-height: 20px;
+      }
+    }
+  }
+}

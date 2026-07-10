@@ -1,0 +1,359 @@
+// ============================================
+// Element Plus Tree 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-tree.css
+// ============================================
+
+
+// ==================== 树容器 ====================
+
+.el-tree {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 14px;
+  line-height: 22px;
+
+  // ==================== 树节点 ====================
+
+  .el-tree-node {
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+
+    // ==================== 节点内容 ====================
+
+    .el-tree-node__content {
+      color: hsl(var(--foreground));
+      font-size: 14px;
+      line-height: 22px;
+      padding: 6px 8px;
+      border-radius: calc(var(--radius) / 2);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+
+      // ==================== 展开/折叠图标 ====================
+
+      .el-tree-node__expand-icon {
+        color: hsl(var(--foreground-secondary));
+        font-size: 14px;
+        transition: transform 0.3s;
+        margin-right: 8px;
+
+        &.is-leaf {
+          color: transparent;
+          cursor: default;
+        }
+
+        &.expanded {
+          transform: rotate(90deg);
+        }
+
+        &.is-hidden {
+          visibility: hidden;
+        }
+      }
+
+      // ==================== 节点标签 ====================
+
+      .el-tree-node__label {
+        font-size: 14px;
+        line-height: 22px;
+        flex: 1;
+      }
+
+      // ==================== 节点前缀 ====================
+
+      .el-tree-node__prefix {
+        margin-right: 8px;
+      }
+
+      // ==================== 节点后缀 ====================
+
+      .el-tree-node__suffix {
+        margin-left: 8px;
+      }
+    }
+
+    // ==================== 选中状态 ====================
+
+    &.is-current {
+      > .el-tree-node__content {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--primary) / 0.1);
+        font-weight: 500;
+      }
+    }
+
+    // ==================== 禁用状态 ====================
+
+    &.is-disabled {
+      > .el-tree-node__content {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+    }
+
+    // ==================== 子节点 ====================
+
+    .el-tree-node__children {
+      background-color: transparent;
+      overflow: hidden;
+    }
+  }
+
+  // ==================== 虚线连接 ====================
+
+  &.is-tree-line {
+    .el-tree-node {
+      position: relative;
+
+      &:before {
+        content: '';
+        position: absolute;
+        left: 14px;
+        top: 0;
+        bottom: 0;
+        border-left: 1px dashed hsl(var(--foreground));
+      }
+
+      &:last-child:before {
+        height: 18px;
+      }
+    }
+
+    .el-tree-node__children {
+      .el-tree-node {
+        &:before {
+          left: 14px;
+        }
+
+        .el-tree-node__content {
+          &:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 14px;
+            border-top: 1px dashed hsl(var(--foreground));
+          }
+        }
+      }
+    }
+  }
+
+  // ==================== 空状态 ====================
+
+  .el-tree__empty-block {
+    color: hsl(var(--foreground));
+    font-size: 14px;
+    line-height: 22px;
+    text-align: center;
+    padding: 32px 16px;
+  }
+
+  // ==================== 拖拽状态 ====================
+
+  .el-tree-node.is-dropable {
+    > .el-tree-node__content {
+      background-color: hsl(var(--primary) / 0.1);
+      border: 1px dashed hsl(var(--background));
+    }
+  }
+
+  .el-tree-node__content.is-dragging {
+    opacity: 0.5;
+  }
+
+  // ==================== 复选框模式 ====================
+
+  .el-checkbox {
+    margin-right: 8px;
+
+    .el-checkbox__input {
+      .el-checkbox__inner {
+        border-color: hsl(var(--border));
+        background-color: hsl(var(--background));
+        border-radius: 2px;
+
+        &:hover {
+          border-color: hsl(var(--primary));
+        }
+      }
+
+      &.is-checked {
+        .el-checkbox__inner {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+
+      &.is-indeterminate {
+        .el-checkbox__inner {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+
+      &.is-disabled {
+        .el-checkbox__inner {
+          background-color: hsl(var(--input-background));
+          border-color: hsl(var(--border-disabled));
+        }
+      }
+    }
+
+    .el-checkbox__label {
+      color: hsl(var(--foreground));
+      font-size: 14px;
+    }
+  }
+}
+
+// ==================== 高亮文本 ====================
+
+.el-tree-node__label {
+  .el-tree-node__label-highlight {
+    color: hsl(var(--foreground));
+    font-weight: 500;
+  }
+}
+
+// ==================== 自定义节点样式 ====================
+
+.el-tree .el-tree-node__content .custom-tree-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  padding-right: 8px;
+}
+
+// ==================== 节点操作按钮 ====================
+
+.el-tree-node__content {
+  .el-tree-node__operation {
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    .el-button {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+  }
+
+  &:hover .el-tree-node__operation {
+    opacity: 1;
+  }
+}
+}
+
+// ==================== 尺寸变体 ====================
+
+.el-tree--small {
+  font-size: 12px;
+  line-height: 20px;
+
+  .el-tree-node__content {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+
+  .el-tree-node__expand-icon {
+    font-size: 12px;
+  }
+
+  .el-tree-node__label {
+    font-size: 12px;
+  }
+}
+
+.el-tree--large {
+  font-size: 16px;
+  line-height: 24px;
+
+  .el-tree-node__content {
+    font-size: 16px;
+    padding: 8px 10px;
+  }
+
+  .el-tree-node__expand-icon {
+    font-size: 16px;
+  }
+
+  .el-tree-node__label {
+    font-size: 16px;
+  }
+}
+
+// ==================== 仅高亮当前节点 ====================
+
+.el-tree--highlight-current {
+  .el-tree-node.is-current {
+    > .el-tree-node__content {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--primary) / 0.1);
+      font-weight: 500;
+    }
+  }
+}
+
+// ==================== 自动展开父节点 ====================
+
+.el-tree.is-auto-expand-parent {
+  .el-tree-node.is-expanded {
+    > .el-tree-node__children {
+      display: block;
+    }
+  }
+}
+
+// ==================== 可拖拽 ====================
+
+.el-tree.is-dragging {
+  .el-tree-node__content {
+    cursor: move;
+  }
+
+  .el-tree-node.is-drop-inner {
+    > .el-tree-node__content {
+      background-color: hsl(var(--primary) / 0.2);
+    }
+  }
+}
+
+// ==================== 加载状态 ====================
+
+.el-tree-node__loading-icon {
+  color: hsl(var(--foreground-secondary));
+  margin-right: 8px;
+  animation: rotating 1s linear infinite;
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 过滤节点样式 ====================
+
+.el-tree-node.is-filtered {
+  > .el-tree-node__content {
+    color: hsl(var(--foreground));
+  }
+}

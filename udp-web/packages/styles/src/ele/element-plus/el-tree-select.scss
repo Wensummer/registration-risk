@@ -1,0 +1,345 @@
+// ============================================
+// Element Plus TreeSelect 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-tree-select.css
+// ============================================
+
+// ==================== 树选择器 ====================
+
+.el-tree-select {
+  // ==================== 选择器输入框 ====================
+
+  .el-input__wrapper {
+    cursor: pointer;
+    background-color: hsl(var(--input-background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-focus {
+      border-color: hsl(var(--primary));
+      box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+    }
+  }
+
+  .el-input__inner {
+    color: hsl(var(--foreground));
+    cursor: pointer;
+
+    &::placeholder {
+      color: hsl(var(--foreground-placeholder));
+    }
+  }
+
+  // ==================== 后缀图标 ====================
+
+  .el-input__suffix {
+    color: hsl(var(--foreground-secondary));
+
+    .el-icon {
+      font-size: 14px;
+      transition: transform 0.3s;
+    }
+  }
+
+  &.is-active {
+    .el-input__suffix .el-icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  // ==================== 清除按钮 ====================
+
+  .el-input__clear {
+    font-size: 14px;
+    color: hsl(var(--foreground-secondary));
+    transition: color 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-input__wrapper {
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+    }
+
+    .el-input__inner {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 多选标签 ====================
+
+  .el-select__tags {
+    .el-tag {
+      height: 24px;
+      padding: 2px 8px;
+      font-size: 12px;
+      line-height: 20px;
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--primary) / 20%);
+      border-radius: calc(var(--radius) / 2);
+
+      .el-tag__close {
+        color: hsl(var(--foreground));
+
+        &:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--primary) / 20%);
+        }
+      }
+    }
+  }
+}
+
+// ==================== 树选择下拉面板 ====================
+
+.el-select-dropdown__wrap {
+  padding: 4px;
+  background-color: hsl(var(--input-background));
+  border: 1px solid hsl(var(--foreground));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+  // ==================== 树容器 ====================
+
+  .el-tree {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+
+    // ==================== 树节点 ====================
+
+    .el-tree-node {
+      .el-tree-node__content {
+        padding: 6px 8px;
+        font-size: 14px;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+        cursor: pointer;
+        border-radius: calc(var(--radius) / 2);
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: hsl(var(--input-background));
+        }
+      }
+
+      // ==================== 选中状态 ====================
+
+      &.is-current {
+        > .el-tree-node__content {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--primary) / 10%);
+        }
+      }
+
+      // ==================== 禁用状态 ====================
+
+      &.is-disabled {
+        > .el-tree-node__content {
+          color: hsl(var(--foreground-disabled));
+          cursor: not-allowed;
+
+          &:hover {
+            background-color: transparent;
+          }
+        }
+      }
+
+      // ==================== 展开/折叠图标 ====================
+
+      .el-tree-node__expand-icon {
+        font-size: 14px;
+        color: hsl(var(--foreground-secondary));
+        transition: transform 0.3s;
+
+        &.is-leaf {
+          color: transparent;
+          cursor: default;
+        }
+
+        &.expanded {
+          transform: rotate(90deg);
+        }
+      }
+
+      // ==================== 节点标签 ====================
+
+      .el-tree-node__label {
+        font-size: 14px;
+        line-height: 22px;
+      }
+
+      // =================── 复选框 ====================
+
+      .el-checkbox {
+        .el-checkbox__input {
+          .el-checkbox__inner {
+            background-color: hsl(var(--input-background));
+            border-color: hsl(var(--border));
+            border-radius: 2px;
+
+            &:hover {
+              border-color: hsl(var(--primary));
+            }
+          }
+
+          &.is-checked {
+            .el-checkbox__inner {
+              background-color: hsl(var(--input-background));
+              border-color: hsl(var(--border));
+            }
+          }
+
+          &.is-indeterminate {
+            .el-checkbox__inner {
+              background-color: hsl(var(--input-background));
+              border-color: hsl(var(--border));
+            }
+          }
+
+          &.is-disabled {
+            .el-checkbox__inner {
+              background-color: hsl(var(--input-background));
+              border-color: hsl(var(--border-disabled));
+            }
+          }
+        }
+
+        .el-checkbox__label {
+          font-size: 14px;
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+
+    // ==================== 虚线连接 ====================
+
+    .el-tree-node__children {
+      .el-tree-node {
+        position: relative;
+
+        &::before {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 14px;
+          content: '';
+          border-left: 1px dashed hsl(var(--foreground));
+        }
+      }
+    }
+  }
+}
+
+// ==================== 空状态 ====================
+
+.el-tree-select__empty-text {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  text-align: center;
+}
+
+// ==================== 前缀插槽 ====================
+
+.el-select__prefix {
+  margin-right: 8px;
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-select__suffix {
+  color: hsl(var(--foreground-secondary));
+}
+
+// =================── 尺寸变体 ====================
+
+.el-tree-select--small {
+  .el-input__inner {
+    font-size: 12px;
+  }
+
+  .el-tree .el-tree-node__content {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+}
+
+.el-tree-select--large {
+  .el-input__inner {
+    font-size: 16px;
+  }
+
+  .el-tree .el-tree-node__content {
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+}
+
+// ==================== 可筛选状态 ====================
+
+.el-tree-select.is-filterable {
+  .el-select-dropdown__wrap {
+    padding-top: 8px;
+
+    // ==================== 搜索输入框 ====================
+
+    .el-select__input-wrapper {
+      padding: 0 8px 8px;
+
+      .el-input__wrapper {
+        background-color: hsl(var(--input-background));
+        border-color: hsl(var(--border));
+        border-radius: var(--radius);
+
+        &:hover {
+          border-color: hsl(var(--primary));
+        }
+
+        &.is-focus {
+          border-color: hsl(var(--primary));
+          box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+        }
+      }
+
+      .el-input__inner {
+        color: hsl(var(--foreground-placeholder));
+
+        &::placeholder {
+          color: hsl(var(--foreground-placeholder));
+        }
+      }
+    }
+  }
+}
+
+// =================── 自定义节点样式 ====================
+
+.el-tree .el-tree-node__content .el-tree-node__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.el-tree .el-tree-node__content .custom-tree-node {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 8px;
+  font-size: 14px;
+}

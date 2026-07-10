@@ -1,0 +1,139 @@
+// ============================================
+// Element Plus Descriptions 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-descriptions.css
+// ============================================
+
+// ==================== 描述列表容器 ====================
+
+.el-descriptions {
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+
+  // ==================== 描述列表项 ====================
+
+  .el-descriptions__header {
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 描述列表体 ====================
+
+  .el-descriptions__body {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+
+    .el-descriptions__table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .el-descriptions__cell {
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      border-color: hsl(var(--border));
+
+      &.is-bordered-label {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+      }
+
+      .el-descriptions__label {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+      }
+
+      .el-descriptions__content {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    .el-descriptions__label {
+      font-weight: 500;
+      color: hsl(var(--foreground));
+    }
+
+    .el-descriptions__content {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 边框样式 ====================
+
+  &.el-descriptions--bordered {
+    .el-descriptions__body {
+      .el-descriptions__table {
+        border-color: hsl(var(--border));
+      }
+
+      .el-descriptions__cell {
+        border-color: hsl(var(--border));
+      }
+    }
+  }
+
+  // ==================== 行样式 ====================
+
+  .el-descriptions__row {
+    background-color: transparent;
+
+    &:nth-child(odd) {
+      background-color: transparent;
+    }
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 小尺寸 ====================
+
+  &.el-descriptions--small {
+    font-size: 12px;
+    line-height: 20px;
+
+    .el-descriptions__header {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .el-descriptions__body {
+      .el-descriptions__cell {
+        padding: 8px 12px;
+        font-size: 12px;
+        line-height: 20px;
+      }
+    }
+  }
+
+  // ==================== 大尺寸 ====================
+
+  &.el-descriptions--large {
+    font-size: 16px;
+    line-height: 24px;
+
+    .el-descriptions__header {
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    ._descriptions__body {
+      .el-descriptions__cell {
+        padding: 16px 20px;
+        font-size: 16px;
+        line-height: 24px;
+      }
+    }
+  }
+
+  .el-descriptions__label.is-bordered-label {
+    width: 1px;
+  }
+}

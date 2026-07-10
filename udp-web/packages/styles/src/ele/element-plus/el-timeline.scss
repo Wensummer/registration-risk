@@ -1,0 +1,305 @@
+// ============================================
+// Element Plus Timeline 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-timeline.css
+// ============================================
+
+// ==================== 时间轴容器 ====================
+
+.el-timeline {
+  // ==================== 时间轴项 ====================
+
+  .el-timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+
+    // ==================== 时间轴点 ====================
+
+    .el-timeline-item__node {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 12px;
+      height: 12px;
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px hsl(var(--foreground));
+
+      &--normal {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &--primary {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &--success {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &--warning {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &--danger {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &--info {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      // ==================== 图标节点 ====================
+
+      .el-icon {
+        font-size: 12px;
+        color: hsl(var(--foreground-secondary));
+      }
+
+      &.is-large {
+        width: 16px;
+        height: 16px;
+
+        .el-icon {
+          font-size: 14px;
+        }
+      }
+    }
+
+    // ==================== 时间轴线 ====================
+
+    .el-timeline-item__tail {
+      position: absolute;
+      top: 12px;
+      bottom: -8px;
+      left: 5px;
+      width: 2px;
+      background-color: hsl(var(--background));
+    }
+
+    // ==================== 最后项不显示线 ====================
+
+    &:last-child {
+      .el-timeline-item__tail {
+        display: none;
+      }
+    }
+
+    // ==================== 时间轴内容包装 ====================
+
+    .el-timeline-item__wrapper {
+      position: relative;
+      padding-left: 28px;
+
+      // ==================== 时间戳 ====================
+
+      .el-timeline-item__timestamp {
+        margin-bottom: 4px;
+        font-size: 12px;
+        line-height: 20px;
+        color: hsl(var(--foreground));
+
+        &.is-top {
+          margin-bottom: 8px;
+        }
+
+        &.is-bottom {
+          margin-top: 8px;
+        }
+      }
+
+      // ==================== 标题 ====================
+
+      .el-timeline-item__title {
+        margin-bottom: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        color: hsl(var(--foreground));
+      }
+
+      // ==================== 内容 ====================
+
+      .el-timeline-item__content {
+        font-size: 14px;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+      }
+
+      // ==================== 图标 ====================
+
+      .el-timeline-item__icon {
+        font-size: 14px;
+        color: hsl(var(--foreground-secondary));
+      }
+    }
+  }
+}
+
+// ==================== 时间轴位置变体 ====================
+
+.el-timeline.is-top {
+  .el-timeline-item {
+    .el-timeline-item__wrapper {
+      padding-top: 8px;
+    }
+  }
+}
+
+.el-timeline.is-bottom {
+  .el-timeline-item {
+    .el-timeline-item__wrapper {
+      padding-bottom: 8px;
+    }
+  }
+}
+
+// ==================== 时间轴尺寸变体 ====================
+
+.el-timeline--small {
+  .el-timeline-item {
+    .el-timeline-item__node {
+      width: 10px;
+      height: 10px;
+
+      .el-icon {
+        font-size: 10px;
+      }
+    }
+
+    .el-timeline-item__tail {
+      top: 10px;
+      left: 4px;
+      width: 2px;
+    }
+
+    .el-timeline-item__wrapper {
+      padding-left: 24px;
+
+      .el-timeline-item__timestamp {
+        font-size: 11px;
+        line-height: 18px;
+      }
+
+      .el-timeline-item__title {
+        font-size: 14px;
+        line-height: 22px;
+      }
+
+      .el-timeline-item__content {
+        font-size: 12px;
+        line-height: 20px;
+      }
+    }
+  }
+}
+
+.el-timeline--large {
+  .el-timeline-item {
+    .el-timeline-item__node {
+      width: 16px;
+      height: 16px;
+
+      .el-icon {
+        font-size: 16px;
+      }
+    }
+
+    .el-timeline-item__tail {
+      top: 16px;
+      left: 6px;
+      width: 3px;
+    }
+
+    .el-timeline-item__wrapper {
+      padding-left: 32px;
+
+      .el-timeline-item__timestamp {
+        font-size: 13px;
+        line-height: 22px;
+      }
+
+      .el-timeline-item__title {
+        font-size: 18px;
+        line-height: 26px;
+      }
+
+      .el-timeline-item__content {
+        font-size: 15px;
+        line-height: 24px;
+      }
+    }
+  }
+}
+
+// ==================== 虚线样式 ====================
+
+.el-timeline-item__tail--dashed {
+  background-image: linear-gradient(
+    to bottom,
+    hsl(var(--border)) 50%,
+    transparent 50%
+  );
+  background-repeat: repeat-y;
+  background-size: 2px 8px;
+}
+
+// ==================== 隐藏时间轴线 ====================
+
+.el-timeline--hide-tail {
+  .el-timeline-item__tail {
+    display: none;
+  }
+}
+
+// ==================== 交替样式 ====================
+
+.el-timeline.is-alternate {
+  .el-timeline-item {
+    &:nth-child(odd) {
+      .el-timeline-item__wrapper {
+        padding-right: 28px;
+        padding-left: 0;
+        text-align: right;
+      }
+
+      .el-timeline-item__node {
+        right: 0;
+        left: auto;
+      }
+
+      .el-timeline-item__tail {
+        right: 5px;
+        left: auto;
+      }
+    }
+
+    &:nth-child(even) {
+      .el-timeline-item__wrapper {
+        padding-right: 0;
+        padding-left: 28px;
+        text-align: left;
+      }
+
+      .el-timeline-item__node {
+        right: auto;
+        left: 0;
+      }
+
+      .el-timeline-item__tail {
+        right: auto;
+        left: 5px;
+      }
+    }
+  }
+}

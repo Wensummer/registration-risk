@@ -1,0 +1,61 @@
+{
+  "name": "@udp/ui",
+  "version": "8.1.3-beta",
+  "description": "UDP UI Component Library - 基于 Element Plus 的二次封装组件库",
+  "homepage": "https://github.com/your-org/udp-foundation",
+  "bugs": "https://github.com/your-org/udp-foundation/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/udp-foundation.git",
+    "directory": "packages/udp-ui"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./styles": {
+      "types": "./src/styles/index.ts",
+      "development": "./src/styles/index.ts",
+      "default": "./src/styles/index.ts"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "default": "./dist/index.mjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "unbuild",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "catalog:",
+    "@udp-core/design": "workspace:*",
+    "@udp-core/shared": "workspace:*",
+    "@udp/preferences": "workspace:*",
+    "@udp/utils": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "element-plus": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@udp/tsconfig": "workspace:*",
+    "sass": "catalog:",
+    "typescript": "catalog:",
+    "unbuild": "catalog:"
+  }
+}

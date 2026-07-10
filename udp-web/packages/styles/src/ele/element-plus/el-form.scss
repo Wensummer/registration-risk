@@ -1,0 +1,187 @@
+// ============================================
+// Element Plus Form 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-form.css
+// ============================================
+
+.el-form {
+  // ==================== 表单项 ====================
+
+  .el-form-item {
+    margin-bottom: 18px;
+
+    // 标签
+    .el-form-item__label {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+    }
+
+    // 内容
+    .el-form-item__content {
+      line-height: 22px;
+    }
+
+    // 错误提示
+    .el-form-item__error {
+      padding-top: 4px;
+      font-size: 12px;
+      color: hsl(var(--foreground));
+    }
+
+    // 帮助提示
+    .el-form-item__tip {
+      padding-top: 4px;
+      font-size: 12px;
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 必填项 ====================
+
+  .el-form-item.is-required:not(.is-no-asterisk)
+    .el-form-item__label-wrap
+    > .el-form-item__label::before,
+  .el-form-item.is-required:not(.is-no-asterisk)
+    > .el-form-item__label::before {
+    margin-right: 4px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 错误状态 ====================
+
+  .el-form-item.is-error {
+    .el-input__wrapper,
+    .el-textarea__inner {
+      border-color: hsl(var(--destructive));
+
+      &:focus {
+        box-shadow: 0 0 0 2px hsl(var(--destructive) / 10%);
+      }
+    }
+
+    .el-input__inner {
+      border-color: hsl(var(--primary));
+
+      &:focus {
+        box-shadow: 0 0 0 2px hsl(var(--destructive) / 10%);
+      }
+    }
+  }
+
+  // ==================== 成功状态 ====================
+
+  .el-form-item.is-success {
+    .el-input__wrapper,
+    .el-textarea__inner {
+      border-color: hsl(var(--success));
+
+      &:focus {
+        box-shadow: 0 0 0 2px hsl(var(--success) / 10%);
+      }
+    }
+  }
+
+  // ==================== 警告状态 ====================
+
+  .el-form-item.is-warning {
+    .el-input__wrapper,
+    .el-textarea__inner {
+      border-color: hsl(var(--warning));
+
+      &:focus {
+        box-shadow: 0 0 0 2px hsl(var(--warning) / 10%);
+      }
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  .el-form-item.is-disabled {
+    .el-form-item__label {
+      color: hsl(var(--foreground-disabled));
+    }
+  }
+
+  // ==================== 标签对齐方式 ====================
+
+  // 标签右对齐
+  &.el-form--label-right .el-form-item__label {
+    text-align: right;
+  }
+
+  // 标签左对齐
+  &.el-form--label-left .el-form-item__label {
+    text-align: left;
+  }
+
+  // 标签顶部对齐
+  &.el-form--label-top .el-form-item {
+    .el-form-item__label {
+      display: block;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+  }
+
+  // ==================== 行内表单 ====================
+
+  &.el-form--inline {
+    .el-form-item {
+      display: inline-flex;
+      margin-right: 16px;
+      vertical-align: top;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+  }
+
+  // ==================== 表单项尺寸 ====================
+
+  .el-form-item--small {
+    margin-bottom: 16px;
+
+    .el-form-item__label {
+      font-size: 12px;
+      line-height: 20px;
+    }
+
+    .el-form-item__content {
+      line-height: 20px;
+    }
+
+    .el-form-item__error {
+      font-size: 11px;
+    }
+  }
+
+  .el-form-item--large {
+    margin-bottom: 20px;
+
+    .el-form-item__label {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .el-form-item__content {
+      line-height: 24px;
+    }
+  }
+}
+
+// ==================== 表单验证图标 ====================
+
+.el-form-item__content .el-input-group {
+  vertical-align: top;
+}
+
+.el-form-item__content .el-input__validateIcon {
+  display: none;
+}
+
+.el-form-item.is-error .el-input__validateIcon {
+  display: inline-block;
+}

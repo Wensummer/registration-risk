@@ -1,0 +1,150 @@
+// ============================================
+// Element Plus Switch 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-switch.css
+// ============================================
+
+.el-switch {
+  // ==================== 基础样式 ====================
+
+  --el-switch-on-color: hsl(var(--foreground));
+  --el-switch-off-color: hsl(var(--foreground));
+  --el-switch-border-color: hsl(var(--foreground));
+  --el-switch-disabled-color: hsl(var(--foreground));
+
+  min-width: 44px;
+
+  // 默认开关
+  height: 22px;
+
+  // ==================== 开关核心 ====================
+
+  .el-switch__core {
+    min-width: 44px;
+    height: 22px;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    transition: all 0.2s;
+  }
+
+  // ==================== 打开状态 ====================
+
+  &.is-checked {
+    .el-switch__core {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+
+    .el-switch__action {
+      background-color: hsl(var(--background));
+    }
+
+    &:hover .el-switch__core {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 关闭状态 ====================
+
+  &:hover:not(.is-disabled) {
+    .el-switch__core {
+      border-color: hsl(var(--border-disabled));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    opacity: 0.6;
+
+    .el-switch__core {
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--foreground-disabled));
+    }
+
+    .el-switch__action {
+      background-color: hsl(var(--background));
+    }
+
+    &.is-checked .el-switch__core {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+
+  // ==================== 尺寸变体 ====================
+
+  // 小号开关
+  &--small {
+    min-width: 36px;
+    height: 18px;
+
+    .el-switch__core {
+      min-width: 36px;
+      height: 18px;
+    }
+
+    .el-switch__action {
+      width: 14px;
+      height: 14px;
+    }
+
+    .el-switch__inner {
+      padding-right: 18px;
+      padding-left: 6px;
+      font-size: 12px;
+    }
+  }
+
+  .el-switch__action {
+    width: 18px;
+    height: 18px;
+  }
+
+  .el-switch__inner {
+    padding-right: 24px;
+    padding-left: 8px;
+    font-size: 12px;
+    color: hsl(var(--foreground));
+  }
+
+  // 大号开关
+  &--large {
+    min-width: 52px;
+    height: 26px;
+
+    .el-switch__core {
+      min-width: 52px;
+      height: 26px;
+    }
+
+    .el-switch__action {
+      width: 20px;
+      height: 20px;
+    }
+
+    .el-switch__inner {
+      padding-right: 28px;
+      padding-left: 10px;
+      font-size: 14px;
+    }
+  }
+
+  // ==================== 带文字说明 ====================
+
+  &.is-checked .el-switch__inner {
+    color: hsl(var(--foreground));
+  }
+
+  &:not(.is-checked) .el-switch__inner {
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 加载状态 ====================
+
+  &.is-loading {
+    .el-switch__action {
+      cursor: wait;
+    }
+  }
+}

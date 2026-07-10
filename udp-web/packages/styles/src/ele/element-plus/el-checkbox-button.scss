@@ -1,0 +1,398 @@
+// ============================================
+// Element Plus CheckboxButton 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-checkbox-button.css
+// ============================================
+
+// ==================== 复选框按钮 ====================
+
+.el-checkbox-button {
+  position: relative;
+  display: inline-block;
+
+  // ==================== 复选框输入 ====================
+
+  .el-checkbox-button__input {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  // ==================== 复选框标签 ====================
+
+  .el-checkbox-button__inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--background));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--primary));
+    }
+  }
+
+  // ==================== 选中状态 ====================
+
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      box-shadow: -1px 0 0 0 hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+
+      &:hover {
+        color: hsl(var(--foreground-disabled));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+      }
+    }
+
+    &.is-checked {
+      .el-checkbox-button__inner {
+        color: hsl(var(--foreground-disabled));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+    }
+  }
+
+  // ==================== 第一个按钮 ====================
+
+  &:first-child {
+    .el-checkbox-button__inner {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  // ==================== 最后一个按钮 ====================
+
+  &:last-child {
+    .el-checkbox-button__inner {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  // ==================== 中间按钮 ====================
+
+  &:not(:first-child):not(:last-child) {
+    .el-checkbox-button__inner {
+      border-radius: 0;
+    }
+  }
+}
+
+// ==================== 复选框按钮组 ====================
+
+.el-checkbox-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+
+  // ==================== 按钮组样式 ====================
+
+  &.is-button-group {
+    .el-checkbox-button {
+      &:not(:last-child) {
+        .el-checkbox-button__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+
+      &:not(:first-child) {
+        .el-checkbox-button__inner {
+          margin-left: -1px;
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+      }
+
+      &.is-checked {
+        .el-checkbox-button__inner {
+          z-index: 1;
+          box-shadow: -1px 0 0 0 hsl(var(--foreground));
+        }
+      }
+
+      &:first-child {
+        .el-checkbox-button__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+
+      &:last-child {
+        .el-checkbox-button__inner {
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 复选框按钮尺寸变体 ====================
+
+.el-checkbox-button--small {
+  .el-checkbox-button__inner {
+    padding: 5px 12px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+.el-checkbox-button--default {
+  .el-checkbox-button__inner {
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.el-checkbox-button--large {
+  .el-checkbox-button__inner {
+    padding: 10px 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+// ==================== 复选框按钮变体 ====================
+
+.el-checkbox-button--primary {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-checkbox-button--success {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-checkbox-button--warning {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-checkbox-button--danger {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-checkbox-button--info {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+// ==================== 复选框按钮边框变体 ====================
+
+.el-checkbox-button--border {
+  .el-checkbox-button__inner {
+    border-width: 2px;
+  }
+}
+
+.el-checkbox-button--no-border {
+  .el-checkbox-button__inner {
+    border: none;
+  }
+}
+
+// ==================== 复选框按钮圆角变体 ====================
+
+.el-checkbox-button--round {
+  .el-checkbox-button__inner {
+    border-radius: 20px;
+  }
+}
+
+.el-checkbox-button--circle {
+  .el-checkbox-button__inner {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+// ==================== 复选框按钮图标 ====================
+
+.el-checkbox-button__inner {
+  .el-icon {
+    margin-right: 6px;
+    font-size: 14px;
+  }
+}
+
+// ==================== 复选框按钮加载状态 ====================
+
+.el-checkbox-button.is-loading {
+  .el-checkbox-button__inner {
+    cursor: wait;
+    opacity: 0.6;
+
+    .el-icon {
+      animation: rotating 1s linear infinite;
+    }
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 复选框按钮聚焦 ====================
+
+.el-checkbox-button:focus {
+  .el-checkbox-button__inner {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+  }
+}
+
+// ==================== 复选框按钮激活 ====================
+
+.el-checkbox-button:active {
+  .el-checkbox-button__inner {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+}
+
+// ==================== 复选框按钮迷你 ====================
+
+.el-checkbox-button--mini {
+  .el-checkbox-button__inner {
+    padding: 4px 10px;
+    font-size: 11px;
+    line-height: 18px;
+  }
+}
+
+// ==================== 复选框按钮阴影 ====================
+
+.el-checkbox-button--shadow {
+  .el-checkbox-button__inner {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  }
+}
+
+// ==================== 复选框按钮渐变 ====================
+
+.el-checkbox-button--gradient {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      background: linear-gradient(
+        135deg,
+        hsl(var(--primary)) 0%,
+        hsl(var(--primary-hover)) 100%
+      );
+      border-color: transparent;
+    }
+  }
+}
+
+// ==================== 复选框按钮轮廓 ====================
+
+.el-checkbox-button--outline {
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+// ==================== 复选框按钮文本 ====================
+
+.el-checkbox-button--text {
+  .el-checkbox-button__inner {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+    border: none;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  &.is-checked {
+    .el-checkbox-button__inner {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary) / 10%);
+    }
+  }
+}
+
+// ==================== 复选框按钮平滑 ====================
+
+.el-checkbox-button--smooth {
+  .el-checkbox-button__inner {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// ==================== 复选框按钮无动画 ====================
+
+.el-checkbox-button--no-animation {
+  .el-checkbox-button__inner {
+    transition: none;
+  }
+}

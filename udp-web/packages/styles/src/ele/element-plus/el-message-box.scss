@@ -1,0 +1,494 @@
+// ============================================
+// Element Plus MessageBox 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-message-box.css
+// ============================================
+
+// ==================== 消息框容器 ====================
+
+.el-message-box {
+  min-width: 420px;
+  max-width: 600px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
+
+  // ==================== 消息框头部 ====================
+
+  .el-message-box__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid hsl(var(--foreground));
+
+    // ==================== 标题 ====================
+
+    .el-message-box__title {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 26px;
+      color: hsl(var(--foreground));
+
+      // ==================== 图标 ====================
+
+      .el-icon {
+        font-size: 20px;
+
+        &.el-message-box__status {
+          &.is-success {
+            color: hsl(var(--success));
+          }
+
+          &.is-warning {
+            color: hsl(var(--warning));
+          }
+
+          &.is-info {
+            color: hsl(var(--foreground));
+          }
+
+          &.is-error {
+            color: hsl(var(--destructive));
+          }
+        }
+      }
+    }
+
+    // ==================== 关闭按钮 ====================
+
+    .el-message-box__headerbtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      background-color: transparent;
+      border: none;
+      border-radius: 50%;
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+      }
+
+      .el-message-box__close {
+        color: inherit;
+      }
+    }
+  }
+
+  // ==================== 消息框内容 ====================
+
+  .el-message-box__content {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+
+    // ==================== 消息容器 ====================
+
+    .el-message-box__message {
+      margin: 0;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      word-break: break-word;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    // ==================== 输入框 ====================
+
+    .el-message-box__input {
+      margin-top: 16px;
+
+      .el-input__wrapper {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+        border-radius: var(--radius);
+
+        &:hover {
+          border-color: hsl(var(--primary));
+        }
+
+        &.is-focus {
+          border-color: hsl(var(--primary));
+          box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+        }
+      }
+
+      .el-input__inner {
+        color: hsl(var(--foreground-placeholder));
+
+        &::placeholder {
+          color: hsl(var(--foreground-placeholder));
+        }
+      }
+
+      // ==================== 输入框错误提示 ====================
+
+      .el-message-box__errormsg {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 20px;
+        color: hsl(var(--destructive));
+      }
+    }
+  }
+
+  // ==================== 消息框底部 ====================
+
+  .el-message-box__btns {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding: 12px 20px 20px;
+
+    .el-button {
+      min-width: 80px;
+      padding: 8px 16px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 22px;
+      border-radius: var(--radius);
+
+      &--default {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+
+        &:hover {
+          color: hsl(var(--primary));
+          background-color: hsl(var(--primary) / 10%);
+          border-color: hsl(var(--primary));
+        }
+      }
+
+      &--primary {
+        color: hsl(var(--primary));
+        background-color: hsl(var(--primary-light));
+        border-color: hsl(var(--border));
+
+        &:hover {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--primary));
+        }
+
+        &:active {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+    }
+
+    // ==================== 按钮居中对齐 ====================
+
+    &.is-center {
+      justify-content: center;
+    }
+  }
+}
+
+// ==================== 消息框类型变体 ====================
+
+.el-message-box--success {
+  .el-message-box__status {
+    color: hsl(var(--success));
+  }
+}
+
+.el-message-box--warning {
+  .el-message-box__status {
+    color: hsl(var(--warning));
+  }
+}
+
+.el-message-box--info {
+  .el-message-box__status {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-message-box--error {
+  .el-message-box__status {
+    color: hsl(var(--destructive));
+  }
+}
+
+// ==================== 消息框尺寸变体 ====================
+
+.el-message-box--small {
+  min-width: 320px;
+
+  .el-message-box__header {
+    padding: 12px 16px;
+
+    .el-message-box__title {
+      font-size: 16px;
+    }
+  }
+
+  .el-message-box__content {
+    padding: 16px;
+    font-size: 12px;
+  }
+
+  .el-message-box__btns {
+    padding: 12px 16px 16px;
+
+    .el-button {
+      min-width: 70px;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+  }
+}
+
+.el-message-box--large {
+  min-width: 520px;
+
+  .el-message-box__header {
+    padding: 20px 24px;
+
+    .el-message-box__title {
+      font-size: 20px;
+    }
+  }
+
+  .el-message-box__content {
+    padding: 24px;
+    font-size: 16px;
+  }
+
+  .el-message-box__btns {
+    padding: 16px 24px 24px;
+
+    .el-button {
+      min-width: 90px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  }
+}
+
+// ==================== 消息框居中模式 ====================
+
+.el-message-box.is-center {
+  .el-message-box__title {
+    justify-content: center;
+  }
+
+  .el-message-box__btns {
+    justify-content: center;
+  }
+}
+
+// ==================== 消息框无边框模式 ====================
+
+.el-message-box.is-no-border {
+  border: none;
+}
+
+// ==================== 消息框可拖动 ====================
+
+.el-message-box.is-draggable {
+  .el-message-box__header {
+    cursor: move;
+  }
+}
+
+// ==================== 消息框自定义图标 ====================
+
+.el-message-box__custom-icon {
+  margin-right: 8px;
+  font-size: 24px;
+}
+
+// ==================== 消息框确认框样式 ====================
+
+.el-message-box--confirm {
+  .el-message-box__content {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+// ==================== 消息框提示样式 ====================
+
+.el-message-box--alert {
+  .el-message-box__header {
+    display: none;
+  }
+
+  .el-message-box__content {
+    padding: 16px 20px;
+
+    .el-message-box__message {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  .el-message-box__btns {
+    display: flex;
+    justify-content: center;
+    padding: 0 20px 16px;
+
+    .el-button {
+      width: 100%;
+    }
+  }
+}
+
+// ==================== 消息框加载状态 ====================
+
+.el-message-box.is-loading {
+  .el-message-box__btns {
+    .el-button--primary {
+      .el-icon {
+        animation: rotating 1s linear infinite;
+      }
+    }
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 消息框遮罩 ====================
+
+.el-overlay.is-message-box {
+  background-color: hsl(var(--overlay) / 50%);
+}
+
+// ==================== 消息框动画 ====================
+
+.el-message-box__wrapper {
+  transition: all 0.3s;
+
+  &.is-fade-enter-active,
+  &.is-fade-leave-active {
+    transition: all 0.3s;
+  }
+
+  &.is-fade-enter-from,
+  &.is-fade-leave-to {
+    opacity: 0;
+  }
+}
+
+// ==================== 消息框滚动条样式 ====================
+
+.el-message-box__content {
+  max-height: 400px;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--background));
+    border-radius: 3px;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+  }
+}
+
+// ==================== 消息框自定义类 ====================
+
+.el-message-box.custom-class {
+  // 自定义样式可以在这里覆盖
+}
+
+// ==================== 消息框危险操作模式 ====================
+
+.el-message-box--danger {
+  .el-message-box__btns {
+    .el-button--primary {
+      color: hsl(var(--primary));
+      background-color: hsl(var(--primary-light));
+      border-color: hsl(var(--border));
+
+      &:hover {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+      }
+    }
+  }
+}
+
+// ==================== 消息框只读模式 ====================
+
+.el-message-box.is-readonly {
+  .el-message-box__input {
+    display: none;
+  }
+}
+
+// ==================== 消息框验证失败样式 ====================
+
+.el-message-box__input.is-error {
+  .el-input__wrapper {
+    border-color: hsl(var(--destructive));
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-focus {
+      box-shadow: 0 0 0 2px hsl(var(--destructive) / 10%);
+    }
+  }
+}
+
+// ==================== 消息框多行文本 ====================
+
+.el-message-box__textarea {
+  margin-top: 16px;
+
+  .el-textarea__inner {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &:focus {
+      border-color: hsl(var(--primary));
+      box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+    }
+
+    &::placeholder {
+      color: hsl(var(--foreground-placeholder));
+    }
+  }
+}

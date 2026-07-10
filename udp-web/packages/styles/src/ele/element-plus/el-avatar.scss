@@ -1,0 +1,103 @@
+// ============================================
+// Element Plus Avatar 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-avatar.css
+// ============================================
+
+.el-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  // 默认头像
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  font-size: 14px;
+  color: hsl(var(--foreground));
+  text-align: center;
+  background-color: hsl(var(--background));
+  transition: all 0.2s;
+
+  // ==================== 圆形头像 ====================
+
+  &.el-avatar--circle {
+    border-radius: 50%;
+  }
+
+  // ==================== 方形头像 ====================
+
+  &.el-avatar--square {
+    border-radius: var(--radius);
+  }
+
+  // ==================== 头像尺寸 ====================
+
+  // 小号头像
+  &.el-avatar--small {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  // 大号头像
+  &.el-avatar--large {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  // ==================== 图标头像 ====================
+
+  .el-avatar__icon {
+    font-size: inherit;
+    color: inherit;
+  }
+
+  // ==================== 图片头像 ====================
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // ==================== 悬停效果 ====================
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  // ==================== 错误状态 ====================
+
+  &.el-avatar--error {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+  }
+
+  &.el-avatar--icon {
+    color: hsl(var(--foreground-secondary));
+    background-color: hsl(var(--background));
+  }
+}
+
+// ==================== 头像组 ====================
+
+.el-avatar-group {
+  display: inline-flex;
+
+  .el-avatar {
+    margin-left: -8px;
+    border: 2px solid hsl(var(--foreground));
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:hover {
+      z-index: 1;
+      transform: translateY(-2px);
+    }
+  }
+}

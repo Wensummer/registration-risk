@@ -1,0 +1,145 @@
+// ============================================
+// Element Plus Rate 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-rate.css
+// ============================================
+
+// ==================== 评分组件 ====================
+
+.el-rate {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+
+  // ==================== 评分项 ====================
+
+  .el-rate__item {
+    margin-right: 4px;
+    font-size: 20px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: all 0.2s;
+
+    // 空心星星
+    .el-rate__icon {
+      font-size: 20px;
+    }
+
+    // 悬停状态
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    // 禁用状态
+    &.is-disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 选中状态 ====================
+
+  .el-rate__item.is-selected {
+    .el-rate__icon {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  // ==================== 悬停选中状态 ====================
+
+  .el-rate__item.is-hover {
+    .el-rate__icon {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  // ==================== 半星支持 ====================
+
+  &.el-rate--allow-half {
+    .el-rate__item .el-rate__decimal {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-rate__item {
+      cursor: not-allowed;
+
+      .el-rate__icon {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+  }
+
+  // ==================== 只读状态 ====================
+
+  &.is-readonly {
+    .el-rate__item {
+      cursor: default;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+
+  // ==================== 评分图标 ====================
+
+  .el-rate__icon {
+    width: 1em;
+    height: 1em;
+    font-size: 20px;
+  }
+
+  // ==================== 无文字显示 ====================
+
+  &.el-rate--no-text {
+    .el-rate__text {
+      display: none;
+    }
+  }
+}
+
+// ==================== 评分文字 ====================
+
+.el-rate__text {
+  margin-left: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 评分尺寸变体 ====================
+
+.el-rate--small {
+  height: 16px;
+
+  .el-rate__item {
+    font-size: 16px;
+
+    .el-rate__icon {
+      font-size: 16px;
+    }
+  }
+
+  .el-rate__text {
+    font-size: 12px;
+  }
+}
+
+.el-rate--large {
+  height: 24px;
+
+  .el-rate__item {
+    font-size: 24px;
+
+    .el-rate__icon {
+      font-size: 24px;
+    }
+  }
+
+  .el-rate__text {
+    font-size: 16px;
+  }
+}

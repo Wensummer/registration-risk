@@ -1,0 +1,352 @@
+// ============================================
+// Element Plus Carousel 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-carousel.css
+// ============================================
+
+// ==================== 走马灯容器 ====================
+
+.el-carousel {
+  position: relative;
+  overflow: hidden;
+
+  // ==================== 走马灯容器 ====================
+
+  .el-carousel__container {
+    position: relative;
+    height: 300px;
+
+    // ==================== 走马灯项目 ====================
+
+    .el-carousel__item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background-color: hsl(var(--background));
+      transition: all 0.4s ease-in-out;
+
+      &.is-active {
+        z-index: 2;
+      }
+
+      &.is-animating {
+        transition: all 0.4s ease-in-out;
+      }
+
+      // ==================== 卡片模式 ====================
+
+      .el-carousel__mask {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: hsl(var(--overlay) / 30%);
+      }
+    }
+  }
+
+  // ==================== 箭头指示器 ====================
+
+  .el-carousel__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    background-color: hsl(var(--overlay-content) / 80%);
+    border-color: hsl(var(--border));
+    border-radius: 50%;
+    transform: translateY(-50%);
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+    }
+
+    &--left {
+      left: 16px;
+    }
+
+    &--right {
+      right: 16px;
+    }
+
+    .el-icon {
+      font-size: 18px;
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+
+      &:hover {
+        color: hsl(var(--foreground-disabled));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+      }
+    }
+  }
+
+  // ==================== 指示器 ====================
+
+  .el-carousel__indicators {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: hsl(var(--overlay-content) / 30%);
+    border-radius: 20px;
+    transform: translateX(-50%);
+
+    // ==================== 指示器标签 ====================
+
+    .el-carousel__indicator {
+      padding: 0;
+      cursor: pointer;
+      background-color: transparent;
+      border: none;
+      transition: all 0.2s;
+
+      // ==================== 指示器按钮 ====================
+
+      .el-carousel__button {
+        display: block;
+        width: 8px;
+        height: 8px;
+        background-color: hsl(var(--background));
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+
+      &.is-active {
+        .el-carousel__button {
+          width: 24px;
+          background-color: hsl(var(--background));
+          border-radius: 4px;
+        }
+      }
+
+      &:hover:not(.is-active) {
+        .el-carousel__button {
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+  }
+
+  // ==================== 标签指示器 ====================
+
+  .el-carousel__indicators--labels {
+    bottom: 0;
+
+    .el-carousel__indicator {
+      .el-carousel__button {
+        display: none;
+      }
+
+      .el-carousel__label {
+        padding: 4px 8px;
+        font-size: 12px;
+        line-height: 20px;
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+        border-radius: var(--radius);
+        transition: all 0.2s;
+      }
+
+      &.is-active {
+        .el-carousel__label {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--primary) / 10%);
+        }
+      }
+
+      &:hover:not(.is-active) {
+        .el-carousel__label {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+  }
+
+  // ==================== 外部指示器 ====================
+
+  .el-carousel__indicators--outside {
+    bottom: -32px;
+
+    .el-carousel__indicator {
+      .el-carousel__button {
+        background-color: hsl(var(--background));
+      }
+
+      &.is-active {
+        .el-carousel__button {
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+  }
+
+  // ==================== 卡片模式 ====================
+
+  &.el-carousel--card {
+    .el-carousel__container {
+      .el-carousel__item {
+        width: 50%;
+        transition: all 0.4s ease-in-out;
+
+        &.is-active {
+          z-index: 2;
+          width: 100%;
+        }
+
+        &.is-in-stage {
+          cursor: pointer;
+        }
+
+        &.is-animating {
+          transition: all 0.4s ease-in-out;
+        }
+      }
+    }
+
+    .el-carousel__indicators {
+      bottom: 24px;
+    }
+  }
+
+  // ==================== 垂直模式 ====================
+
+  &.el-carousel--vertical {
+    .el-carousel__container {
+      .el-carousel__item {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .el-carousel__arrow {
+      top: auto;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      transform: translateX(-50%);
+
+      &--left {
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+      }
+
+      &--right {
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+      }
+    }
+
+    .el-carousel__indicators {
+      top: 50%;
+      bottom: auto;
+      left: 16px;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateY(-50%);
+
+      .el-carousel__indicator {
+        .el-carousel__button {
+          width: 8px;
+          height: 8px;
+        }
+
+        &.is-active {
+          .el-carousel__button {
+            width: 8px;
+            height: 24px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==================== 走马灯高度变体 ====================
+
+.el-carousel--small {
+  .el-carousel__container {
+    height: 200px;
+  }
+}
+
+.el-carousel--large {
+  .el-carousel__container {
+    height: 400px;
+  }
+}
+
+// ==================== 自动播放 ====================
+
+.el-carousel.is-hover {
+  .el-carousel__arrow {
+    opacity: 1;
+  }
+}
+
+.el-carousel:not(.is-hover) {
+  .el-carousel__arrow {
+    opacity: 0;
+  }
+
+  &:hover .el-carousel__arrow {
+    opacity: 1;
+  }
+}
+
+// ==================== 进度条模式 ====================
+
+.el-carousel__indicators--progress {
+  .el-carousel__indicator {
+    .el-carousel__button {
+      width: 24px;
+      height: 4px;
+      background-color: hsl(var(--background));
+      border-radius: 2px;
+    }
+
+    &.is-active {
+      .el-carousel__button {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+}
+
+// ==================== 无缝轮播 ====================
+
+.el-carousel--loop {
+  .el-carousel__item {
+    &.is-animating {
+      transition: all 0.4s ease-in-out;
+    }
+  }
+}

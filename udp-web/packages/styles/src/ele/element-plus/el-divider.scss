@@ -1,0 +1,142 @@
+// ============================================
+// Element Plus Divider 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-divider.css
+// ============================================
+
+.el-divider {
+  position: relative;
+  background-color: hsl(var(--background));
+
+  // ==================== 水平分割线 ====================
+
+  &--horizontal {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 16px 0;
+  }
+
+  // ==================== 垂直分割线 ====================
+
+  &--vertical {
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin: 0 16px;
+    vertical-align: middle;
+  }
+
+  // ==================== 带文字的分割线 ====================
+
+  &__text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    white-space: nowrap;
+    background-color: hsl(var(--background));
+    transform: translate(-50%, -50%);
+  }
+
+  // ==================== 分割线位置 ====================
+
+  &--left {
+    .el-divider__text {
+      left: 0;
+      transform: translateY(-50%);
+    }
+  }
+
+  &--right {
+    .el-divider__text {
+      right: 0;
+      left: auto;
+      transform: translateY(-50%);
+    }
+  }
+
+  // ==================== 分割线方向 ====================
+
+  &.el-divider--vertical {
+    &.el-divider--left .el-divider__text,
+    &.el-divider--right .el-divider__text {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  // ==================== 虚线样式 ====================
+
+  &--dashed {
+    background: none;
+    border-top: 1px dashed hsl(var(--background));
+
+    &.el-divider--vertical {
+      border-top: none;
+      border-left: 1px dashed hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 分割线间距 ====================
+
+  &.el-divider--margin-top {
+    margin-top: 24px;
+  }
+
+  &.el-divider--margin-bottom {
+    margin-bottom: 24px;
+  }
+
+  // ==================== 文本分割线 ====================
+
+  &--has-text {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+  }
+
+  &--has-text.el-divider--horizontal {
+    &::before,
+    &::after {
+      display: block;
+      flex: 1;
+      height: 1px;
+      content: '';
+      background-color: hsl(var(--background));
+    }
+
+    &::before {
+      margin-right: 16px;
+    }
+
+    &::after {
+      margin-left: 16px;
+    }
+  }
+
+  &--has-text.el-divider--vertical {
+    flex-direction: column;
+
+    &::before,
+    &::after {
+      display: block;
+      flex: 1;
+      width: 1px;
+      content: '';
+      background-color: hsl(var(--background));
+    }
+
+    &::before {
+      margin-bottom: 16px;
+    }
+
+    &::after {
+      margin-top: 16px;
+    }
+  }
+}

@@ -1,0 +1,569 @@
+// ============================================
+// Element Plus Overlay 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-overlay.css
+// ============================================
+
+// ==================== 遮罩容器 ====================
+
+.el-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: hsl(var(--overlay) / 50%);
+
+  // ==================== 遮罩动画 ====================
+
+  &.is-fade-enter-active,
+  &.is-fade-leave-active {
+    transition: opacity 0.3s;
+  }
+
+  &.is-fade-enter-from,
+  &.is-fade-leave-to {
+    opacity: 0;
+  }
+
+  // ==================== 遮罩自定义颜色 ====================
+
+  &.el-overlay--dark {
+    background-color: hsl(var(--foreground) / 80%);
+  }
+
+  &.el-overlay--light {
+    background-color: hsl(var(--background) / 80%);
+  }
+
+  &.el-overlay--primary {
+    background-color: hsl(var(--primary) / 30%);
+  }
+
+  &.el-overlay--success {
+    background-color: hsl(var(--success) / 30%);
+  }
+
+  &.el-overlay--warning {
+    background-color: hsl(var(--warning) / 30%);
+  }
+
+  &.el-overlay--danger {
+    background-color: hsl(var(--destructive) / 30%);
+  }
+
+  // ==================== 遮罩透明度 ====================
+
+  &.el-overlay--opacity-1 {
+    background-color: hsl(var(--overlay) / 10%);
+  }
+
+  &.el-overlay--opacity-2 {
+    background-color: hsl(var(--overlay) / 25%);
+  }
+
+  &.el-overlay--opacity-3 {
+    background-color: hsl(var(--overlay) / 50%);
+  }
+
+  &.el-overlay--opacity-4 {
+    background-color: hsl(var(--overlay) / 75%);
+  }
+
+  &.el-overlay--opacity-5 {
+    background-color: hsl(var(--overlay) / 90%);
+  }
+
+  // ==================== 遮罩模糊 ====================
+
+  &.el-overlay--blur-sm {
+    backdrop-filter: blur(2px);
+  }
+
+  &.el-overlay--blur {
+    backdrop-filter: blur(4px);
+  }
+
+  &.el-overlay--blur-md {
+    backdrop-filter: blur(8px);
+  }
+
+  &.el-overlay--blur-lg {
+    backdrop-filter: blur(12px);
+  }
+
+  &.el-overlay--blur-xl {
+    backdrop-filter: blur(16px);
+  }
+
+  // ==================== 遮罩渐变 ====================
+
+  &.el-overlay--gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--overlay) / 80%) 0%,
+      hsl(var(--overlay) / 40%) 100%
+    );
+  }
+
+  &.el-overlay--gradient-radial {
+    background: radial-gradient(
+      circle,
+      hsl(var(--overlay) / 60%) 0%,
+      hsl(var(--overlay) / 30%) 100%
+    );
+  }
+
+  // ==================== 遮罩图案 ====================
+
+  &.el-overlay--pattern {
+    background-image: radial-gradient(
+      hsl(var(--foreground) / 10%) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+  }
+
+  &.el-overlay--pattern-dots {
+    background-image: radial-gradient(
+      hsl(var(--foreground) / 15%) 2px,
+      transparent 2px
+    );
+    background-size: 10px 10px;
+  }
+
+  // ==================== 遮罩位置 ====================
+
+  &.el-overlay--top {
+    align-items: flex-start;
+    padding-top: 10vh;
+  }
+
+  &.el-overlay--bottom {
+    align-items: flex-end;
+    padding-bottom: 10vh;
+  }
+
+  &.el-overlay--left {
+    justify-content: flex-start;
+    padding-left: 10vw;
+  }
+
+  &.el-overlay--right {
+    justify-content: flex-end;
+    padding-right: 10vw;
+  }
+
+  &.el-overlay--center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  // ==================== 遮罩全屏 ====================
+
+  &.el-overlay--fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  // ==================== 遮罩内边距 ====================
+
+  &.el-overlay--p-1 {
+    padding: 8px;
+  }
+
+  &.el-overlay--p-2 {
+    padding: 16px;
+  }
+
+  &.el-overlay--p-3 {
+    padding: 24px;
+  }
+
+  &.el-overlay--p-4 {
+    padding: 32px;
+  }
+
+  &.el-overlay--p-5 {
+    padding: 40px;
+  }
+}
+
+// ==================== 遮罩消息 ====================
+
+.el-overlay-message {
+  max-width: 400px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  text-align: center;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  animation: overlay-message-fade 0.3s ease-in-out;
+
+  .el-icon {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+
+  &.is-success {
+    .el-icon {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  &.is-warning {
+    .el-icon {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  &.is-danger {
+    .el-icon {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  &.is-info {
+    .el-icon {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+}
+
+@keyframes overlay-message-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ==================== 遮罩加载 ====================
+
+.el-overlay-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  padding: 24px;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+
+  .el-icon {
+    font-size: 32px;
+    color: hsl(var(--foreground-secondary));
+    animation: rotating 1s linear infinite;
+  }
+
+  .el-overlay-loading__text {
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 遮罩进度条 ====================
+
+.el-overlay-progress {
+  width: 200px;
+  padding: 24px;
+  text-align: center;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+
+  .el-progress {
+    margin-bottom: 12px;
+  }
+
+  .el-overlay-progress__text {
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 遮罩滑动 ====================
+
+.el-overlay-slide-enter-active,
+.el-overlay-slide-leave-active {
+  transition: transform 0.3s ease-in-out;
+}
+
+.el-overlay-slide-enter-from,
+.el-overlay-slide-leave-to {
+  transform: translateY(-100%);
+}
+
+.el-overlay-slide-enter-to,
+.el-overlay-slide-leave-from {
+  transform: translateY(0);
+}
+
+// ==================== 遮罩缩放 ====================
+
+.el-overlay-zoom-enter-active,
+.el-overlay-zoom-leave-active {
+  transition: all 0.3s ease-in-out;
+}
+
+.el-overlay-zoom-enter-from,
+.el-overlay-zoom-leave-to {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.el-overlay-zoom-enter-to,
+.el-overlay-zoom-leave-from {
+  opacity: 1;
+  transform: scale(1);
+}
+
+// ==================== 遮罩旋转 ====================
+
+.el-overlay--rotate-enter-active,
+.el-overlay--rotate-leave-active {
+  transition: all 0.3s ease-in-out;
+}
+
+.el-overlay--rotate-enter-from,
+.el-overlay--rotate-leave-to {
+  opacity: 0;
+  transform: rotate(-10deg);
+}
+
+.el-overlay--rotate-enter-to,
+.el-overlay--rotate-leave-from {
+  opacity: 1;
+  transform: rotate(0);
+}
+
+// ==================== 遮罩弹跳 ====================
+
+.el-overlay--bounce-enter-active {
+  animation: overlay-bounce-in 0.5s ease-in-out;
+}
+
+.el-overlay--bounce-leave-active {
+  animation: overlay-bounce-out 0.3s ease-in-out;
+}
+
+@keyframes overlay-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  70% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes overlay-bounce-out {
+  0% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+// ==================== 遮罩翻转 ====================
+
+.el-overlay--flip-enter-active,
+.el-overlay--flip-leave-active {
+  transition: all 0.3s ease-in-out;
+}
+
+.el-overlay--flip-enter-from,
+.el-overlay--flip-leave-to {
+  opacity: 0;
+  transform: perspective(400px) rotateY(90deg);
+}
+
+.el-overlay--flip-enter-to,
+.el-overlay--flip-leave-from {
+  opacity: 1;
+  transform: perspective(400px) rotateY(0);
+}
+
+// ==================== 遮罩卡片 ====================
+
+.el-overlay-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 24px;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+// ==================== 遮罩图片 ====================
+
+.el-overlay-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+}
+
+// ==================== 遮罩视频 ====================
+
+.el-overlay-video {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+}
+
+// ==================== 遮罩iframe ====================
+
+.el-overlay-iframe {
+  width: 90vw;
+  height: 90vh;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+}
+
+// ==================== 遮罩自定义滚动条 ====================
+
+.el-overlay-content {
+  max-height: 80vh;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--background));
+    border-radius: 3px;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+  }
+}
+
+// ==================== 遮罩关闭按钮 ====================
+
+.el-overlay-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: 50%;
+  transition: all 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--primary));
+  }
+
+  .el-icon {
+    font-size: 16px;
+  }
+}
+
+// ==================== 遮罩响应式 ====================
+
+@media (max-width: 768px) {
+  .el-overlay {
+    padding: 16px;
+  }
+
+  .el-overlay-card,
+  .el-overlay-content {
+    max-width: 100%;
+    padding: 16px;
+  }
+}
+
+// ==================== 遮罩打印样式 ====================
+
+@media print {
+  .el-overlay {
+    display: none;
+  }
+}
+
+// ==================== 遮罩动画速度 ====================
+
+.el-overlay--fast {
+  &.is-fade-enter-active,
+  &.is-fade-leave-active {
+    transition-duration: 0.15s;
+  }
+}
+
+.el-overlay--slow {
+  &.is-fade-enter-active,
+  &.is-fade-leave-active {
+    transition-duration: 0.5s;
+  }
+}
+
+// ==================== 遮罩自定义样式 ====================
+
+.el-overlay--custom {
+  // 自定义样式可以在这里覆盖
+}

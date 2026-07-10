@@ -1,0 +1,365 @@
+// ============================================
+// Element Plus Popconfirm 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-popconfirm.css
+// ============================================
+
+// ==================== 气泡确认框 ====================
+
+.el-popconfirm {
+  // ==================== 气泡容器 ====================
+
+  .el-popconfirm__main {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+
+    // ==================== 图标 ====================
+
+    .el-popconfirm__icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 16px;
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  // ==================== 确认框操作按钮 ====================
+
+  .el-popconfirm__action {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+
+    .el-button {
+      padding: 6px 12px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 22px;
+      border-radius: var(--radius);
+
+      &--text {
+        color: hsl(var(--foreground));
+        background-color: transparent;
+        border: none;
+
+        &:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--background));
+        }
+      }
+
+      &--primary {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+
+        &:hover {
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--primary));
+        }
+      }
+    }
+  }
+
+  // ==================== 确认框宽度 ====================
+
+  &.el-popconfirm--narrow {
+    min-width: 200px;
+  }
+
+  &.el-popconfirm--wide {
+    min-width: 300px;
+  }
+
+  // ==================== 确认框内容对齐 ====================
+
+  &.el-popconfirm--center {
+    .el-popconfirm__action {
+      justify-content: center;
+    }
+  }
+
+  &.el-popconfirm--left {
+    .el-popconfirm__action {
+      justify-content: flex-start;
+    }
+  }
+
+  // ==================== 确认框按钮顺序 ====================
+
+  &.el-popconfirm--reverse {
+    .el-popconfirm__action {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+// ==================== Popover 基础样式 ====================
+
+.el-popover {
+  min-width: 150px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+  // ==================== 弹出框标题 ====================
+
+  .el-popconfirm__title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+
+    .el-icon {
+      font-size: 16px;
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  // =================── 弹出框头部 ====================
+
+  .el-popover__header {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    border-bottom: 1px solid hsl(var(--foreground));
+  }
+
+  // ==================== 弹出框关闭按钮 ====================
+
+  .el-popover__close {
+    font-size: 16px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 确认框类型变体 ====================
+
+.el-popconfirm--warning {
+  .el-popconfirm__icon {
+    color: hsl(var(--foreground-secondary));
+  }
+}
+
+.el-popconfirm--danger {
+  .el-popconfirm__icon {
+    color: hsl(var(--foreground-secondary));
+  }
+}
+
+.el-popconfirm--info {
+  .el-popconfirm__icon {
+    color: hsl(var(--foreground-secondary));
+  }
+}
+
+.el-popconfirm--success {
+  .el-popconfirm__icon {
+    color: hsl(var(--foreground-secondary));
+  }
+}
+
+// ==================== 确认框尺寸变体 ====================
+
+.el-popconfirm--small {
+  .el-popconfirm__main {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 20px;
+
+    .el-popconfirm__icon {
+      font-size: 14px;
+    }
+  }
+
+  .el-popconfirm__action {
+    .el-button {
+      padding: 4px 10px;
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+}
+
+.el-popconfirm--large {
+  .el-popconfirm__main {
+    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 24px;
+
+    .el-popconfirm__icon {
+      font-size: 18px;
+    }
+  }
+
+  .el-popconfirm__action {
+    .el-button {
+      padding: 8px 16px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+}
+
+// ==================== 确认框箭头 ====================
+
+.el-popper {
+  &.is-light {
+    .el-popper__arrow {
+      border-color: hsl(var(--border));
+
+      &::after {
+        border-color: hsl(var(--border));
+      }
+    }
+  }
+
+  &.is-dark {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+
+    .el-popper__arrow {
+      border-color: hsl(var(--border));
+
+      &::after {
+        border-color: hsl(var(--border));
+      }
+    }
+
+    .el-popconfirm__main {
+      color: hsl(var(--foreground));
+    }
+
+    .el-popconfirm__title {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 确认框按钮样式 ====================
+
+.el-popconfirm__action {
+  .el-button--default {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--primary));
+    }
+  }
+
+  .el-button--primary {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+
+    &:hover {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+    }
+
+    &:active {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+// ==================== 确认框禁用状态 ====================
+
+.el-popconfirm.is-disabled {
+  .el-popconfirm__action {
+    .el-button {
+      &.is-disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+  }
+}
+
+// ==================== 确认框加载状态 ====================
+
+.el-popconfirm.is-loading {
+  .el-popconfirm__action {
+    .el-button--primary {
+      .el-icon {
+        animation: rotating 1s linear infinite;
+      }
+    }
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 确认框图标样式 ====================
+
+.el-popconfirm__icon {
+  &.el-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// ==================== 确认框自定义内容 ====================
+
+.el-popconfirm__custom-content {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 确认框分割线 ====================
+
+.el-popconfirm__divider {
+  height: 1px;
+  margin: 12px 0;
+  background-color: hsl(var(--background));
+}
+
+// ==================== 确认框底部描述 ====================
+
+.el-popconfirm__footer {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+  text-align: center;
+}

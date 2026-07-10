@@ -1,0 +1,662 @@
+// ============================================
+// Element Plus Icon 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-icon.css
+// ============================================
+
+// ==================== 图标容器 ====================
+
+.el-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  vertical-align: middle;
+  color: hsl(var(--foreground-secondary));
+  transition: all 0.2s;
+
+  // ==================== SVG 图标 ====================
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentcolor;
+  }
+
+  // ==================== 悬停状态 ====================
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  // ==================== 点击状态 ====================
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    color: hsl(var(--foreground-disabled));
+    pointer-events: none;
+    cursor: not-allowed;
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  // ==================== 点击态 ====================
+
+  &.is-clickable {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  // ==================== 加载状态 ====================
+
+  &.is-loading {
+    animation: icon-loading 1s linear infinite;
+  }
+}
+
+@keyframes icon-loading {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 图标尺寸变体 ====================
+
+.el-icon--small {
+  font-size: 12px;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.el-icon--default {
+  font-size: 16px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.el-icon--medium {
+  font-size: 20px;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.el-icon--large {
+  font-size: 24px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.el-icon--xlarge {
+  font-size: 32px;
+
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// ==================== 图标颜色变体 ====================
+
+.el-icon--primary {
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-icon--success {
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-icon--warning {
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-icon--danger {
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-icon--info {
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-icon--muted {
+  color: hsl(var(--foreground-secondary));
+}
+
+.el-icon--secondary {
+  color: hsl(var(--foreground-secondary));
+}
+
+// ==================== 图标背景 ====================
+
+.el-icon--bg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+}
+
+.el-icon--bg-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: hsl(var(--foreground-secondary));
+  background-color: hsl(var(--primary) / 10%);
+  border-radius: var(--radius);
+}
+
+.el-icon--bg-success {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: hsl(var(--foreground-secondary));
+  background-color: hsl(var(--success) / 10%);
+  border-radius: var(--radius);
+}
+
+.el-icon--bg-warning {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: hsl(var(--foreground-secondary));
+  background-color: hsl(var(--warning) / 10%);
+  border-radius: var(--radius);
+}
+
+.el-icon--bg-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: hsl(var(--foreground-secondary));
+  background-color: hsl(var(--destructive) / 10%);
+  border-radius: var(--radius);
+}
+
+.el-icon--bg-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: hsl(var(--foreground-secondary));
+  background-color: hsl(var(--info) / 10%);
+  border-radius: var(--radius);
+}
+
+// ==================== 图标形状变体 ====================
+
+.el-icon--circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: hsl(var(--background));
+  border-radius: 50%;
+}
+
+.el-icon--square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+}
+
+.el-icon--rounded {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: hsl(var(--background));
+  border-radius: calc(var(--radius) / 2);
+}
+
+// ==================== 图标旋转 ====================
+
+.el-icon--rotate-45 {
+  transform: rotate(45deg);
+}
+
+.el-icon--rotate-90 {
+  transform: rotate(90deg);
+}
+
+.el-icon--rotate-135 {
+  transform: rotate(135deg);
+}
+
+.el-icon--rotate-180 {
+  transform: rotate(180deg);
+}
+
+.el-icon--rotate-225 {
+  transform: rotate(225deg);
+}
+
+.el-icon--rotate-270 {
+  transform: rotate(270deg);
+}
+
+.el-icon--rotate-315 {
+  transform: rotate(315deg);
+}
+
+// ==================== 图标翻转 ====================
+
+.el-icon--flip-horizontal {
+  transform: scaleX(-1);
+}
+
+.el-icon--flip-vertical {
+  transform: scaleY(-1);
+}
+
+// ==================== 图标动画 ====================
+
+.el-icon--spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.el-icon--spin-reverse {
+  animation: icon-spin-reverse 1s linear infinite;
+}
+
+@keyframes icon-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.el-icon--pulse {
+  animation: icon-pulse 1s ease-in-out infinite;
+}
+
+@keyframes icon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.el-icon--bounce {
+  animation: icon-bounce 1s ease-in-out infinite;
+}
+
+@keyframes icon-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-25%);
+  }
+}
+
+.el-icon--shake {
+  animation: icon-shake 0.5s ease-in-out infinite;
+}
+
+@keyframes icon-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+// ==================== 图标边框 ====================
+
+.el-icon--border {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.el-icon--border-dashed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px dashed hsl(var(--foreground));
+  border-radius: var(--radius);
+}
+
+.el-icon--border-dotted {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px dotted hsl(var(--foreground));
+  border-radius: var(--radius);
+}
+
+// ==================== 图标阴影 ====================
+
+.el-icon--shadow {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.el-icon--shadow-lg {
+  box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+}
+
+.el-icon--shadow-xl {
+  box-shadow: 0 10px 15px rgb(0 0 0 / 10%);
+}
+
+.el-icon--shadow-none {
+  box-shadow: none;
+}
+
+// ==================== 图标内边距 ====================
+
+.el-icon--p-1 {
+  padding: 4px;
+}
+
+.el-icon--p-2 {
+  padding: 8px;
+}
+
+.el-icon--p-3 {
+  padding: 12px;
+}
+
+.el-icon--p-4 {
+  padding: 16px;
+}
+
+.el-icon--p-5 {
+  padding: 20px;
+}
+
+// ==================== 图标外边距 ====================
+
+.el-icon--m-1 {
+  margin: 4px;
+}
+
+.el-icon--m-2 {
+  margin: 8px;
+}
+
+.el-icon--m-3 {
+  margin: 12px;
+}
+
+.el-icon--m-4 {
+  margin: 16px;
+}
+
+.el-icon--m-5 {
+  margin: 20px;
+}
+
+// ==================== 图标位置 ====================
+
+.el-icon--left {
+  margin-right: 8px;
+}
+
+.el-icon--right {
+  margin-left: 8px;
+}
+
+.el-icon--top {
+  margin-bottom: 8px;
+}
+
+.el-icon--bottom {
+  margin-top: 8px;
+}
+
+// ==================== 图标固定宽度 ====================
+
+.el-icon--fw {
+  width: 1em;
+  text-align: center;
+}
+
+// ==================== 图标堆叠 ====================
+
+.el-icon-stack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+
+  .el-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .el-icon--stack-1x {
+    z-index: 1;
+    font-size: 1em;
+  }
+
+  .el-icon--stack-2x {
+    z-index: 2;
+    font-size: 2em;
+  }
+}
+
+// ==================== 图标列表 ====================
+
+.el-icon-list {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+}
+
+// ==================== 图标按钮 ====================
+
+.el-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: hsl(var(--foreground-secondary));
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius);
+  transition: all 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+  }
+
+  &:active {
+    background-color: hsl(var(--primary) / 10%);
+  }
+
+  &.is-disabled {
+    color: hsl(var(--foreground-disabled));
+    cursor: not-allowed;
+    background-color: transparent;
+  }
+}
+
+// ==================== 图标链接 ====================
+
+.el-icon-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: hsl(var(--foreground-secondary));
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+  }
+
+  &:visited {
+    color: hsl(var(--foreground));
+  }
+
+  &:active {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 图标徽章 ====================
+
+.el-icon-badge {
+  position: relative;
+  display: inline-flex;
+
+  .el-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    transform: translate(50%, -50%);
+  }
+}
+
+// ==================== 图标工具提示 ====================
+
+.el-icon-tooltip {
+  cursor: help;
+  border-bottom: 1px dotted hsl(var(--foreground));
+}
+
+// ==================== 图标自定义样式 ====================
+
+.el-icon--custom {
+  // 自定义样式可以在这里覆盖
+}
+
+// ==================== 图标响应式 ====================
+
+@media (max-width: 768px) {
+  .el-icon--responsive {
+    font-size: 14px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .el-icon--responsive {
+    font-size: 15px;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+@media (min-width: 1025px) {
+  .el-icon--responsive {
+    font-size: 16px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+// ==================== 图标隐藏 ====================
+
+.el-icon--hidden {
+  display: none;
+}
+
+// ==================== 图标可见性 ====================
+
+.el-icon--invisible {
+  visibility: hidden;
+}
+
+// ==================== 图标透明度 ====================
+
+.el-icon--opacity-1 {
+  opacity: 0.1;
+}
+
+.el-icon--opacity-2 {
+  opacity: 0.25;
+}
+
+.el-icon--opacity-3 {
+  opacity: 0.5;
+}
+
+.el-icon--opacity-4 {
+  opacity: 0.75;
+}
+
+.el-icon--opacity-5 {
+  opacity: 1;
+}

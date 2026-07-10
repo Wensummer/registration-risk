@@ -1,0 +1,278 @@
+// ============================================
+// 重要：在引入 Element Plus 之前先定义 SCSS 变量覆盖
+// 通过 SCSS 层面覆盖，从源头解决 CSS 变量被覆盖的问题
+// ============================================
+
+// 覆盖 Element Plus 的 SCSS 变量（编译时生效）
+// 必须在引入 Element Plus 之前定义这些变量
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': hsl(217 86% 54%),
+    ),
+    'success': (
+      'base': hsl(156 84% 42%),
+    ),
+    'warning': (
+      'base': hsl(21 96% 64%),
+    ),
+    'danger': (
+      'base': hsl(9 100% 65%),
+    ),
+    'error': (
+      'base': hsl(9 100% 65%),
+    ),
+    'info': (
+      'base': hsl(0 0% 60%),
+    ),
+  ),
+  $border-radius: (
+    'base': 6px,
+    'small': 4px,
+    'large': 8px,
+    'round': 20px,
+    'circle': 100%,
+  )
+);
+
+// Element Plus 样式引入（现在会使用上面定义的 SCSS 变量）
+@use 'element-plus/theme-chalk/src/index';
+@use 'element-plus/theme-chalk/src/var';
+
+// UDP 设计令牌和变量覆盖（必须在 Element Plus 之后）
+//@use '../../../@core/base/design/src/index.ts';
+
+// UDP Element Plus 变量覆盖
+// @use './variables.scss';
+
+// UDP Element Plus 组件样式覆盖
+@use './element-plus/index.scss' as el-override;
+
+// 主题样式
+// @use './themes/light.scss';
+// @use './themes/dark.scss';
+
+// ============================================
+// CSS 变量覆盖 - 使用 !important 确保优先级
+// 这些变量会覆盖 Element Plus 的默认变量值
+// ============================================
+:root {
+  // 文字
+  --el-text-color-primary: hsl(var(--foreground)/100%) !important;
+  --el-text-color-regular: hsl(var(--foreground-regular)/100%) !important;
+  --el-text-color-secondary: hsl(var(--foreground-secondary)/100%) !important;
+  --el-text-color-placeholder: hsl(
+    var(--foreground-placeholder)/100%
+  ) !important;
+  --el-text-color-disabled: hsl(var(--foreground-disabled)/100%) !important;
+  --el-disabled-text-color: hsl(var(--foreground-disabled)/100%) !important;
+
+  // 背景
+  --el-bg-color: hsl(var(--background)) !important;
+  --el-bg-color-overlay: hsl(var(--popover)) !important;
+  --el-bg-color-page: hsl(var(--background-deep)) !important;
+
+  // 边框
+  --el-border-color: hsl(var(--border)/100%) !important;
+  --el-border-color-dark: hsl(var(--border)/100%) !important;
+  --el-border-color-extra-light: hsl(var(--border)/100%) !important;
+  --el-border-color-hover: hsl(var(--accent)/100%) !important;
+  --el-border-color-light: hsl(var(--border)/100%) !important;
+  --el-border-color-lighter: hsl(var(--border)/100%) !important;
+
+  // 圆角
+  --el-border-radius-base: var(--radius) !important;
+
+  // Danger/Error 颜色
+  --el-color-danger: hsl(var(--destructive-500)) !important;
+  --el-color-danger-dark-2: hsl(var(--destructive-active)) !important;
+  --el-color-danger-light-3: hsl(var(--destructive-400)) !important;
+  --el-color-danger-light-5: hsl(var(--destructive-300)) !important;
+  --el-color-danger-light-7: hsl(var(--destructive-200)) !important;
+  --el-color-danger-light-8: hsl(var(--destructive-100)) !important;
+  --el-color-danger-light-9: hsl(var(--destructive-50)) !important;
+  --el-color-error: hsl(var(--destructive)) !important;
+  --el-color-error-dark-2: hsl(var(--destructive-active)) !important;
+  --el-color-error-light-3: hsl(var(--destructive-400)) !important;
+  --el-color-error-light-5: hsl(var(--destructive-300)) !important;
+  --el-color-error-light-7: hsl(var(--destructive-200)) !important;
+  --el-color-error-light-8: hsl(var(--destructive-100)) !important;
+  --el-color-error-light-9: hsl(var(--destructive-50)) !important;
+
+  // Info 颜色
+  --el-color-info: hsl(var(--info)) !important;
+  --el-color-info-dark-2: hsl(var(--info-active)) !important;
+  --el-color-info-light-3: hsl(var(--info-400)) !important;
+  --el-color-info-light-5: hsl(var(--info-300)) !important;
+  --el-color-info-light-7: hsl(var(--info-200)) !important;
+  --el-color-info-light-8: hsl(var(--info-100)) !important;
+  --el-color-info-light-9: hsl(var(--info-50)) !important;
+
+  // Primary 颜色
+  --el-color-primary: hsl(var(--primary)) !important;
+  --el-color-primary-dark-2: hsl(var(--primary-active)) !important;
+  --el-color-primary-light-3: hsl(var(--primary-400)) !important;
+  --el-color-primary-light-5: hsl(var(--primary-300)) !important;
+  --el-color-primary-light-7: hsl(var(--primary-200)) !important;
+  --el-color-primary-light-8: hsl(var(--primary-100)) !important;
+  --el-color-primary-light-9: hsl(var(--primary-50)) !important;
+
+  // Success 颜色
+  --el-color-success: hsl(var(--success)) !important;
+  --el-color-success-dark-2: hsl(var(--success-active)) !important;
+  --el-color-success-light-3: hsl(var(--success-400)) !important;
+  --el-color-success-light-5: hsl(var(--success-300)) !important;
+  --el-color-success-light-7: hsl(var(--success-200)) !important;
+  --el-color-success-light-8: hsl(var(--success-100)) !important;
+  --el-color-success-light-9: hsl(var(--success-50)) !important;
+
+  // Warning 颜色
+  --el-color-warning: hsl(var(--warning)) !important;
+  --el-color-warning-dark-2: hsl(var(--warning-active)) !important;
+  --el-color-warning-light-3: hsl(var(--warning-400)) !important;
+  --el-color-warning-light-5: hsl(var(--warning-300)) !important;
+  --el-color-warning-light-7: hsl(var(--warning-200)) !important;
+  --el-color-warning-light-8: hsl(var(--warning-100)) !important;
+  --el-color-warning-light-9: hsl(var(--warning-50)) !important;
+
+  // Fill 填充色
+  --el-fill-color: hsl(var(--accent)) !important;
+  --el-fill-color-blank: hsl(var(--background)) !important;
+  --el-fill-color-light: hsl(var(--accent)) !important;
+  --el-fill-color-lighter: hsl(var(--accent-lighter)) !important;
+  --el-fill-color-dark: hsl(var(--accent-dark)) !important;
+  --el-fill-color-darker: hsl(var(--accent-darker)) !important;
+
+  // 组件大小（高度）
+  --el-component-size: var(--base-height) !important;
+  --el-component-size-large: var(--large-height) !important;
+  --el-component-size-small: var(--small-height) !important;
+
+  // 遮罩
+  --el-mask-color: var(--overlay) !important;
+}
+
+/**
+ * 隐藏箭头
+ */
+.udp-hide-arrow .el-popper__arrow {
+  display: none !important;
+}
+
+.el-card {
+  --el-card-border-radius: var(--radius) !important;
+}
+
+.form-valid-error {
+  /** select 选择器的样式 */
+  .el-select .el-select__wrapper {
+    box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+  }
+
+  /** input 选择器的样式 */
+  .el-input .el-input__wrapper {
+    box-shadow: 0 0 0 1px var(--el-color-danger) inset;
+  }
+
+  /** radio和checkbox 选择器的样式 */
+  .el-radio .el-radio__inner,
+  .el-checkbox .el-checkbox__inner {
+    border: 1px solid var(--el-color-danger);
+  }
+
+  .el-checkbox-button .el-checkbox-button__inner,
+  .el-radio-button .el-radio-button__inner {
+    border: 1px solid var(--el-color-danger);
+  }
+
+  .el-checkbox-button:first-child .el-checkbox-button__inner,
+  .el-radio-button:first-child .el-radio-button__inner {
+    border-left: 1px solid var(--el-color-danger);
+  }
+
+  .el-checkbox-button:not(:first-child) .el-checkbox-button__inner,
+  .el-radio-button:not(:first-child) .el-radio-button__inner {
+    border-left: none;
+  }
+
+  .el-textarea .el-textarea__inner {
+    border: 1px solid var(--el-color-danger);
+  }
+}
+
+html .el-loading-mask {
+  z-index: 1000;
+}
+
+/** 表格样式 */
+.el-table.is-scrolling-none th.el-table-fixed-column--left,
+.el-table.is-scrolling-none th.el-table-fixed-column--right,
+.el-table--striped th.el-table__cell.is-leaf,
+.el-table th.el-table__cell.is-leaf,
+.el-table-v2__header-cell {
+  @apply text-foreground bg-primary-50 border-b-0 border-none py-[calc(var(--table-row-padding)-4px)] font-bold dark:bg-gray-800 !important;
+}
+
+.el-table--striped td.el-table__cell {
+  @apply border-b-0 py-[var(--table-row-padding)] !important;
+}
+
+.el-table__body td.el-table__cell {
+  background-color: inherit;
+}
+
+.el-table.el-table--striped.el-table--fit .el-table__inner-wrapper::before {
+  width: 0 !important;
+}
+
+/** 基础高度 */
+.el-form-item.el-form-item--label-left .el-form-item__label,
+.el-form-item.el-form-item--label-right .el-form-item__label {
+  @apply h-[var(--base-height)];
+}
+
+.el-select__wrapper {
+  @apply min-h-[var(--base-height)];
+}
+
+.el-tag {
+  --el-tag-font-size: calc(var(--font-size-base) * 0.875);
+}
+
+.el-tag--small {
+  --el-tag-font-size: calc(var(--font-size-base) * 0.75);
+}
+
+/* 全局：Element Plus 弹层宽度微调 */
+
+/* 树选择(TreeSelect) 下拉/提示最大宽度，避免在抽屉表单中铺满 */
+html body .el-tree-select__popper {
+  width: auto;
+  max-width: 600px !important;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* 多选下拉折叠标签(+N)的提示最大宽度 */
+html body .el-select__collapse-tags-tooltip {
+  max-width: 600px !important;
+}
+
+/* 选择（Select）下拉/提示最大宽度，避免在抽屉表单中铺满 */
+.el-popper.el-tooltip .el-select__selection {
+  max-width: 600px !important;
+}
+
+/* 解决ElEmpty背景色问题 */
+html.dark .el-empty {
+  --el-empty-fill-color-0: var(--el-color-black) !important;
+  --el-empty-fill-color-1: #4b4b52 !important;
+  --el-empty-fill-color-2: #36383d !important;
+  --el-empty-fill-color-3: #1e1e20 !important;
+  --el-empty-fill-color-4: #262629 !important;
+  --el-empty-fill-color-5: #202124 !important;
+  --el-empty-fill-color-6: #212224 !important;
+  --el-empty-fill-color-7: #1b1c1f !important;
+  --el-empty-fill-color-8: #1c1d1f !important;
+  --el-empty-fill-color-9: #18181a !important;
+}

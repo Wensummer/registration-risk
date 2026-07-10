@@ -1,0 +1,196 @@
+// ============================================
+// Element Plus Result 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-result.css
+// ============================================
+
+// ==================== 结果容器 ====================
+
+.el-result {
+  padding: 32px 16px;
+  text-align: center;
+
+  // ==================== 结果图标 ====================
+
+  .el-result__icon {
+    margin-bottom: 16px;
+    font-size: 64px;
+
+    .el-icon {
+      font-size: 64px;
+    }
+
+    &.is-success {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-warning {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-error {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-info {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 结果标题 ====================
+
+  .el-result__title {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 结果副标题 ====================
+
+  .el-result__subtitle {
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 结果内容 ====================
+
+  .el-result__content {
+    padding: 0;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 成功结果 ====================
+
+.el-result--success {
+  .el-result__title {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 警告结果 ====================
+
+.el-result--warning {
+  .el-result__title {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 错误结果 ====================
+
+.el-result--error {
+  .el-result__title {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 信息结果 ====================
+
+.el-result--info {
+  .el-result__title {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 404 结果 ====================
+
+.el-result--404 {
+  .el-result__title {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__image {
+    width: 200px;
+    height: 120px;
+    margin: 0 auto 24px;
+
+    svg {
+      fill: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 500 结果 ====================
+
+.el-result--500 {
+  .el-result__title {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__subtitle {
+    color: hsl(var(--foreground));
+  }
+
+  .el-result__image {
+    width: 200px;
+    height: 120px;
+    margin: 0 auto 24px;
+
+    svg {
+      fill: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 结果尺寸变体 ====================
+
+.el-result--small {
+  .el-result__icon {
+    margin-bottom: 12px;
+    font-size: 48px;
+  }
+
+  .el-result__title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .el-result__subtitle {
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+.el-result--large {
+  .el-result__icon {
+    margin-bottom: 20px;
+    font-size: 80px;
+  }
+
+  .el-result__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .el-result__subtitle {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

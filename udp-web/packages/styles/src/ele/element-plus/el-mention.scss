@@ -1,0 +1,15 @@
+// ============================================
+// Element Plus Message 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-message.css
+// ============================================
+
+// ==================== 下拉容器 ====================
+
+.el-mention-dropdown {
+  --el-mention-option-hover-background: var(--el-color-primary-light-8);
+  --el-mention-option-color: hsl(var(--foreground));
+  --el-mention-option-height: var(--base-height);
+
+  border-radius: calc(var(--radius) + 2px);
+}

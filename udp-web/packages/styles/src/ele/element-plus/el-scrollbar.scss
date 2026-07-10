@@ -1,0 +1,587 @@
+// ============================================
+// Element Plus Scrollbar 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-scrollbar.css
+// ============================================
+
+// ==================== 滚动条容器 ====================
+
+.el-scrollbar {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  // ==================== 滚动条包装器 ====================
+
+  .el-scrollbar__wrap {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden auto;
+
+    &--hidden-default {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    // ==================== 自定义滚动条样式 ====================
+
+    &::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: hsl(var(--background));
+      border-radius: 3px;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+  }
+
+  // ==================== 水平滚动条 ====================
+
+  .el-scrollbar__wrap--x-hidden {
+    overflow-x: hidden;
+  }
+
+  .el-scrollbar__wrap--y-hidden {
+    overflow-y: hidden;
+  }
+
+  // ==================== 滚动条视图 ====================
+
+  .el-scrollbar__view {
+    width: 100%;
+    height: 100%;
+  }
+
+  // ==================== 滚动条轨道 ====================
+
+  .el-scrollbar__bar {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    z-index: 1;
+    background-color: hsl(var(--background));
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    &.is-vertical {
+      top: 2px;
+      right: 2px;
+      bottom: 2px;
+      width: 6px;
+
+      .el-scrollbar__thumb {
+        width: 100%;
+        background-color: hsl(var(--background));
+        border-radius: 3px;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+
+    &.is-horizontal {
+      right: 2px;
+      bottom: 2px;
+      left: 2px;
+      height: 6px;
+
+      .el-scrollbar__thumb {
+        height: 100%;
+        background-color: hsl(var(--background));
+        border-radius: 3px;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+  }
+
+  // ==================== 悬停显示滚动条 ====================
+
+  &:hover {
+    .el-scrollbar__bar {
+      opacity: 1;
+    }
+  }
+
+  // ==================== 总是显示滚动条 ====================
+
+  &.is-always-on {
+    .el-scrollbar__bar {
+      opacity: 1;
+    }
+  }
+}
+
+// ==================== 滚动条尺寸变体 ====================
+
+.el-scrollbar--small {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+  }
+
+  .el-scrollbar__bar {
+    &.is-vertical {
+      width: 4px;
+    }
+
+    &.is-horizontal {
+      height: 4px;
+    }
+  }
+}
+
+.el-scrollbar--large {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+  }
+
+  .el-scrollbar__bar {
+    &.is-vertical {
+      width: 10px;
+    }
+
+    &.is-horizontal {
+      height: 10px;
+    }
+  }
+}
+
+// ==================== 滚动条颜色变体 ====================
+
+.el-scrollbar--primary {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar-thumb {
+      background-color: hsl(var(--primary) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+
+  .el-scrollbar__bar {
+    background-color: hsl(var(--primary) / 30%);
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    .el-scrollbar__thumb {
+      background-color: hsl(var(--primary) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+}
+
+.el-scrollbar--success {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar-thumb {
+      background-color: hsl(var(--success) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+
+  .el-scrollbar__bar {
+    background-color: hsl(var(--success) / 30%);
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    .el-scrollbar__thumb {
+      background-color: hsl(var(--success) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+}
+
+.el-scrollbar--warning {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar-thumb {
+      background-color: hsl(var(--warning) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+
+  .el-scrollbar__bar {
+    background-color: hsl(var(--warning) / 30%);
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    .el-scrollbar__thumb {
+      background-color: hsl(var(--warning) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+}
+
+.el-scrollbar--danger {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar-thumb {
+      background-color: hsl(var(--destructive) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+
+  .el-scrollbar__bar {
+    background-color: hsl(var(--destructive) / 30%);
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    .el-scrollbar__thumb {
+      background-color: hsl(var(--destructive) / 50%);
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+}
+
+// ==================== 滚动条圆角变体 ====================
+
+.el-scrollbar--rounded {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+    }
+  }
+
+  .el-scrollbar__bar {
+    border-radius: 10px;
+
+    .el-scrollbar__thumb {
+      border-radius: 10px;
+    }
+  }
+}
+
+.el-scrollbar--square {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar-thumb {
+      border-radius: 0;
+    }
+  }
+
+  .el-scrollbar__bar {
+    border-radius: 0;
+
+    .el-scrollbar__thumb {
+      border-radius: 0;
+    }
+  }
+}
+
+// ==================== 滚动条禁用 ====================
+
+.el-scrollbar.is-disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+// ==================== 滚动条隐藏 ====================
+
+.el-scrollbar--hidden {
+  .el-scrollbar__wrap {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .el-scrollbar__bar {
+    display: none;
+  }
+}
+
+// ==================== 滚动条自动隐藏 ====================
+
+.el-scrollbar--auto-hide {
+  .el-scrollbar__bar {
+    opacity: 0;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  &:hover .el-scrollbar__bar {
+    opacity: 1;
+  }
+}
+
+// ==================== 滚动条嵌套 ====================
+
+.el-scrollbar--nested {
+  .el-scrollbar__wrap {
+    &::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+  }
+}
+
+// ==================== 滚动条平滑滚动 ====================
+
+.el-scrollbar--smooth {
+  .el-scrollbar__wrap {
+    scroll-behavior: smooth;
+  }
+}
+
+// ==================== 滚动条移动端优化 ====================
+
+@media (max-width: 768px) {
+  .el-scrollbar--mobile {
+    .el-scrollbar__wrap {
+      &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+      }
+    }
+
+    .el-scrollbar__bar {
+      &.is-vertical {
+        width: 4px;
+      }
+
+      &.is-horizontal {
+        height: 4px;
+      }
+    }
+  }
+}
+
+// ==================== 滚动条动画 ====================
+
+.el-scrollbar__thumb {
+  transition: background-color 0.3s ease-in-out;
+}
+
+// ==================== 滚动条拖拽样式 ====================
+
+.el-scrollbar__thumb.is-dragging {
+  background-color: hsl(var(--background)) !important;
+}
+
+// ==================== 滚动条阴影 ====================
+
+.el-scrollbar--shadow {
+  .el-scrollbar__bar {
+    box-shadow: 0 0 6px rgb(0 0 0 / 20%);
+  }
+}
+
+// ==================== 滚动条透明度 ====================
+
+.el-scrollbar--opacity-1 {
+  .el-scrollbar__bar {
+    opacity: 0.1;
+  }
+}
+
+.el-scrollbar--opacity-2 {
+  .el-scrollbar__bar {
+    opacity: 0.25;
+  }
+}
+
+.el-scrollbar--opacity-3 {
+  .el-scrollbar__bar {
+    opacity: 0.5;
+  }
+}
+
+.el-scrollbar--opacity-4 {
+  .el-scrollbar__bar {
+    opacity: 0.75;
+  }
+}
+
+.el-scrollbar--opacity-5 {
+  .el-scrollbar__bar {
+    opacity: 1;
+  }
+}
+
+// ==================== 滚动条位置 ====================
+
+.el-scrollbar--left {
+  .el-scrollbar__bar {
+    &.is-vertical {
+      right: auto;
+      left: 2px;
+    }
+  }
+}
+
+.el-scrollbar--top {
+  .el-scrollbar__bar {
+    &.is-horizontal {
+      top: 2px;
+      bottom: auto;
+    }
+  }
+}
+
+// ==================== 滚动条偏移 ====================
+
+.el-scrollbar--offset-1 {
+  .el-scrollbar__bar {
+    right: 4px;
+    bottom: 4px;
+  }
+}
+
+.el-scrollbar--offset-2 {
+  .el-scrollbar__bar {
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+.el-scrollbar--offset-3 {
+  .el-scrollbar__bar {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+// ==================== 滚动条渐变 ====================
+
+.el-scrollbar--gradient {
+  .el-scrollbar__bar {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--foreground-placeholder)) 100%
+    );
+  }
+}
+
+// ==================== 滚动条条纹 ====================
+
+.el-scrollbar--striped {
+  .el-scrollbar__bar {
+    background-image: linear-gradient(
+      45deg,
+      hsl(var(--muted)) 25%,
+      transparent 25%,
+      transparent 50%,
+      hsl(var(--muted)) 50%,
+      hsl(var(--muted)) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 4px 4px;
+  }
+}
+
+// ==================== 滚动条最小高度 ====================
+
+.el-scrollbar__bar.is-horizontal {
+  .el-scrollbar__thumb {
+    min-width: 20px;
+  }
+}
+
+// ==================== 滚动条最小宽度 ====================
+
+.el-scrollbar__bar.is-vertical {
+  .el-scrollbar__thumb {
+    min-height: 20px;
+  }
+}
+
+// ==================== 滚动条光晕 ====================
+
+.el-scrollbar--glow {
+  .el-scrollbar__bar {
+    &:hover {
+      box-shadow: 0 0 8px hsl(var(--primary) / 50%);
+    }
+  }
+}
+
+// ==================== 滚动条脉冲 ====================
+
+.el-scrollbar--pulse {
+  .el-scrollbar__thumb {
+    animation: scrollbar-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes scrollbar-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// ==================== 滚动条自定义样式 ====================
+
+.el-scrollbar--custom {
+  // 自定义样式可以在这里覆盖
+}

@@ -1,0 +1,382 @@
+// ============================================
+// Element Plus Statistic 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-statistic.css
+// ============================================
+
+// ==================== 统计数值容器 ====================
+
+.el-statistic {
+  // ==================== 头部标题 ====================
+
+  .el-statistic__head {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 数值内容 ====================
+
+  .el-statistic__content {
+    display: flex;
+    gap: 4px;
+    align-items: baseline;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 40px;
+    color: hsl(var(--foreground));
+
+    // ==================== 数值前缀 ====================
+
+    .el-statistic__prefix {
+      margin-right: 4px;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 28px;
+      color: hsl(var(--foreground-secondary));
+    }
+
+    // ==================== 数值 ====================
+
+    .el-statistic__number {
+      font-size: 32px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 40px;
+      color: hsl(var(--foreground));
+    }
+
+    // ==================== 数值后缀 ====================
+
+    .el-statistic__suffix {
+      margin-left: 4px;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 28px;
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+}
+
+// ==================== 统计数值尺寸变体 ====================
+
+.el-statistic--small {
+  .el-statistic__head {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  .el-statistic__content {
+    font-size: 20px;
+    line-height: 28px;
+
+    .el-statistic__prefix,
+    .el-statistic__suffix {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .el-statistic__number {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+}
+
+.el-statistic--large {
+  .el-statistic__head {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .el-statistic__content {
+    font-size: 40px;
+    line-height: 48px;
+
+    .el-statistic__prefix,
+    .el-statistic__suffix {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    .el-statistic__number {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+}
+
+// ==================== 数值颜色变体 ====================
+
+.el-statistic--primary {
+  .el-statistic__content {
+    .el-statistic__number {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+.el-statistic--success {
+  .el-statistic__content {
+    .el-statistic__number {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+.el-statistic--warning {
+  .el-statistic__content {
+    .el-statistic__number {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+.el-statistic--danger {
+  .el-statistic__content {
+    .el-statistic__number {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+.el-statistic--info {
+  .el-statistic__content {
+    .el-statistic__number {
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 倒计时 ====================
+
+.el-statistic.is-countdown {
+  .el-statistic__content {
+    .el-statistic__number {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+    }
+  }
+}
+
+// ==================== 统计数值卡片 ====================
+
+.el-statistic-card {
+  padding: 20px;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+
+  .el-statistic__head {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  .el-statistic__content {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 36px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 统计数值组 ====================
+
+.el-statistic-group {
+  display: flex;
+  gap: 24px;
+
+  .el-statistic-group__item {
+    flex: 1;
+    min-width: 0;
+
+    &:not(:last-child) {
+      padding-right: 24px;
+      border-right: 1px solid hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 统计数值图标 ====================
+
+.el-statistic__icon {
+  margin-right: 8px;
+  font-size: 24px;
+  color: hsl(var(--foreground-secondary));
+
+  &.is-primary {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-success {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-warning {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-danger {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-info {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 统计数值趋势 ====================
+
+.el-statistic__trend {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 20px;
+
+  &.is-up {
+    color: hsl(var(--foreground-secondary));
+
+    .el-icon {
+      transform: rotate(0deg);
+    }
+  }
+
+  &.is-down {
+    color: hsl(var(--foreground-secondary));
+
+    .el-icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  .el-icon {
+    font-size: 14px;
+  }
+}
+
+// ==================== 统计数值描述 ====================
+
+.el-statistic__description {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 统计数值加载状态 ====================
+
+.el-statistic.is-loading {
+  .el-statistic__content {
+    opacity: 0.5;
+
+    .el-statistic__number {
+      animation: statistic-pulse 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes statistic-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// ==================== 统计数值分隔符 ====================
+
+.el-statistic__separator {
+  margin: 0 4px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 统计数值小数点 ====================
+
+.el-statistic__decimal {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 统计数值千分位 ====================
+
+.el-statistic__kilobit {
+  margin: 0 2px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 36px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 统计数值额外内容 ====================
+
+.el-statistic__extra {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+
+  .el-statistic__extra-item {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin-right: 12px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+// ==================== 统计数值头部布局 ====================
+
+.el-statistic__head-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  .el-statistic__head {
+    margin-bottom: 0;
+  }
+
+  .el-statistic__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+// =================── 统计数值内容对齐 ====================
+
+.el-statistic--left {
+  .el-statistic__content {
+    justify-content: flex-start;
+  }
+}
+
+.el-statistic--center {
+  .el-statistic__content {
+    justify-content: center;
+  }
+}
+
+.el-statistic--right {
+  .el-statistic__content {
+    justify-content: flex-end;
+  }
+}

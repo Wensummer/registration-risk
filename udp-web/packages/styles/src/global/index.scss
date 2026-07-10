@@ -1,0 +1,47 @@
+@use '@udp-core/design/bem' as *;
+
+/* 统一滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--el-color-info-light-9);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--el-color-info-light-7);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--el-color-info-light-7);
+  }
+}
+
+/* Firefox滚动条样式 */
+* {
+  scrollbar-color: var(--el-color-info-light-7) var(--el-color-info-light-9);
+  scrollbar-width: thin;
+}
+
+/* 在暗黑模式下的滚动条样式 */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #475569;
+
+    &:hover {
+      background: #64748b;
+    }
+  }
+
+  * {
+    scrollbar-color: #475569 #1e293b;
+  }
+}
