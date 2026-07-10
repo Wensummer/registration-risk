@@ -1,0 +1,385 @@
+// ============================================
+// Element Plus Skeleton 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-skeleton.css
+// ============================================
+
+// ==================== 骨架屏容器 ====================
+
+.el-skeleton {
+  // ==================== 骨架屏项 ====================
+
+  .el-skeleton__item {
+    position: relative;
+    overflow: hidden;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+
+    // ==================== 骨架动画 ====================
+
+    &::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: '';
+      background: linear-gradient(
+        90deg,
+        hsl(var(--muted)) 0%,
+        hsl(var(--accent)) 50%,
+        hsl(var(--muted)) 100%
+      );
+      animation: skeleton-loading 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes skeleton-loading {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+// ==================== 文本骨架 ====================
+
+.el-skeleton.is-animated {
+  .el-skeleton__item {
+    &::after {
+      animation: skeleton-loading 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+// ==================== 段落骨架 ====================
+
+.el-skeleton__p {
+  &.is-first {
+    margin-top: 0;
+  }
+
+  &.is-last {
+    margin-bottom: 0;
+  }
+
+  .el-skeleton__item {
+    height: 16px;
+    margin-bottom: 12px;
+    background-color: hsl(var(--background));
+    border-radius: calc(var(--radius) / 2);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ==================== 标题骨架 ====================
+
+.el-skeleton__h1 {
+  .el-skeleton__item {
+    height: 28px;
+    margin-bottom: 16px;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+  }
+}
+
+.el-skeleton__h2 {
+  .el-skeleton__item {
+    height: 24px;
+    margin-bottom: 14px;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+  }
+}
+
+.el-skeleton__h3 {
+  .el-skeleton__item {
+    height: 20px;
+    margin-bottom: 12px;
+    background-color: hsl(var(--background));
+    border-radius: calc(var(--radius) / 2);
+  }
+}
+
+.el-skeleton__h4 {
+  .el-skeleton__item {
+    height: 18px;
+    margin-bottom: 10px;
+    background-color: hsl(var(--background));
+    border-radius: calc(var(--radius) / 2);
+  }
+}
+
+// ==================== 按钮骨架 ====================
+
+.el-skeleton__button {
+  .el-skeleton__item {
+    display: inline-block;
+    width: 80px;
+    height: 32px;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+  }
+}
+
+// ==================== 输入框骨架 ====================
+
+.el-skeleton__input {
+  .el-skeleton__item {
+    height: 32px;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+  }
+}
+
+// ==================== 图片骨架 ====================
+
+.el-skeleton__image {
+  .el-skeleton__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 200px;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+
+    .el-icon {
+      font-size: 40px;
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+}
+
+// ==================== 圆形骨架 ====================
+
+.el-skeleton__circle {
+  .el-skeleton__item {
+    width: 80px;
+    height: 80px;
+    background-color: hsl(var(--background));
+    border-radius: 50%;
+  }
+}
+
+// ==================== 正方形骨架 ====================
+
+.el-skeleton__square {
+  .el-skeleton__item {
+    width: 80px;
+    height: 80px;
+    background-color: hsl(var(--background));
+    border-radius: var(--radius);
+  }
+}
+
+// ==================== 头像骨架 ====================
+
+.el-skeleton__avatar {
+  .el-skeleton__item {
+    width: 40px;
+    height: 40px;
+    background-color: hsl(var(--background));
+    border-radius: 50%;
+  }
+}
+
+// ==================== 卡片骨架 ====================
+
+.el-skeleton-card {
+  padding: 16px;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+
+  .el-skeleton__image {
+    margin-bottom: 16px;
+  }
+
+  .el-skeleton__h3 {
+    margin-bottom: 12px;
+  }
+
+  .el-skeleton__p {
+    margin-bottom: 8px;
+  }
+}
+
+// ==================== 列表骨架 ====================
+
+.el-skeleton-list {
+  .el-skeleton__item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid hsl(var(--foreground));
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .el-skeleton__avatar {
+      margin-right: 12px;
+
+      .el-skeleton__item {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    .el-skeleton__content {
+      flex: 1;
+
+      .el-skeleton__h4 {
+        margin-bottom: 8px;
+      }
+
+      .el-skeleton__p {
+        margin-bottom: 4px;
+
+        .el-skeleton__item {
+          width: 60%;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 表格骨架 ====================
+
+.el-skeleton-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  .el-skeleton__tr {
+    border-bottom: 1px solid hsl(var(--foreground));
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .el-skeleton__td {
+      padding: 12px;
+      text-align: left;
+
+      .el-skeleton__item {
+        height: 16px;
+        background-color: hsl(var(--background));
+        border-radius: calc(var(--radius) / 2);
+      }
+    }
+  }
+}
+
+// ==================== 尺寸变体 ====================
+
+.el-skeleton--small {
+  .el-skeleton__p .el-skeleton__item {
+    height: 12px;
+    margin-bottom: 8px;
+  }
+
+  .el-skeleton__h3 .el-skeleton__item {
+    height: 16px;
+    margin-bottom: 10px;
+  }
+
+  .el-skeleton__button .el-skeleton__item {
+    width: 60px;
+    height: 24px;
+  }
+}
+
+.el-skeleton--large {
+  .el-skeleton__p .el-skeleton__item {
+    height: 20px;
+    margin-bottom: 16px;
+  }
+
+  .el-skeleton__h3 .el-skeleton__item {
+    height: 24px;
+    margin-bottom: 18px;
+  }
+
+  .el-skeleton__button .el-skeleton__item {
+    width: 100px;
+    height: 40px;
+  }
+}
+
+// ==================== 无动画模式 ====================
+
+.el-skeleton:not(.is-animated) {
+  .el-skeleton__item {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+// ==================== 自定义动画速度 ====================
+
+.el-skeleton.is-slow {
+  .el-skeleton__item {
+    &::after {
+      animation-duration: 3s;
+    }
+  }
+}
+
+.el-skeleton.is-fast {
+  .el-skeleton__item {
+    &::after {
+      animation-duration: 1s;
+    }
+  }
+}
+
+// ==================== 禁用背景色 ====================
+
+.el-skeleton--no-bg {
+  .el-skeleton__item {
+    background-color: transparent;
+
+    &::after {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        hsl(var(--accent)) 50%,
+        transparent 100%
+      );
+    }
+  }
+}
+
+// ==================== 骨架屏组合 ====================
+
+.el-skeleton__template {
+  .el-skeleton__section {
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ==================== 渐变动画 ====================
+
+.el-skeleton__item {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--muted)) 40%,
+    hsl(var(--accent)) 50%,
+    hsl(var(--muted)) 60%,
+    hsl(var(--muted)) 100%
+  );
+  background-size: 200% 100%;
+}

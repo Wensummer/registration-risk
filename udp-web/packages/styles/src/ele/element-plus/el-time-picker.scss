@@ -1,0 +1,319 @@
+// ============================================
+// Element Plus TimePicker 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-time-picker.css
+// ============================================
+
+// ==================== 时间选择器 ====================
+
+.el-time-picker {
+  // ==================== 输入框 ====================
+
+  .el-input__wrapper {
+    cursor: pointer;
+    background-color: hsl(var(--input-background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-focus {
+      border-color: hsl(var(--primary));
+      box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+    }
+  }
+
+  .el-input__inner {
+    color: hsl(var(--foreground));
+    cursor: pointer;
+
+    &::placeholder {
+      color: hsl(var(--foreground-placeholder));
+    }
+  }
+
+  // ==================== 后缀图标 ====================
+
+  .el-input__suffix {
+    color: hsl(var(--foreground-secondary));
+
+    .el-icon {
+      font-size: 14px;
+    }
+  }
+
+  // ==================== 清除按钮 ====================
+
+  .el-input__clear {
+    font-size: 14px;
+    color: hsl(var(--foreground-secondary));
+    transition: color 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-input__wrapper {
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+    }
+
+    .el-input__inner {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 只读状态 ====================
+
+  &.is-readonly {
+    .el-input__wrapper {
+      cursor: default;
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+    }
+
+    .el-input__inner {
+      cursor: default;
+    }
+  }
+}
+
+// ==================== 时间选择面板 ====================
+
+.el-picker-panel {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--input-background));
+  border: 1px solid hsl(var(--foreground));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+  // ==================== 面板头部 ====================
+
+  .el-picker-panel__header {
+    padding: 12px 16px;
+    margin: 0;
+    border-bottom: 1px solid hsl(var(--foreground));
+
+    .el-picker-panel__header-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      transition: color 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    .el-icon {
+      color: hsl(var(--foreground-secondary));
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+
+  // ==================== 时间滚动面板 ====================
+
+  .el-time-panel {
+    background-color: hsl(var(--input-background));
+    border: 1px solid hsl(var(--foreground));
+    border-radius: var(--radius);
+
+    // ==================== 面板内容 ====================
+
+    .el-time-panel__content {
+      &::before,
+      &::after {
+        border-top: 1px solid hsl(var(--foreground));
+        border-bottom: 1px solid hsl(var(--foreground));
+      }
+
+      .el-time-spinner__item {
+        height: 32px;
+        font-size: 14px;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+        transition: all 0.2s;
+
+        &:hover:not(.is-disabled):not(.is-active) {
+          background-color: hsl(var(--input-background));
+        }
+
+        &.is-active {
+          font-weight: 500;
+          color: hsl(var(--foreground-disabled));
+        }
+
+        &.is-disabled {
+          color: hsl(var(--foreground-disabled));
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    // ==================== 面板底部 ====================
+
+    .el-time-panel__footer {
+      padding: 8px;
+      border-top: 1px solid hsl(var(--foreground));
+
+      .el-button {
+        margin: 0 4px;
+
+        &.confirm {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--input-background));
+          border-color: hsl(var(--border));
+
+          &:hover {
+            background-color: hsl(var(--input-background));
+            border-color: hsl(var(--primary));
+          }
+        }
+
+        &.cancel {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--input-background));
+          border-color: hsl(var(--border));
+
+          &:hover {
+            color: hsl(var(--foreground));
+            border-color: hsl(var(--primary));
+          }
+        }
+      }
+    }
+
+    // ==================== 标题 ====================
+
+    .el-time-panel__title {
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      border-bottom: 1px solid hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 时间范围面板 ====================
+
+  .el-time-range-picker {
+    .el-time-range-picker__header {
+      padding: 12px 16px;
+      border-bottom: 1px solid hsl(var(--foreground));
+
+      .el-icon {
+        color: hsl(var(--foreground-secondary));
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+
+    .el-time-range-picker__content {
+      .el-time-range-picker__cell {
+        .el-time-range-picker__header {
+          padding: 8px 0;
+          font-size: 12px;
+          line-height: 20px;
+          color: hsl(var(--foreground));
+          text-align: center;
+        }
+
+        .el-time-spinner__item {
+          height: 32px;
+          font-size: 14px;
+          line-height: 22px;
+          color: hsl(var(--foreground));
+          transition: all 0.2s;
+
+          &:hover:not(.is-disabled):not(.is-active) {
+            background-color: hsl(var(--input-background));
+          }
+
+          &.is-active {
+            font-weight: 500;
+            color: hsl(var(--foreground-disabled));
+          }
+
+          &.is-disabled {
+            color: hsl(var(--foreground-disabled));
+            cursor: not-allowed;
+          }
+        }
+      }
+    }
+
+    .el-time-range-picker__footer {
+      padding: 8px;
+      border-top: 1px solid hsl(var(--foreground));
+    }
+  }
+
+  // =================── 箭头指示器 ====================
+
+  .el-time-spinner__arrow {
+    font-size: 14px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 尺寸变体 ====================
+
+.el-time-picker--small {
+  .el-input__inner {
+    font-size: 12px;
+  }
+}
+
+.el-time-picker--large {
+  .el-input__inner {
+    font-size: 16px;
+  }
+}
+
+// ==================== 时间滚动条样式 ====================
+
+.el-time-panel__content .el-time-spinner__wrapper {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--input-background));
+    border-radius: 3px;
+
+    &:hover {
+      background-color: hsl(var(--input-background));
+    }
+  }
+}
+
+// ==================== 时间精确选择 ====================
+
+.el-time-spinner {
+  .el-time-spinner__list {
+    &::after {
+      height: 96px;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+// ============================================
+// Element Plus Empty 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-empty.css
+// ============================================
+
+// ==================== 空状态容器 ====================
+
+.el-empty {
+  box-sizing: border-box;
+  padding: 32px 16px;
+  text-align: center;
+
+  // ==================== 空状态图片 ====================
+
+  .el-empty__image {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 16px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      fill: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 空状态描述 ====================
+
+  .el-empty__description {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 空状态底部 ====================
+
+  .el-empty__bottom {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+}
+
+// ==================== 空状态尺寸变体 ====================
+
+// 小号空状态
+.el-empty--small {
+  .el-empty__image {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 12px;
+  }
+
+  .el-empty__description {
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+// 大号空状态
+.el-empty--large {
+  .el-empty__image {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+  }
+
+  .el-empty__description {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,534 @@
+// ============================================
+// Element Plus RadioButton 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-radio-button.css
+// ============================================
+
+// ==================== 单选框按钮 ====================
+
+.el-radio-button {
+  position: relative;
+  display: inline-block;
+
+  // ==================== 单选框输入 ====================
+
+  .el-radio-button__input {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  // ==================== 单选框标签 ====================
+
+  .el-radio-button__inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--background));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--primary));
+    }
+  }
+
+  // ==================== 选中状态 ====================
+
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      box-shadow: -1px 0 0 0 hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+
+      &:hover {
+        color: hsl(var(--foreground-disabled));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+      }
+    }
+
+    &.is-active {
+      .el-radio-button__inner {
+        color: hsl(var(--foreground-disabled));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+    }
+  }
+
+  // ==================== 第一个按钮 ====================
+
+  &:first-child {
+    .el-radio-button__inner {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  // ==================== 最后一个按钮 ====================
+
+  &:last-child {
+    .el-radio-button__inner {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  // ==================== 中间按钮 ====================
+
+  &:not(:first-child):not(:last-child) {
+    .el-radio-button__inner {
+      border-radius: 0;
+    }
+  }
+}
+
+// ==================== 单选框按钮组 ====================
+
+.el-radio-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+
+  // ==================== 按钮组样式 ====================
+
+  &.is-button-group {
+    .el-radio-button {
+      &:not(:last-child) {
+        .el-radio-button__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+
+      &:not(:first-child) {
+        .el-radio-button__inner {
+          margin-left: -1px;
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+      }
+
+      &.is-active {
+        .el-radio-button__inner {
+          z-index: 1;
+          box-shadow: -1px 0 0 0 hsl(var(--foreground));
+        }
+      }
+
+      &:first-child {
+        .el-radio-button__inner {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+
+      &:last-child {
+        .el-radio-button__inner {
+          border-top-left-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 单选框按钮尺寸变体 ====================
+
+.el-radio-button--small {
+  .el-radio-button__inner {
+    padding: 5px 12px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+.el-radio-button--default {
+  .el-radio-button__inner {
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+.el-radio-button--large {
+  .el-radio-button__inner {
+    padding: 10px 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+// ==================== 单选框按钮变体 ====================
+
+.el-radio-button--primary {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-radio-button--success {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-radio-button--warning {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-radio-button--danger {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+.el-radio-button--info {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+// ==================== 单选框按钮边框变体 ====================
+
+.el-radio-button--border {
+  .el-radio-button__inner {
+    border-width: 2px;
+  }
+}
+
+.el-radio-button--no-border {
+  .el-radio-button__inner {
+    border: none;
+  }
+}
+
+// ==================== 单选框按钮圆角变体 ====================
+
+.el-radio-button--round {
+  .el-radio-button__inner {
+    border-radius: 20px;
+  }
+}
+
+.el-radio-button--circle {
+  .el-radio-button__inner {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+// ==================== 单选框按钮图标 ====================
+
+.el-radio-button__inner {
+  .el-icon {
+    margin-right: 6px;
+    font-size: 14px;
+  }
+}
+
+// ==================== 单选框按钮加载状态 ====================
+
+.el-radio-button.is-loading {
+  .el-radio-button__inner {
+    cursor: wait;
+    opacity: 0.6;
+
+    .el-icon {
+      animation: rotating 1s linear infinite;
+    }
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 单选框按钮聚焦 ====================
+
+.el-radio-button:focus {
+  .el-radio-button__inner {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+  }
+}
+
+// ==================== 单选框按钮激活 ====================
+
+.el-radio-button:active {
+  .el-radio-button__inner {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+}
+
+// ==================== 单选框按钮迷你 ====================
+
+.el-radio-button--mini {
+  .el-radio-button__inner {
+    padding: 4px 10px;
+    font-size: 11px;
+    line-height: 18px;
+  }
+}
+
+// ==================== 单选框按钮阴影 ====================
+
+.el-radio-button--shadow {
+  .el-radio-button__inner {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  }
+}
+
+// ==================== 单选框按钮渐变 ====================
+
+.el-radio-button--gradient {
+  &.is-active {
+    .el-radio-button__inner {
+      background: linear-gradient(
+        135deg,
+        hsl(var(--primary)) 0%,
+        hsl(var(--primary-hover)) 100%
+      );
+      border-color: transparent;
+    }
+  }
+}
+
+// ==================== 单选框按钮轮廓 ====================
+
+.el-radio-button--outline {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+// ==================== 单选框按钮文本 ====================
+
+.el-radio-button--text {
+  .el-radio-button__inner {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+    border: none;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+  }
+
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary) / 10%);
+    }
+  }
+}
+
+// ==================== 单选框按钮平滑 ====================
+
+.el-radio-button--smooth {
+  .el-radio-button__inner {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// ==================== 单选框按钮无动画 ====================
+
+.el-radio-button--no-animation {
+  .el-radio-button__inner {
+    transition: none;
+  }
+}
+
+// ==================== 单选框按钮填充 ====================
+
+.el-radio-button--solid {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      box-shadow: none;
+    }
+  }
+}
+
+// ==================== 单选框按钮轻量 ====================
+
+.el-radio-button--light {
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary) / 10%);
+      border-color: hsl(var(--border));
+    }
+  }
+}
+
+// ==================== 单选框按钮图标选中态 ====================
+
+.el-radio-button--icon-check {
+  .el-radio-button__inner {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      width: 12px;
+      height: 12px;
+      content: '';
+      background-color: hsl(var(--background));
+      border-radius: 50%;
+      transform: translateY(-50%) scale(0);
+      transition: transform 0.2s;
+    }
+  }
+
+  &.is-active {
+    .el-radio-button__inner::after {
+      transform: translateY(-50%) scale(1);
+    }
+  }
+}
+
+// ==================== 单选框按钮滑块 ====================
+
+.el-radio-button--slider {
+  .el-radio-button__inner {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary) / 10%);
+    }
+  }
+}
+
+// ==================== 单选框按钮段 ====================
+
+.el-radio-button--segment {
+  .el-radio-button__inner {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+  }
+
+  &.is-active {
+    .el-radio-button__inner {
+      color: hsl(var(--foreground));
+      border-bottom-color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 单选框按钮块 ====================
+
+.el-radio-group--block {
+  display: flex;
+  width: 100%;
+
+  .el-radio-button {
+    flex: 1;
+
+    .el-radio-button__inner {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
+
+// ==================== 单选框按钮垂直 ====================
+
+.el-radio-group--vertical {
+  flex-direction: column;
+
+  .el-radio-button {
+    width: 100%;
+
+    .el-radio-button__inner {
+      width: 100%;
+      margin-top: -1px;
+      margin-left: 0;
+      border-radius: 0;
+    }
+
+    &:first-child {
+      .el-radio-button__inner {
+        border-top-left-radius: var(--radius);
+        border-top-right-radius: var(--radius);
+      }
+    }
+
+    &:last-child {
+      .el-radio-button__inner {
+        border-bottom-right-radius: var(--radius);
+        border-bottom-left-radius: var(--radius);
+      }
+    }
+  }
+}

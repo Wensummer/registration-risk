@@ -1,0 +1,246 @@
+// ============================================
+// Element Plus Cascader 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-cascader.css
+// ============================================
+
+// ==================== 级联选择器 ====================
+
+.el-cascader {
+  // ==================== 选择器触发器 ====================
+
+  .el-input__wrapper {
+    cursor: pointer;
+    background-color: hsl(var(--input-background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-focus {
+      border-color: hsl(var(--primary));
+      box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+    }
+  }
+
+  .el-input__inner {
+    color: hsl(var(--foreground));
+    cursor: pointer;
+
+    &::placeholder {
+      color: hsl(var(--foreground-placeholder));
+    }
+  }
+
+  // ==================== 后缀图标 ====================
+
+  .el-input__suffix {
+    color: hsl(var(--foreground-secondary));
+
+    .el-icon {
+      font-size: 14px;
+      transition: transform 0.3s;
+    }
+  }
+
+  &.is-active {
+    .el-input__suffix .el-icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  // ==================== 清除按钮 ====================
+
+  .el-input__clear {
+    font-size: 14px;
+    color: hsl(var(--foreground-secondary));
+    transition: color 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-input__wrapper {
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+    }
+
+    .el-input__inner {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 尺寸变体 ====================
+
+  &.el-cascader--small {
+    .el-input__inner {
+      font-size: 12px;
+    }
+  }
+
+  &.el-cascader--large {
+    .el-input__inner {
+      font-size: 16px;
+    }
+  }
+}
+
+// ==================== 级联面板 ====================
+
+.el-cascader-panel {
+  background-color: hsl(var(--input-background));
+  border: 1px solid hsl(var(--foreground));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+  // ==================== 面板菜单 ====================
+
+  .el-cascader-menu {
+    min-width: 180px;
+    border-right: 1px solid hsl(var(--foreground));
+
+    &:last-child {
+      border-right: none;
+    }
+
+    // ==================== 菜单项 ====================
+
+    .el-cascader-node {
+      padding: 8px 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: hsl(var(--input-background));
+      }
+
+      &.is-active {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+      }
+
+      &.in-active-path {
+        color: hsl(var(--foreground));
+      }
+
+      &.is-disabled {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+
+      // ==================== 节点后缀 ====================
+
+      .el-cascader-node__postfix {
+        margin-left: 8px;
+        color: hsl(var(--foreground));
+      }
+
+      // ==================== 节点标签 ====================
+
+      .el-cascader-node__label {
+        flex: 1;
+      }
+
+      // ==================== 节点前缀 ====================
+
+      .el-cascader-node__prefix {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+// ==================== 多选标签 ====================
+
+.el-cascader__tags {
+  .el-tag {
+    height: 24px;
+    padding: 2px 8px;
+    font-size: 12px;
+    line-height: 20px;
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--primary) / 10%);
+    border-color: hsl(var(--primary) / 20%);
+    border-radius: calc(var(--radius) / 2);
+
+    .el-tag__close {
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--primary) / 20%);
+      }
+    }
+  }
+}
+
+// ==================== 下拉面板 ====================
+
+.el-cascader__dropdown {
+  padding: 4px;
+  background-color: hsl(var(--input-background));
+  border: 1px solid hsl(var(--foreground));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+}
+
+// ==================== 空状态 ====================
+
+.el-cascader__empty-text {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  text-align: center;
+}
+
+// ==================== 搜索输入 ====================
+
+.el-cascader__search-input {
+  width: 100%;
+  font-size: 14px;
+  color: hsl(var(--foreground));
+  outline: none;
+  background-color: transparent;
+  border: none;
+
+  &::placeholder {
+    color: hsl(var(--foreground-placeholder));
+  }
+}
+
+// ==================== 虚拟滚动 ====================
+
+.el-cascader-menu__wrap {
+  height: 204px;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--input-background));
+    border-radius: 3px;
+
+    &:hover {
+      background-color: hsl(var(--input-background));
+    }
+  }
+}

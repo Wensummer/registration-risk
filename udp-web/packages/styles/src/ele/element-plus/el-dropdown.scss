@@ -1,0 +1,158 @@
+// ============================================
+// Element Plus Dropdown 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-dropdown.css
+// ============================================
+
+// ==================== 下拉菜单 ====================
+
+.el-dropdown-menu {
+  min-width: 150px;
+  padding: 4px 0;
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+  // ==================== 下拉项 ====================
+
+  .el-dropdown-menu__item {
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+
+      &:hover {
+        color: hsl(var(--foreground-disabled));
+        background-color: transparent;
+      }
+    }
+
+    i.el-icon {
+      margin-right: 8px;
+      font-size: 14px;
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  // ==================== 分割线 ====================
+
+  .el-dropdown-menu__item--divided {
+    margin: 4px 0;
+    border-top: 1px solid hsl(var(--foreground));
+
+    &::before {
+      display: block;
+      height: 4px;
+    }
+  }
+
+  // ==================== 下拉菜单组 ====================
+
+  .el-dropdown-menu__item-group {
+    .el-dropdown-menu__item-group__title {
+      padding: 8px 16px;
+      margin: 4px 0;
+      font-size: 12px;
+      line-height: 20px;
+      color: hsl(var(--foreground));
+    }
+
+    .el-dropdown-menu__item-group__list {
+      padding: 4px 0;
+    }
+  }
+}
+
+// ==================== 下拉触发器 ====================
+
+.el-dropdown {
+  display: inline-block;
+
+  .el-dropdown-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+
+      &:hover {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+
+    .el-icon {
+      margin-left: 4px;
+      font-size: 12px;
+    }
+  }
+}
+
+// ==================== 下拉菜单尺寸变体 ====================
+
+.el-dropdown-menu--small {
+  .el-dropdown-menu__item {
+    padding: 6px 12px;
+    font-size: 12px;
+
+    i.el-icon {
+      font-size: 12px;
+    }
+  }
+
+  .el-dropdown-menu__item-group__title {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
+
+.el-dropdown-menu--large {
+  .el-dropdown-menu__item {
+    padding: 10px 20px;
+    font-size: 16px;
+
+    i.el-icon {
+      font-size: 16px;
+    }
+  }
+
+  .el-dropdown-menu__item-group__title {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+// ==================== 下拉菜单位置 ====================
+
+.el-dropdown-menu.el-popper {
+  &[data-popper-placement^='top'] {
+    .el-dropdown-menu__item--divided {
+      border-top: 1px solid hsl(var(--foreground));
+    }
+  }
+
+  &[data-popper-placement^='bottom'] {
+    .el-dropdown-menu__item--divided {
+      border-bottom: 1px solid hsl(var(--foreground));
+    }
+  }
+}

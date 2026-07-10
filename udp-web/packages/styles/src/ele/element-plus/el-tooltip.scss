@@ -1,0 +1,113 @@
+// ============================================
+// Element Plus Tooltip 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-tooltip.css
+// ============================================
+
+// ==================== 弹出框基础样式 ====================
+
+.el-popper {
+  // ==================== Tooltip ====================
+
+  &.is-tooltip {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+    .el-tooltip__popper {
+      padding: 8px 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+    }
+
+    // 深色 Tooltip
+    &.is-dark {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+
+      .el-tooltip__popper {
+        color: hsl(var(--foreground));
+      }
+
+      .el-tooltip__arrow::before {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+    }
+
+    // 浅色 Tooltip
+    &.is-light {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+
+      .el-tooltip__popper {
+        color: hsl(var(--foreground));
+      }
+
+      .el-tooltip__arrow::before {
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+    }
+  }
+
+  // ==================== Dropdown ====================
+
+  &.is-dropdown {
+    padding: 4px 0;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+  }
+
+  // ==================== Popover ====================
+
+  &.is-popover {
+    padding: 12px;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+  }
+}
+
+// ==================== Tooltip 箭头 ====================
+
+.el-tooltip__arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+
+  &::before {
+    position: absolute;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    content: '';
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    transform: rotate(45deg);
+  }
+}
+
+// ==================== Tooltip 内容 ====================
+
+.el-tooltip__popper {
+  max-width: 300px;
+  word-break: break-word;
+}
+
+// ==================== Tooltip 尺寸变体 ====================
+
+.el-tooltip__popper.is-small {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.el-tooltip__popper.is-large {
+  padding: 10px 14px;
+  font-size: 16px;
+}

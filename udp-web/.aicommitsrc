@@ -1,0 +1,12 @@
+{
+  "OPENAI_KEY": "",
+  "OPENAI_API_ENDPOINT": "",
+  "locale": "zh-CN",
+  "generate": 3,
+  "type": "conventional",
+  "timeout": 10000,
+  "max_length": 50,
+  "proxy": "",
+  "model": "gpt-3.5-turbo",
+  "prompt": "请用中文生成简洁明了的Git提交消息。遵循约定式提交格式，使用以下类型：feat（新功能）、fix（修复）、docs（文档）、style（样式）、refactor（重构）、perf（性能优化）、test（测试）、chore（构建过程或辅助工具）。提交消息应该描述这次更改的目的和内容。"
+} 

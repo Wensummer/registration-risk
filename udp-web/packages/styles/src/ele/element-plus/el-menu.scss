@@ -1,0 +1,184 @@
+// ============================================
+// Element Plus Menu 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-menu.css
+// ============================================
+
+.el-menu {
+  background-color: hsl(var(--background));
+  border-right-color: hsl(var(--background));
+
+  // ==================== 菜单项 ====================
+
+  .el-menu-item {
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+    line-height: 40px;
+    color: hsl(var(--foreground));
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    &.is-active {
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 子菜单 ====================
+
+  .el-sub-menu__title {
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+    line-height: 40px;
+    color: hsl(var(--foreground));
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    .el-sub-menu__icon-arrow {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  .el-sub-menu.is-active {
+    > .el-sub-menu__title {
+      font-weight: 500;
+      color: hsl(var(--foreground));
+    }
+
+    .el-sub-menu__icon-arrow {
+      color: hsl(var(--foreground-secondary));
+    }
+  }
+
+  // ==================== 菜单组 ====================
+
+  .el-menu-item-group {
+    .el-menu-item-group__title {
+      padding: 8px 24px;
+      font-size: 12px;
+      line-height: 20px;
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 横向菜单 ====================
+
+.el-menu--horizontal {
+  border-right: none;
+  border-bottom-color: hsl(var(--foreground));
+
+  .el-menu-item {
+    border-bottom-color: transparent;
+
+    &:hover {
+      border-bottom-color: hsl(var(--foreground));
+    }
+
+    &.is-active {
+      border-bottom-color: hsl(var(--foreground));
+    }
+  }
+
+  .el-sub-menu {
+    .el-sub-menu__title {
+      border-bottom-color: transparent;
+
+      &:hover {
+        border-bottom-color: hsl(var(--foreground));
+      }
+    }
+
+    &.is-active .el-sub-menu__title {
+      border-bottom-color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 弹出菜单 ====================
+
+.el-menu--popup {
+  min-width: 180px;
+  padding: 4px 0;
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+  .el-menu-item {
+    background-color: transparent;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    &.is-active {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+  }
+
+  .el-menu-item-group__title {
+    padding: 8px 16px;
+  }
+}
+
+// ==================== 菜单折叠状态 ====================
+
+.el-menu--collapse {
+  .el-menu-item,
+  .el-sub-menu__title {
+    padding: 0;
+    text-align: center;
+  }
+
+  .el-sub-menu .el-menu {
+    background-color: hsl(var(--background));
+  }
+}
+
+// ==================== 菜单尺寸变体 ====================
+
+.el-menu--small {
+  .el-menu-item,
+  .el-sub-menu__title {
+    height: 32px;
+    font-size: 12px;
+    line-height: 32px;
+  }
+
+  .el-menu-item-group__title {
+    padding: 6px 24px;
+    font-size: 11px;
+  }
+}
+
+.el-menu--large {
+  .el-menu-item,
+  .el-sub-menu__title {
+    height: 48px;
+    font-size: 16px;
+    line-height: 48px;
+  }
+
+  .el-menu-item-group__title {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}

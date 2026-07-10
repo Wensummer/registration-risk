@@ -1,0 +1,487 @@
+// ============================================
+// Element Plus InfiniteScroll 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-infinite-scroll.css
+// ============================================
+
+// ==================== 无限滚动容器 ====================
+
+.el-infinite-list {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+
+  // ==================== 滚动列表项 ====================
+
+  .el-infinite-list__item {
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    border-bottom: 1px solid hsl(var(--foreground));
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: hsl(var(--background));
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// ==================== 无限滚动加载中 ====================
+
+.el-infinite-scroll {
+  &.is-loading {
+    .el-infinite-scroll__loader {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+
+      .el-icon {
+        font-size: 18px;
+        animation: rotating 1s linear infinite;
+      }
+    }
+  }
+
+  // ==================== 加载完成 ====================
+
+  &.is-complete {
+    .el-infinite-scroll__loader {
+      padding: 12px;
+      font-size: 12px;
+      line-height: 20px;
+      color: hsl(var(--foreground));
+      text-align: center;
+    }
+  }
+
+  // ==================== 加载错误 ====================
+
+  &.is-error {
+    .el-infinite-scroll__loader {
+      padding: 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      text-align: center;
+      cursor: pointer;
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 无限滚动加载指示器 ====================
+
+.el-infinite-scroll__loader {
+  position: relative;
+  display: none;
+  width: 100%;
+
+  // ==================== 加载文字 ====================
+
+  .el-infinite-scroll__text {
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 加载圆点 ====================
+
+  .el-infinite-scroll__dots {
+    display: flex;
+    gap: 4px;
+
+    .el-infinite-scroll__dot {
+      width: 8px;
+      height: 8px;
+      background-color: hsl(var(--background));
+      border-radius: 50%;
+      animation: infinite-dot-bounce 1.4s ease-in-out infinite both;
+
+      &:nth-child(1) {
+        animation-delay: -0.32s;
+      }
+
+      &:nth-child(2) {
+        animation-delay: -0.16s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0s;
+      }
+    }
+  }
+}
+
+@keyframes infinite-dot-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ==================== 无限滚动 Spinner ====================
+
+.el-infinite-scroll__spinner {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+
+  .el-icon {
+    width: 100%;
+    height: 100%;
+    animation: rotating 1s linear infinite;
+  }
+}
+
+// ==================== 无限滚动进度条 ====================
+
+.el-infinite-scroll__progress {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background-color: hsl(var(--background));
+
+  .el-infinite-scroll__progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: hsl(var(--background));
+    transition: width 0.3s ease-in-out;
+
+    &.is-indeterminate {
+      animation: infinite-progress 2s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes infinite-progress {
+  0% {
+    left: -50%;
+    width: 50%;
+  }
+
+  100% {
+    left: 100%;
+    width: 50%;
+  }
+}
+
+// ==================== 无限滚动加载更多按钮 ====================
+
+.el-infinite-scroll__load-more {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  text-align: center;
+  cursor: pointer;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  transition: all 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--primary) / 10%);
+    border-color: hsl(var(--primary));
+  }
+
+  &.is-disabled {
+    color: hsl(var(--foreground-disabled));
+    cursor: not-allowed;
+    border-color: hsl(var(--border-disabled));
+
+    &:hover {
+      color: hsl(var(--foreground-disabled));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+    }
+  }
+
+  &.is-loading {
+    cursor: wait;
+  }
+}
+
+// ==================== 无限滚动空状态 ====================
+
+.el-infinite-scroll__empty {
+  padding: 40px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  text-align: center;
+
+  .el-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 48px;
+  }
+}
+
+// ==================== 无限滚动错误状态 ====================
+
+.el-infinite-scroll__error {
+  padding: 24px 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .el-icon {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+}
+
+// ==================== 无限滚动回到顶部 ====================
+
+.el-infinite-scroll__back-top {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  background-color: hsl(var(--overlay-content) / 90%);
+  border: 1px solid hsl(var(--background));
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  transition: all 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--primary));
+  }
+
+  .el-icon {
+    font-size: 20px;
+  }
+}
+
+// ==================== 无限滚动下拉刷新 ====================
+
+.el-infinite-scroll__pull-refresh {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+
+  .el-icon {
+    font-size: 16px;
+    transition: transform 0.3s;
+
+    &.is-loading {
+      animation: rotating 1s linear infinite;
+    }
+  }
+
+  &.is-pulling {
+    .el-icon {
+      transform: rotate(180deg);
+    }
+  }
+
+  &.is-refreshing {
+    .el-icon {
+      animation: rotating 1s linear infinite;
+    }
+  }
+}
+
+// ==================== 无限滚动触底距离 ====================
+
+.el-infinite-scroll--distance-1 {
+  --infinite-scroll-distance: 50px;
+}
+
+.el-infinite-scroll--distance-2 {
+  --infinite-scroll-distance: 100px;
+}
+
+.el-infinite-scroll--distance-3 {
+  --infinite-scroll-distance: 150px;
+}
+
+.el-infinite-scroll--distance-4 {
+  --infinite-scroll-distance: 200px;
+}
+
+.el-infinite-scroll--distance-5 {
+  --infinite-scroll-distance: 300px;
+}
+
+// ==================== 无限滚动禁用 ====================
+
+.el-infinite-scroll.is-disabled {
+  pointer-events: none;
+}
+
+// ==================== 无限滚动延迟加载 ====================
+
+.el-infinite-scroll--delay-1 {
+  --infinite-scroll-delay: 100ms;
+}
+
+.el-infinite-scroll--delay-2 {
+  --infinite-scroll-delay: 200ms;
+}
+
+.el-infinite-scroll--delay-3 {
+  --infinite-scroll-delay: 300ms;
+}
+
+.el-infinite-scroll--delay-4 {
+  --infinite-scroll-delay: 500ms;
+}
+
+.el-infinite-scroll--delay-5 {
+  --infinite-scroll-delay: 1000ms;
+}
+
+// ==================== 无限滚动立即加载 ====================
+
+.el-infinite-scroll--immediate {
+  --infinite-scroll-immediate: true;
+}
+
+// ==================== 无限滚动虚拟滚动 ====================
+
+.el-infinite-list--virtual {
+  .el-infinite-list__item {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    will-change: transform;
+  }
+}
+
+// ==================== 无限滚动骨架屏 ====================
+
+.el-infinite-scroll__skeleton {
+  padding: 12px 16px;
+
+  .el-skeleton {
+    --skeleton-item-height: 40px;
+  }
+}
+
+// ==================== 无限滚动自定义样式 ====================
+
+.el-infinite-scroll--custom {
+  // 自定义样式可以在这里覆盖
+}
+
+// ==================== 无限滚动动画 ====================
+
+.el-infinite-list__item {
+  animation: infinite-fade-in 0.3s ease-in-out;
+}
+
+@keyframes infinite-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ==================== 无限滚动交错动画 ====================
+
+.el-infinite-list--staggered {
+  .el-infinite-list__item {
+    animation-delay: calc(var(--stagger-index, 0) * 50ms);
+  }
+}
+
+// ==================== 无限滚动加载提示位置 ====================
+
+.el-infinite-scroll__loader--top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.el-infinite-scroll__loader--bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+// ==================== 无限滚动移动端优化 ====================
+
+@media (max-width: 768px) {
+  .el-infinite-scroll__back-top {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+
+    .el-icon {
+      font-size: 18px;
+    }
+  }
+
+  .el-infinite-list__item {
+    padding: 10px 12px;
+  }
+}

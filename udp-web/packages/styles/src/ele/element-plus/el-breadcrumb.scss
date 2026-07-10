@@ -1,0 +1,94 @@
+// ============================================
+// Element Plus Breadcrumb 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-breadcrumb.css
+// ============================================
+
+.el-breadcrumb {
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+
+  // ==================== 面包屑项 ====================
+
+  .el-breadcrumb__item {
+    .el-breadcrumb__inner {
+      font-weight: 400;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+
+      &.is-link {
+        color: hsl(var(--foreground));
+
+        &:hover {
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+
+    &:last-child {
+      .el-breadcrumb__inner {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+        cursor: default;
+      }
+
+      .el-breadcrumb__separator {
+        display: none;
+      }
+    }
+  }
+
+  // ==================== 分隔符 ====================
+
+  .el-breadcrumb__separator {
+    margin: 0 8px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 分隔符图标 ====================
+
+  .el-breadcrumb__separator[class*='icon'] {
+    margin: 0 8px;
+    font-size: 12px;
+  }
+}
+
+// ==================== 面包屑尺寸变体 ====================
+
+.el-breadcrumb--small {
+  font-size: 12px;
+  line-height: 20px;
+
+  .el-breadcrumb__item {
+    .el-breadcrumb__inner {
+      font-size: 12px;
+    }
+  }
+
+  .el-breadcrumb__separator {
+    margin: 0 6px;
+    font-size: 11px;
+  }
+}
+
+.el-breadcrumb--large {
+  font-size: 16px;
+  line-height: 24px;
+
+  .el-breadcrumb__item {
+    .el-breadcrumb__inner {
+      font-size: 16px;
+    }
+  }
+
+  .el-breadcrumb__separator {
+    margin: 0 10px;
+    font-size: 14px;
+  }
+}

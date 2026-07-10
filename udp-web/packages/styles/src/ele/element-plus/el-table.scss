@@ -1,0 +1,224 @@
+// ============================================
+// Element Plus Table 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-table.css
+// ============================================
+
+.el-table {
+  overflow: hidden;
+  font-size: 14px;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+
+  // ==================== 表头 ====================
+
+  th.el-table__cell {
+    padding: 12px 16px;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    text-align: left;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+
+    .cell {
+      word-break: break-word;
+    }
+  }
+
+  // ==================== 表格内容 ====================
+
+  td.el-table__cell {
+    padding: 12px 16px;
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+
+    .cell {
+      word-break: break-word;
+    }
+  }
+
+  // ==================== 行悬停效果 ====================
+
+  tr:hover > td {
+    background-color: hsl(var(--background)) !important;
+  }
+
+  // ==================== 选中行 ====================
+
+  .el-table__body tr.current-row > td {
+    background-color: hsl(var(--background)) !important;
+  }
+
+  // ==================== 斑马纹 ====================
+
+  &.el-table--striped .el-table__body tr.el-table__row--striped > td {
+    background-color: hsl(var(--background));
+  }
+
+  // ==================== 边框 ====================
+
+  &.el-table--border,
+  &.el-table--group {
+    border-color: hsl(var(--border));
+
+    &::after {
+      background-color: hsl(var(--background));
+    }
+
+    th.el-table__cell,
+    td.el-table__cell {
+      border-right-color: hsl(var(--background));
+    }
+  }
+
+  // ==================== 表格边框 ====================
+
+  .el-table__border {
+    border-color: hsl(var(--border));
+  }
+
+  // ==================== 固定列 ====================
+
+  .el-table-fixed {
+    background-color: hsl(var(--background));
+  }
+
+  .el-table-fixed-column--right,
+  .el-table-fixed-column--left {
+    background-color: hsl(var(--background));
+    box-shadow: -2px 0 8px rgb(0 0 0 / 5%);
+  }
+
+  // ==================== 展开行 ====================
+
+  .el-table__expanded-cell {
+    padding: 16px;
+    background-color: hsl(var(--background));
+  }
+
+  tr.expanded > td {
+    background-color: hsl(var(--background));
+  }
+
+  // ==================== 空状态 ====================
+
+  .el-table__empty-block {
+    min-height: 120px;
+    background-color: hsl(var(--background));
+
+    .el-table__empty-text {
+      font-size: 14px;
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 筛选和排序 ====================
+
+  th.el-table__cell .caret-wrapper {
+    .sort-caret.ascending {
+      border-bottom-color: hsl(var(--foreground));
+    }
+
+    .sort-caret.descending {
+      border-top-color: hsl(var(--foreground));
+    }
+  }
+
+  th.el-table__cell.ascending .sort-caret.ascending {
+    border-bottom-color: hsl(var(--foreground));
+  }
+
+  th.el-table__cell.descending .sort-caret.descending {
+    border-top-color: hsl(var(--foreground));
+  }
+
+  // ==================== 表格尺寸变体 ====================
+
+  &.el-table--small {
+    font-size: 12px;
+
+    th.el-table__cell,
+    td.el-table__cell {
+      padding: 8px 12px;
+    }
+  }
+
+  &.el-table--large {
+    font-size: 16px;
+
+    th.el-table__cell,
+    td.el-table__cell {
+      padding: 16px 20px;
+    }
+  }
+}
+
+// ==================== 表格列设置 ====================
+
+.el-table-column--selection .cell {
+  padding-right: 14px;
+  padding-left: 14px;
+}
+
+// ==================== 表格筛选下拉 ====================
+
+.el-table-filter {
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+  border-radius: var(--radius);
+
+  .el-table-filter__list {
+    padding: 8px 0;
+
+    .el-table-filter__list-item {
+      padding: 8px 16px;
+      font-size: 14px;
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+      }
+
+      &.is-active {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+
+  .el-table-filter__bottom {
+    padding: 12px 16px;
+    border-top-color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 表格滚动条 ====================
+
+.el-table .el-scrollbar__bar {
+  background-color: hsl(var(--background));
+}
+
+// ==================== 表格排序箭头 ====================
+
+.ascending .sort-caret.ascending {
+  border-bottom-color: hsl(var(--foreground));
+}
+
+.descending .sort-caret.descending {
+  border-top-color: hsl(var(--foreground));
+}
+
+// ==================== 树形表格 ====================
+
+.el-table .el-table__expand-icon {
+  color: hsl(var(--foreground-secondary));
+
+  &:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-table__expand-icon {
+  font-size: 12px;
+}

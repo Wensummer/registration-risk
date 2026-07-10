@@ -1,0 +1,385 @@
+// ============================================
+// Element Plus Image 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-image.css
+// ============================================
+
+// ==================== 图片容器 ====================
+
+.el-image {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: var(--radius);
+
+  // ==================== 图片元素 ====================
+
+  .el-image__inner {
+    width: 100%;
+    height: 100%;
+    vertical-align: top;
+    object-fit: cover;
+  }
+
+  // ==================== 占位符 ====================
+
+  .el-image__placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground-placeholder));
+    background-color: hsl(var(--background));
+
+    .el-icon {
+      font-size: 24px;
+    }
+  }
+
+  // ==================== 错误状态 ====================
+
+  .el-image__error {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+
+    .el-icon {
+      font-size: 24px;
+    }
+  }
+
+  // ==================== 图片预览 ====================
+
+  .el-image__preview {
+    cursor: pointer;
+  }
+}
+
+// ==================== 图片查看器 ====================
+
+.el-image-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  background-color: hsl(var(--background));
+
+  // ==================== 查看器遮罩 ====================
+
+  .el-image-viewer__mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: hsl(var(--overlay) / 90%);
+  }
+
+  // ==================== 查看器关闭按钮 ====================
+
+  .el-image-viewer__btn {
+    position: absolute;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    background-color: hsl(var(--overlay-content) / 80%);
+    border: none;
+    border-radius: 50%;
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    .el-icon {
+      font-size: 20px;
+    }
+
+    &.el-image-viewer__close {
+      top: 40px;
+      right: 40px;
+    }
+
+    &.el-image-viewer__prev {
+      top: 50%;
+      left: 40px;
+      transform: translateY(-50%);
+    }
+
+    &.el-image-viewer__next {
+      top: 50%;
+      right: 40px;
+      transform: translateY(-50%);
+    }
+  }
+
+  // ==================== 查看器画布 ====================
+
+  .el-image-viewer__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    // ==================== 查看器图片 ====================
+
+    .el-image-viewer__img {
+      max-width: 100%;
+      max-height: 100%;
+      cursor: grab;
+      transition: transform 0.3s;
+
+      &.is-grabbing {
+        cursor: grabbing;
+      }
+    }
+  }
+
+  // ==================== 查看器工具栏 ====================
+
+  .el-image-viewer__actions {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    z-index: 10001;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    height: 44px;
+    padding: 0 16px;
+    background-color: hsl(var(--overlay-content) / 80%);
+    border-radius: 22px;
+    transform: translateX(-50%);
+
+    .el-image-viewer__actions__inner {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+
+      .el-icon {
+        font-size: 20px;
+        color: hsl(var(--foreground-secondary));
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+  }
+
+  // ==================== 查看器箭头 ====================
+
+  .el-image-viewer__arrow {
+    &.el-image-viewer__arrow--left {
+      position: absolute;
+      top: 50%;
+      left: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      background-color: hsl(var(--overlay-content) / 80%);
+      border: none;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+      }
+
+      .el-icon {
+        font-size: 20px;
+      }
+
+      &.is-disabled {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+        background-color: hsl(var(--input-background));
+
+        &:hover {
+          color: hsl(var(--foreground-disabled));
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+
+    &.el-image-viewer__arrow--right {
+      position: absolute;
+      top: 50%;
+      right: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      background-color: hsl(var(--overlay-content) / 80%);
+      border: none;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+      }
+
+      .el-icon {
+        font-size: 20px;
+      }
+
+      &.is-disabled {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+        background-color: hsl(var(--input-background));
+
+        &:hover {
+          color: hsl(var(--foreground-disabled));
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+  }
+}
+
+// ==================== 图片尺寸变体 ====================
+
+.el-image--small {
+  width: 80px;
+  height: 80px;
+}
+
+.el-image--medium {
+  width: 120px;
+  height: 120px;
+}
+
+.el-image--large {
+  width: 200px;
+  height: 200px;
+}
+
+// ==================== 图片圆角变体 ====================
+
+.el-image--round {
+  border-radius: 50%;
+}
+
+.el-image--circle {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+// ==================== 图片懒加载 ====================
+
+.el-image__lazy {
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  &.el-image__lazy--loaded {
+    opacity: 1;
+  }
+}
+
+// ==================== 图片适配模式 ====================
+
+.el-image__inner {
+  &.el-image__inner--fill {
+    object-fit: fill;
+  }
+
+  &.el-image__inner--contain {
+    object-fit: contain;
+  }
+
+  &.el-image__inner--cover {
+    object-fit: cover;
+  }
+
+  &.el-image__inner--none {
+    object-fit: none;
+  }
+
+  &.el-image__inner--scale-down {
+    object-fit: scale-down;
+  }
+}
+
+// ==================== 图片加载动画 ====================
+
+.el-image__placeholder {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// ==================== 图片阴影 ====================
+
+.el-image--shadow {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+// ==================== 图片边框 ====================
+
+.el-image--border {
+  border: 1px solid hsl(var(--border));
+}
+
+// ==================== 图片变换 ====================
+
+.el-image-viewer__img {
+  &.is-scale {
+    transition: transform 0.3s;
+  }
+
+  &.is-rotate {
+    transition: transform 0.3s;
+  }
+}

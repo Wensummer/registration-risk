@@ -1,0 +1,40 @@
+{
+  "auth": {
+    "codeLogin": "Code Login",
+    "forgetPassword": "Forget Password",
+    "updatePassword": "Update Password",
+    "login": "Login",
+    "qrcodeLogin": "Qr Code Login",
+    "register": "Register"
+  },
+  "dashboard": {
+    "analytics": "Analytics",
+    "title": "Dashboard",
+    "workspace": "Workspace"
+  },
+  "demoCase": {
+    "title": "Demo Cases",
+    "sealUsage": "Electronic Seal Case",
+    "button": "Button Component",
+    "container": "Layout Container",
+    "link": "Link",
+    "scrollbar": "Scrollbar",
+    "typography": "Typography",
+    "layout": "Layout",
+    "table": "Table",
+    "tag": "Tag",
+    "progress": "Progress",
+    "tree": "Tree",
+    "pagination": "Pagination",
+    "badge": "Badge",
+    "avatar": "Avatar",
+    "descriptions": "Descriptions",
+    "skeleton": "Skeleton",
+    "empty": "Empty",
+    "card": "Card"
+  },
+  "sys": {
+    "dict": "Dict Manage",
+    "user": "User"
+  }
+}

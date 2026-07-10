@@ -1,0 +1,451 @@
+// ============================================
+// Element Plus Watermark 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-watermark.css
+// ============================================
+
+// ==================== 水印容器 ====================
+
+.el-watermark {
+  position: relative;
+  overflow: hidden;
+
+  // ==================== 水印画布 ====================
+
+  .el-watermark__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  // ==================== 水印内容 ====================
+
+  .el-watermark__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  // ==================== 水印位置 ====================
+
+  &.el-watermark--top-left {
+    .el-watermark__canvas {
+      inset: 0 auto auto 0;
+    }
+  }
+
+  &.el-watermark--top-right {
+    .el-watermark__canvas {
+      inset: 0 0 auto auto;
+    }
+  }
+
+  &.el-watermark--bottom-left {
+    .el-watermark__canvas {
+      inset: auto auto 0 0;
+    }
+  }
+
+  &.el-watermark--bottom-right {
+    .el-watermark__canvas {
+      inset: auto 0 0 auto;
+    }
+  }
+
+  &.el-watermark--center {
+    .el-watermark__canvas {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // ==================== 水印间距 ====================
+
+  &.el-watermark--gap-1 {
+    gap: 4px;
+  }
+
+  &.el-watermark--gap-2 {
+    gap: 8px;
+  }
+
+  &.el-watermark--gap-3 {
+    gap: 12px;
+  }
+
+  &.el-watermark--gap-4 {
+    gap: 16px;
+  }
+
+  &.el-watermark--gap-5 {
+    gap: 20px;
+  }
+
+  // ==================== 水印偏移 ====================
+
+  &.el-watermark--offset-1 {
+    offset: 4px;
+  }
+
+  &.el-watermark--offset-2 {
+    offset: 8px;
+  }
+
+  &.el-watermark--offset-3 {
+    offset: 12px;
+  }
+
+  &.el-watermark--offset-4 {
+    offset: 16px;
+  }
+
+  &.el-watermark--offset-5 {
+    offset: 20px;
+  }
+
+  // ==================== 水印旋转 ====================
+
+  &.el-watermark--rotate-0 {
+    .el-watermark__canvas {
+      transform: rotate(0deg);
+    }
+  }
+
+  &.el-watermark--rotate-15 {
+    .el-watermark__canvas {
+      transform: rotate(-15deg);
+    }
+  }
+
+  &.el-watermark--rotate-30 {
+    .el-watermark__canvas {
+      transform: rotate(-30deg);
+    }
+  }
+
+  &.el-watermark--rotate-45 {
+    .el-watermark__canvas {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &.el-watermark--rotate-90 {
+    .el-watermark__canvas {
+      transform: rotate(-90deg);
+    }
+  }
+
+  // ==================== 水印透明度 ====================
+
+  &.el-watermark--opacity-1 {
+    .el-watermark__canvas,
+    .el-watermark__text,
+    .el-watermark__image {
+      opacity: 0.1;
+    }
+  }
+
+  &.el-watermark--opacity-2 {
+    .el-watermark__canvas,
+    .el-watermark__text,
+    .el-watermark__image {
+      opacity: 0.15;
+    }
+  }
+
+  &.el-watermark--opacity-3 {
+    .el-watermark__canvas,
+    .el-watermark__text,
+    .el-watermark__image {
+      opacity: 0.2;
+    }
+  }
+
+  &.el-watermark--opacity-4 {
+    .el-watermark__canvas,
+    .el-watermark__text,
+    .el-watermark__image {
+      opacity: 0.25;
+    }
+  }
+
+  &.el-watermark--opacity-5 {
+    .el-watermark__canvas,
+    .el-watermark__text,
+    .el-watermark__image {
+      opacity: 0.3;
+    }
+  }
+
+  // ==================== 水印字体大小 ====================
+
+  &.el-watermark--font-small {
+    .el-watermark__text {
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+
+  &.el-watermark--font-medium {
+    .el-watermark__text {
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+
+  &.el-watermark--font-large {
+    .el-watermark__text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  // ==================== 水印字体粗细 ====================
+
+  &.el-watermark--font-normal {
+    .el-watermark__text {
+      font-weight: 400;
+    }
+  }
+
+  &.el-watermark--font-medium {
+    .el-watermark__text {
+      font-weight: 500;
+    }
+  }
+
+  &.el-watermark--font-bold {
+    .el-watermark__text {
+      font-weight: 600;
+    }
+  }
+
+  // ==================== 水印字体颜色 ====================
+
+  &.el-watermark--color-primary {
+    .el-watermark__text {
+      color: hsl(var(--primary) / 30%);
+    }
+  }
+
+  &.el-watermark--color-success {
+    .el-watermark__text {
+      color: hsl(var(--success) / 30%);
+    }
+  }
+
+  &.el-watermark--color-warning {
+    .el-watermark__text {
+      color: hsl(var(--warning) / 30%);
+    }
+  }
+
+  &.el-watermark--color-danger {
+    .el-watermark__text {
+      color: hsl(var(--destructive) / 30%);
+    }
+  }
+
+  &.el-watermark--color-info {
+    .el-watermark__text {
+      color: hsl(var(--info) / 30%);
+    }
+  }
+
+  // ==================== 水印宽度 ====================
+
+  &.el-watermark--width-100 {
+    .el-watermark__canvas {
+      width: 100px;
+    }
+  }
+
+  &.el-watermark--width-200 {
+    .el-watermark__canvas {
+      width: 200px;
+    }
+  }
+
+  &.el-watermark--width-300 {
+    .el-watermark__canvas {
+      width: 300px;
+    }
+  }
+
+  // ==================== 水印高度 ====================
+
+  &.el-watermark--height-100 {
+    .el-watermark__canvas {
+      height: 100px;
+    }
+  }
+
+  &.el-watermark--height-200 {
+    .el-watermark__canvas {
+      height: 200px;
+    }
+  }
+
+  &.el-watermark--height-300 {
+    .el-watermark__canvas {
+      height: 300px;
+    }
+  }
+
+  // ==================== 水印平铺模式 ====================
+
+  &.el-watermark--repeat {
+    .el-watermark__canvas {
+      background-repeat: repeat;
+    }
+  }
+
+  &.el-watermark--repeat-x {
+    .el-watermark__canvas {
+      background-repeat: repeat-x;
+    }
+  }
+
+  &.el-watermark--repeat-y {
+    .el-watermark__canvas {
+      background-repeat: repeat-y;
+    }
+  }
+
+  &.el-watermark--no-repeat {
+    .el-watermark__canvas {
+      background-repeat: no-repeat;
+    }
+  }
+
+  // ==================== 水印层级 ====================
+
+  &.el-watermark--zindex-1 {
+    .el-watermark__canvas {
+      z-index: 1;
+    }
+  }
+
+  &.el-watermark--zindex-10 {
+    .el-watermark__canvas {
+      z-index: 10;
+    }
+  }
+
+  &.el-watermark--zindex-100 {
+    .el-watermark__canvas {
+      z-index: 100;
+    }
+  }
+
+  &.el-watermark--zindex-1000 {
+    .el-watermark__canvas {
+      z-index: 1000;
+    }
+  }
+}
+
+// ==================== 水印文字样式 ====================
+
+.el-watermark__text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: hsl(var(--foreground-placeholder) / 30%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+// ==================== 水印图片样式 ====================
+
+.el-watermark__image {
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.15;
+}
+
+// ==================== 水印多行文字 ====================
+
+.el-watermark__multiline {
+  .el-watermark__text {
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+// ==================== 水印容器全屏 ====================
+
+.el-watermark--fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+}
+
+// ==================== 水印自定义样式 ====================
+
+.el-watermark--custom {
+  .el-watermark__canvas {
+    // 自定义样式
+  }
+}
+
+// ==================== 水印禁用选择 ====================
+
+.el-watermark--no-select {
+  .el-watermark__content {
+    user-select: none;
+  }
+}
+
+// ==================== 水印禁用右键 ====================
+
+.el-watermark--no-contextmenu {
+  .el-watermark__content {
+    pointer-events: none;
+  }
+}
+
+// ==================== 水印动画 ====================
+
+.el-watermark--animated {
+  .el-watermark__canvas {
+    animation: watermark-float 20s linear infinite;
+  }
+}
+
+@keyframes watermark-float {
+  0% {
+    transform: translate(0, 0) rotate(-22deg);
+  }
+
+  50% {
+    transform: translate(-20px, -20px) rotate(-22deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(-22deg);
+  }
+}
+
+// ==================== 水印渐变 ====================
+
+.el-watermark--gradient {
+  .el-watermark__text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--foreground-placeholder) / 30%) 0%,
+      hsl(var(--foreground-placeholder) / 10%) 100%
+    );
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

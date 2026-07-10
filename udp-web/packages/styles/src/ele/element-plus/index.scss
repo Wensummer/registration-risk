@@ -1,0 +1,90 @@
+// ============================================
+// Element Plus 组件样式覆盖聚合入口
+// 基于 UCD 翼构统一设计规范 26年3月
+// ============================================
+
+// ==================== 基础组件 (P0) ====================
+@use './el-button';
+@use './el-checkbox';
+@use './el-radio';
+//@use './el-switch.scss';
+//@use './el-input.scss';
+//@use './el-select.scss';
+//@use './el-form.scss';
+//@use './el-link.scss';
+//@use './el-divider.scss';
+
+// ==================== 数据展示组件 (P0/P1) ====================
+//@use './el-card.scss';
+//@use './el-table.scss';
+//@use './el-tag.scss';
+//@use './el-badge.scss';
+//@use './el-avatar.scss';
+//@use './el-alert.scss';
+//@use './el-pagination.scss';
+//@use './el-progress.scss';
+//@use './el-descriptions.scss';
+//@use './el-empty.scss';
+//@use './el-result.scss';
+//@use './el-rate.scss';
+//@use './el-slider.scss';
+
+// ==================== 导航组件 (P0/P1) ====================
+//@use './el-menu.scss';
+//@use './el-tabs.scss';
+//@use './el-breadcrumb.scss';
+//@use './el-dropdown.scss';
+//@use './el-steps.scss';
+
+// ==================== 反馈组件 (P0/P1) ====================
+//@use './el-dialog.scss';
+//@use './el-message.scss';
+//@use './el-tooltip.scss';
+//@use './el-popover.scss';
+//@use './el-notification.scss';
+//@use './el-drawer.scss';
+
+// ==================== 表单组件 (P0/P1) ====================
+//@use './el-date-picker.scss';
+//@use './el-upload.scss';
+//@use './el-textarea.scss';
+//@use './el-checkbox-button.scss';
+//@use './el-radio-button.scss';
+@use './el-input-number';
+@use './el-input-tag';
+@use './el-mention';
+//@use './el-cascader.scss';
+//@use './el-transfer.scss';
+//@use './el-tree-select.scss';
+//@use './el-time-picker.scss';
+//@use './el-time-select.scss';
+//@use './el-date-time-picker.scss';
+
+// ==================== 数据展示组件补充 (P2) ====================
+//@use './el-tree.scss';
+//@use './el-timeline.scss';
+//@use './el-carousel.scss';
+//@use './el-collapse.scss';
+//@use './el-calendar.scss';
+//@use './el-image.scss';
+//@use './el-skeleton.scss';
+//@use './el-statistic.scss';
+
+// ==================== 导航组件补充 (P2) ====================
+//@use './el-anchor.scss';
+//@use './el-affix.scss';
+//@use './el-page-header.scss';
+
+// ==================== 反馈组件补充 (P2) ====================
+//@use './el-popconfirm.scss';
+//@use './el-message-box.scss';
+//@use './el-watermark.scss';
+//@use './el-overlay.scss';
+
+// ==================== 其他组件 (P2) ====================
+//@use './el-scrollbar.scss';
+//@use './el-icon.scss';
+//@use './el-text.scss';
+//@use './el-segmented.scss';
+//@use './el-infinite-scroll.scss';
+//@use './el-config-provider.scss';

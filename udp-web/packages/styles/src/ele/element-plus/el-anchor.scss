@@ -1,0 +1,457 @@
+// ============================================
+// Element Plus Anchor 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-anchor.css
+// ============================================
+
+// ==================== 锚点容器 ====================
+
+.el-anchor {
+  padding: 12px 0;
+  background-color: hsl(var(--background));
+
+  // ==================== 锚点列表 ====================
+
+  .el-anchor__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    // ==================== 锚点项 ====================
+
+    .el-anchor__item {
+      padding: 4px 0;
+
+      // ==================== 锚点链接 ====================
+
+      .el-anchor__link {
+        display: block;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+        text-decoration: none;
+        cursor: pointer;
+        border-radius: calc(var(--radius) / 2);
+        transition: all 0.2s;
+
+        &:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--background));
+        }
+
+        // ==================== 激活状态 ====================
+
+        &.is-active {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--primary) / 10%);
+        }
+      }
+
+      // ==================== 子锚点列表 ====================
+
+      .el-anchor__list {
+        padding-left: 16px;
+
+        .el-anchor__item {
+          .el-anchor__link {
+            padding: 4px 12px;
+            font-size: 13px;
+          }
+
+          .el-anchor__list {
+            padding-left: 16px;
+
+            .el-anchor__item {
+              .el-anchor__link {
+                padding: 4px 12px;
+                font-size: 12px;
+              }
+
+              .el-anchor__list {
+                padding-left: 16px;
+
+                .el-anchor__item {
+                  .el-anchor__link {
+                    padding: 4px 12px;
+                    font-size: 12px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ==================== 锚点指示器 ====================
+
+  .el-anchor__marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    background-color: hsl(var(--background));
+    border-radius: 2px;
+    transition: all 0.2s ease-in-out;
+  }
+
+  &.el-anchor--underline {
+    .el-anchor__list {
+      .el-anchor__item {
+        .el-anchor__link {
+          &.is-active {
+            background-color: transparent;
+            border-bottom: 2px solid hsl(var(--foreground));
+          }
+        }
+      }
+    }
+  }
+
+  &.el-anchor--dot {
+    .el-anchor__list {
+      .el-anchor__item {
+        .el-anchor__link {
+          position: relative;
+          padding-left: 20px;
+
+          &::before {
+            position: absolute;
+            top: 50%;
+            left: 6px;
+            width: 6px;
+            height: 6px;
+            content: '';
+            background-color: hsl(var(--background));
+            border-radius: 50%;
+            transform: translateY(-50%);
+          }
+
+          &.is-active {
+            &::before {
+              background-color: hsl(var(--background));
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.el-anchor--line {
+    .el-anchor__list {
+      .el-anchor__item {
+        position: relative;
+
+        &::before {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          width: 2px;
+          content: '';
+          background-color: hsl(var(--background));
+        }
+
+        .el-anchor__link {
+          padding-left: 16px;
+        }
+
+        &.is-active {
+          &::before {
+            background-color: hsl(var(--background));
+          }
+        }
+      }
+    }
+  }
+}
+
+// ==================== 锚点尺寸变体 ====================
+
+.el-anchor--small {
+  padding: 8px 0;
+
+  .el-anchor__list {
+    .el-anchor__item {
+      padding: 2px 0;
+
+      .el-anchor__link {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.el-anchor--large {
+  padding: 16px 0;
+
+  .el-anchor__list {
+    .el-anchor__item {
+      padding: 6px 0;
+
+      .el-anchor__link {
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+// ==================== 锚点位置变体 ====================
+
+.el-anchor--left {
+  text-align: left;
+}
+
+.el-anchor--center {
+  text-align: center;
+}
+
+.el-anchor--right {
+  text-align: right;
+}
+
+// ==================== 锚点背景变体 ====================
+
+.el-anchor--border {
+  padding: 12px;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.el-anchor--card {
+  padding: 12px;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+}
+
+// ==================== 锚点滚动高亮 ====================
+
+.el-anchor.is-scroll-highlight {
+  .el-anchor__list {
+    .el-anchor__item {
+      .el-anchor__link {
+        &.is-active {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--primary) / 10%);
+        }
+      }
+    }
+  }
+}
+
+// ==================== 锚点偏移量 ====================
+
+.el-anchor--offset-1 {
+  .el-anchor__marker {
+    top: 1px;
+  }
+}
+
+.el-anchor--offset-2 {
+  .el-anchor__marker {
+    top: 2px;
+  }
+}
+
+.el-anchor--offset-3 {
+  .el-anchor__marker {
+    top: 3px;
+  }
+}
+
+.el-anchor--offset-4 {
+  .el-anchor__marker {
+    top: 4px;
+  }
+}
+
+.el-anchor--offset-5 {
+  .el-anchor__marker {
+    top: 5px;
+  }
+}
+
+// ==================== 锚点固定 ====================
+
+.el-anchor--fixed {
+  position: fixed;
+  top: 0;
+  z-index: 100;
+}
+
+// ==================== 锚点粘性 ====================
+
+.el-anchor--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+// ==================== 锚点水平布局 ====================
+
+.el-anchor--horizontal {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid hsl(var(--foreground));
+
+  .el-anchor__list {
+    display: flex;
+    gap: 24px;
+
+    .el-anchor__item {
+      padding: 0;
+
+      .el-anchor__link {
+        padding: 8px 12px;
+        border-radius: var(--radius);
+      }
+    }
+  }
+}
+
+// ==================== 锚点紧凑模式 ====================
+
+.el-anchor--compact {
+  .el-anchor__list {
+    .el-anchor__item {
+      padding: 2px 0;
+
+      .el-anchor__link {
+        padding: 4px 8px;
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// ==================== 锚点自定义图标 ====================
+
+.el-anchor__icon {
+  margin-right: 6px;
+  font-size: 14px;
+  color: hsl(var(--foreground-secondary));
+
+  .el-anchor__link.is-active & {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 锚点徽章 ====================
+
+.el-anchor__badge {
+  margin-left: 8px;
+
+  .el-badge__content {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+}
+
+// ==================== 锚点禁用状态 ====================
+
+.el-anchor__link.is-disabled {
+  color: hsl(var(--foreground-disabled));
+  cursor: not-allowed;
+
+  &:hover {
+    color: hsl(var(--foreground-disabled));
+    background-color: transparent;
+  }
+}
+
+// ==================== 锚点动画 ====================
+
+.el-anchor__link {
+  transition: all 0.2s ease-in-out;
+}
+
+.el-anchor__marker {
+  transition: all 0.2s ease-in-out;
+}
+
+// ==================== 锚点内容 ====================
+
+.el-anchor__content {
+  display: none;
+  padding: 16px;
+  margin-top: 8px;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+
+  &.is-active {
+    display: block;
+  }
+}
+
+// ==================== 锚点标题 ====================
+
+.el-anchor__title {
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: hsl(var(--foreground));
+  border-bottom: 1px solid hsl(var(--foreground));
+}
+
+// ==================== 锚点描述 ====================
+
+.el-anchor__description {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 锚点附加内容 ====================
+
+.el-anchor__extra {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 锚点分割线 ====================
+
+.el-anchor__divider {
+  height: 1px;
+  margin: 8px 0;
+  background-color: hsl(var(--background));
+}
+
+// ==================== 锚点组 ====================
+
+.el-anchor__group {
+  margin-bottom: 12px;
+
+  .el-anchor__group-title {
+    padding: 6px 12px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 锚点固定宽度 ====================
+
+.el-anchor--width-fixed {
+  width: 200px;
+}
+
+.el-anchor--width-auto {
+  width: auto;
+}

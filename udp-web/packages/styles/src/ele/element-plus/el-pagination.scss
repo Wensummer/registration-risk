@@ -1,0 +1,211 @@
+// ============================================
+// Element Plus Pagination 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-pagination.css
+// ============================================
+
+.el-pagination {
+  // ==================== 按钮样式 ====================
+
+  button {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 30px;
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+    }
+
+    &:disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+    }
+
+    &.is-active {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+
+    i {
+      font-size: 14px;
+    }
+  }
+
+  // ==================== 页码列表 ====================
+
+  .el-pager {
+    li {
+      min-width: 32px;
+      height: 32px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 30px;
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: var(--radius);
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-active {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+      }
+
+      &.is-disabled {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+        background-color: hsl(var(--input-background));
+        border-color: hsl(var(--border-disabled));
+      }
+    }
+  }
+
+  // ==================== 每页条数选择器 ====================
+
+  .el-pagination__sizes {
+    .el-select .el-input__wrapper {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--primary));
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+    }
+
+    .el-select {
+      margin-right: 8px;
+    }
+  }
+
+  // ==================== 跳转输入框 ====================
+
+  .el-pagination__jump {
+    margin-left: 16px;
+    font-size: 14px;
+    color: hsl(var(--foreground));
+
+    .el-input__wrapper {
+      margin-left: 8px;
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: var(--radius);
+
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+      }
+    }
+
+    .el-input__inner {
+      padding: 0 8px;
+      color: hsl(var(--foreground));
+      text-align: center;
+    }
+  }
+
+  // ==================== 总数显示 ====================
+
+  .el-pagination__total {
+    margin-right: 16px;
+    font-size: 14px;
+    font-weight: 400;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    button {
+      color: hsl(var(--foreground-disabled));
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--foreground-disabled));
+    }
+  }
+
+  // ==================== 小尺寸 ====================
+
+  &--small {
+    button {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+      line-height: 26px;
+    }
+
+    .el-pager li {
+      min-width: 28px;
+      height: 28px;
+      font-size: 12px;
+      line-height: 26px;
+    }
+  }
+
+  // ==================== 大尺寸 ====================
+
+  &--large {
+    button {
+      height: 40px;
+      padding: 0 16px;
+      font-size: 16px;
+      line-height: 38px;
+    }
+
+    .el-pager li {
+      min-width: 40px;
+      height: 40px;
+      font-size: 16px;
+      line-height: 38px;
+    }
+  }
+
+  // ==================== 简略模式 ====================
+
+  .el-pagination__sizes,
+  .el-pagination__jump,
+  .el-pagination__total {
+    display: none;
+  }
+}
+
+// ==================== 带背景的分页器 ====================
+
+.el-pagination.is-background {
+  .el-pager li,
+  button {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    &.is-active {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+  }
+}

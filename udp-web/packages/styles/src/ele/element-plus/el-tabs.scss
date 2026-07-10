@@ -1,0 +1,200 @@
+// ============================================
+// Element Plus Tabs 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-tabs.css
+// ============================================
+
+.el-tabs {
+  // ==================== 标签项 ====================
+
+  .el-tabs__item {
+    height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 40px;
+    color: hsl(var(--foreground));
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-active {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 激活下划线 ====================
+
+  .el-tabs__active-bar {
+    background-color: hsl(var(--background));
+  }
+
+  // ==================== 内容面板 ====================
+
+  .el-tabs__content {
+    padding: 20px 0;
+  }
+
+  .el-tab-pane {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 卡片类型 ====================
+
+.el-tabs--card {
+  > .el-tabs__header {
+    border-bottom-color: hsl(var(--foreground));
+
+    .el-tabs__nav {
+      border-color: hsl(var(--border));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+  }
+
+  .el-tabs__item {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-active {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      background-color: hsl(var(--input-background));
+      border-color: hsl(var(--border-disabled));
+    }
+  }
+}
+
+// ==================== 边框卡片类型 ====================
+
+.el-tabs--border-card {
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+
+  > .el-tabs__header {
+    background-color: hsl(var(--background));
+    border-bottom-color: hsl(var(--background));
+  }
+
+  .el-tabs__item {
+    color: hsl(var(--foreground));
+    background-color: transparent;
+    border-color: hsl(var(--border));
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+    }
+
+    &.is-active {
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+    }
+  }
+}
+
+// ==================== 横向标签位置 ====================
+
+.el-tabs--top {
+  .el-tabs__item.is-active {
+    border-top-color: transparent;
+  }
+}
+
+.el-tabs--bottom {
+  .el-tabs__item.is-active {
+    border-bottom-color: transparent;
+  }
+}
+
+.el-tabs--left,
+.el-tabs--right {
+  .el-tabs__item.is-active {
+    border-left-color: transparent;
+  }
+
+  .el-tabs__active-bar {
+    background-color: hsl(var(--background));
+  }
+}
+
+.el-tabs--left {
+  .el-tabs__header {
+    border-right-color: hsl(var(--foreground));
+  }
+}
+
+.el-tabs--right {
+  .el-tabs__header {
+    border-left-color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 标签尺寸变体 ====================
+
+.el-tabs--small {
+  .el-tabs__item {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 12px;
+    line-height: 32px;
+  }
+}
+
+.el-tabs--large {
+  .el-tabs__item {
+    height: 48px;
+    padding: 0 24px;
+    font-size: 16px;
+    line-height: 48px;
+  }
+}
+
+// ==================== 可添加标签 ====================
+
+.el-tabs__new-tab {
+  font-size: 14px;
+  color: hsl(var(--foreground));
+  transition: all 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 标签关闭按钮 ====================
+
+.el-tabs__item .el-icon-close {
+  margin-left: 8px;
+  color: hsl(var(--foreground-secondary));
+  transition: all 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+  }
+}

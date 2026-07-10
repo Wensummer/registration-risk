@@ -1,0 +1,255 @@
+// ============================================
+// Element Plus Upload 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-upload.css
+// ============================================
+
+.el-upload {
+  // ==================== 上传组件 ====================
+
+  .el-upload-dragger {
+    padding: 32px 16px;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    &.is-dragover {
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-style: dashed;
+    }
+
+    .el-icon--upload {
+      margin-bottom: 16px;
+      font-size: 48px;
+      color: hsl(var(--foreground-secondary));
+    }
+
+    .el-upload__text {
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+
+      em {
+        font-style: normal;
+        color: hsl(var(--foreground));
+      }
+    }
+
+    .el-upload__tip {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 20px;
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 上传列表 ====================
+
+  .el-upload-list {
+    .el-upload-list__item {
+      padding: 8px 12px;
+      margin-top: 8px;
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: var(--radius);
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+
+      &.is-success {
+        .el-upload-list__item-name {
+          color: hsl(var(--foreground));
+        }
+      }
+
+      &.is-uploading {
+        .el-upload-list__item-name {
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+
+    .el-upload-list__item-name {
+      margin-right: 8px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    .el-upload-list__item-status-label {
+      font-size: 12px;
+      color: hsl(var(--foreground));
+
+      &.is-uploading {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    .el-upload-list__item__icon {
+      font-size: 16px;
+      color: hsl(var(--foreground-secondary));
+    }
+
+    .el-progress {
+      .el-progress__text {
+        font-size: 12px;
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+
+  // ==================== 图片预览 ====================
+
+  .el-upload-list__item-thumbnail {
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+    overflow: hidden;
+    border-radius: calc(var(--radius) / 2);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // ==================== 上传按钮 ====================
+
+  .el-upload__tip {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 20px;
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 图片上传列表 ====================
+
+.el-upload-list--picture-card {
+  .el-upload-list__item {
+    width: 104px;
+    height: 104px;
+    padding: 0;
+    overflow: hidden;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+
+    &:hover {
+      .el-upload-list__item-actions {
+        opacity: 1;
+      }
+    }
+
+    .el-upload-list__item-thumbnail {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .el-upload-list__item-actions {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: hsl(var(--foreground) / 70%);
+      opacity: 0;
+      transition: opacity 0.2s;
+
+      span {
+        margin: 0 8px;
+        font-size: 18px;
+        color: hsl(var(--foreground));
+        cursor: pointer;
+
+        &:hover {
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+  }
+
+  .el-upload--picture-card {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: hsl(var(--primary));
+    }
+
+    .el-upload--picture-card-icon {
+      font-size: 28px;
+      color: hsl(var(--foreground-secondary));
+    }
+
+    .el-upload__text {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 文件列表上传 ====================
+
+.el-upload-list--text {
+  .el-upload-list__item {
+    .el-upload-list__item-name {
+      padding-right: 8px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .el-progress {
+      margin-right: 8px;
+    }
+  }
+}
+
+// ==================== 拖拽上传 ====================
+
+.el-upload-dragger {
+  &.is-disabled {
+    cursor: not-allowed;
+    background-color: hsl(var(--input-background));
+    border-color: hsl(var(--border-disabled));
+
+    .el-icon--upload {
+      color: hsl(var(--foreground-disabled));
+    }
+
+    .el-upload__text,
+    .el-upload__tip {
+      color: hsl(var(--foreground-disabled));
+    }
+  }
+}
+
+// ==================== 上传限制 ====================
+
+.el-upload__input {
+  display: none;
+}

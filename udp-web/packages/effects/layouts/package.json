@@ -1,0 +1,46 @@
+{
+  "name": "@udp/layouts",
+  "version": "8.1.3-beta",
+  "homepage": "https://github.com/vbenjs/vue-vben-admin",
+  "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vbenjs/vue-vben-admin.git",
+    "directory": "packages/effects/layouts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "catalog:",
+    "@udp-core/composables": "workspace:*",
+    "@udp-core/form-ui": "workspace:*",
+    "@udp-core/layout-ui": "workspace:*",
+    "@udp-core/menu-ui": "workspace:*",
+    "@udp-core/popup-ui": "workspace:*",
+    "@udp-core/shadcn-ui": "workspace:*",
+    "@udp-core/shared": "workspace:*",
+    "@udp-core/tabs-ui": "workspace:*",
+    "@udp/component-ui": "workspace:*",
+    "@udp/constants": "workspace:*",
+    "@udp/hooks": "workspace:*",
+    "@udp/icons": "workspace:*",
+    "@udp/locales": "workspace:*",
+    "@udp/preferences": "workspace:*",
+    "@udp/stores": "workspace:*",
+    "@udp/types": "workspace:*",
+    "@udp/utils": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "element-plus": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  }
+}

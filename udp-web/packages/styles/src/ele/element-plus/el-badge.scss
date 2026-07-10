@@ -1,0 +1,131 @@
+// ============================================
+// Element Plus Badge 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-badge.css
+// ============================================
+
+.el-badge {
+  position: relative;
+  display: inline-block;
+
+  // ==================== 徽章内容 ====================
+
+  .el-badge__content {
+    height: 18px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: hsl(var(--foreground));
+    text-align: center;
+    white-space: nowrap;
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--foreground));
+    border-color: hsl(var(--border));
+    border-radius: calc(var(--radius) * 2);
+  }
+
+  // ==================== 主色徽章 ====================
+
+  &.el-badge--primary .el-badge__content {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+
+  // ==================== 成功徽章 ====================
+
+  &.el-badge--success .el-badge__content {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+
+  // ==================== 警告徽章 ====================
+
+  &.el-badge--warning .el-badge__content {
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+
+  // ==================== 信息徽章 ====================
+
+  &.el-badge--info .el-badge__content {
+    color: #fff;
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+  }
+
+  // ==================== 圆点徽章 ====================
+
+  .el-badge__content.is-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    background-color: hsl(var(--background));
+    border: none;
+    border-radius: 50%;
+  }
+
+  &.el-badge--primary .el-badge__content.is-dot {
+    background-color: hsl(var(--background));
+  }
+
+  &.el-badge--success .el-badge__content.is-dot {
+    background-color: hsl(var(--background));
+  }
+
+  &.el-badge--warning .el-badge__content.is-dot {
+    background-color: hsl(var(--background));
+  }
+
+  &.el-badge--info .el-badge__content.is-dot {
+    background-color: hsl(var(--background));
+  }
+
+  // ==================== 徽章位置 ====================
+
+  // 右上角
+  &.el-badge--top-right {
+    .el-badge__content {
+      transform: translateY(-50%) translateX(50%);
+    }
+  }
+
+  // 右下角
+  &.el-badge--bottom-right {
+    .el-badge__content {
+      transform: translateY(50%) translateX(50%);
+    }
+  }
+
+  // 左上角
+  &.el-badge--top-left {
+    .el-badge__content {
+      transform: translateY(-50%) translateX(-50%);
+    }
+  }
+
+  // 左下角
+  &.el-badge--bottom-left {
+    .el-badge__content {
+      transform: translateY(50%) translateX(-50%);
+    }
+  }
+
+  // ==================== 自定义偏移 ====================
+
+  &[data-badge-offset] .el-badge__content {
+    // 自定义偏移量
+  }
+
+  // ==================== 徽章标签包裹元素 ====================
+
+  .el-badge__content.is-fixed {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translateY(-50%) translateX(100%);
+  }
+}

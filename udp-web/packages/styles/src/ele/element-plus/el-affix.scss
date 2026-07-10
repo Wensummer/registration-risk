@@ -1,0 +1,506 @@
+// ============================================
+// Element Plus Affix 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-affix.css
+// ============================================
+
+// ==================== 固钉容器 ====================
+
+.el-affix {
+  position: fixed;
+  z-index: 100;
+
+  // ==================== 固钉内容 ====================
+
+  .el-affix__content {
+    padding: 12px;
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--background));
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  }
+}
+
+// ==================== 固钉位置变体 ====================
+
+.el-affix--top {
+  inset: 0 0 auto;
+}
+
+.el-affix--bottom {
+  inset: auto 0 0;
+}
+
+.el-affix--top-left {
+  inset: 0 auto auto 0;
+}
+
+.el-affix--top-right {
+  inset: 0 0 auto auto;
+}
+
+.el-affix--bottom-left {
+  inset: auto auto 0 0;
+}
+
+.el-affix--bottom-right {
+  inset: auto 0 0 auto;
+}
+
+// ==================== 固钉偏移量 ====================
+
+.el-affix--offset-1 {
+  offset: 4px;
+}
+
+.el-affix--offset-2 {
+  offset: 8px;
+}
+
+.el-affix--offset-3 {
+  offset: 12px;
+}
+
+.el-affix--offset-4 {
+  offset: 16px;
+}
+
+.el-affix--offset-5 {
+  offset: 20px;
+}
+
+// ==================== 固钉层级 ====================
+
+.el-affix--zindex-1 {
+  z-index: 10;
+}
+
+.el-affix--zindex-2 {
+  z-index: 100;
+}
+
+.el-affix--zindex-3 {
+  z-index: 1000;
+}
+
+.el-affix--zindex-4 {
+  z-index: 9999;
+}
+
+// ==================== 固钉目标 ====================
+
+.el-affix--target {
+  position: relative;
+}
+
+// ==================== 固钉固定状态 ====================
+
+.el-affix.is-fixed {
+  position: fixed;
+}
+
+.el-affix.is-absolute {
+  position: absolute;
+}
+
+.el-affix.is-relative {
+  position: relative;
+}
+
+// ==================== 固钉内容样式变体 ====================
+
+.el-affix--border {
+  .el-affix__content {
+    border: 1px solid hsl(var(--border));
+  }
+}
+
+.el-affix--no-border {
+  .el-affix__content {
+    border: none;
+  }
+}
+
+.el-affix--shadow {
+  .el-affix__content {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  }
+}
+
+.el-affix--no-shadow {
+  .el-affix__content {
+    box-shadow: none;
+  }
+}
+
+// ==================== 固钉背景变体 ====================
+
+.el-affix--background {
+  .el-affix__content {
+    background-color: hsl(var(--background));
+  }
+}
+
+.el-affix--card {
+  .el-affix__content {
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--background));
+  }
+}
+
+.el-affix--popover {
+  .el-affix__content {
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--background));
+  }
+}
+
+// ==================== 固钉宽度 ====================
+
+.el-affix--width-auto {
+  width: auto;
+}
+
+.el-affix--width-full {
+  width: 100%;
+}
+
+.el-affix--width-100 {
+  width: 100px;
+}
+
+.el-affix--width-200 {
+  width: 200px;
+}
+
+.el-affix--width-300 {
+  width: 300px;
+}
+
+// ==================== 固钉圆角变体 ====================
+
+.el-affix--rounded {
+  .el-affix__content {
+    border-radius: var(--radius);
+  }
+}
+
+.el-affix--circle {
+  .el-affix__content {
+    border-radius: 50%;
+  }
+}
+
+.el-affix--square {
+  .el-affix__content {
+    border-radius: 0;
+  }
+}
+
+// ==================== 固钉尺寸变体 ====================
+
+.el-affix--small {
+  .el-affix__content {
+    padding: 8px;
+
+    .el-button {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+  }
+}
+
+.el-affix--medium {
+  .el-affix__content {
+    padding: 12px;
+
+    .el-button {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+  }
+}
+
+.el-affix--large {
+  .el-affix__content {
+    padding: 16px;
+
+    .el-button {
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+  }
+}
+
+// ==================== 固钉过渡动画 ====================
+
+.el-affix.is-transition {
+  transition: all 0.3s ease-in-out;
+}
+
+// ==================== 固钉回调触发 ====================
+
+.el-affix.is-change {
+  // 当固钉状态改变时的样式
+}
+
+// ==================== 固钉容器 ====================
+
+.el-affix__wrapper {
+  position: relative;
+  width: 100%;
+}
+
+// ==================== 固钉内容对齐 ====================
+
+.el-affix--left {
+  .el-affix__content {
+    text-align: left;
+  }
+}
+
+.el-affix--center {
+  .el-affix__content {
+    text-align: center;
+  }
+}
+
+.el-affix--right {
+  .el-affix__content {
+    text-align: right;
+  }
+}
+
+// ==================== 固钉内边距 ====================
+
+.el-affix--padding-1 {
+  .el-affix__content {
+    padding: 4px;
+  }
+}
+
+.el-affix--padding-2 {
+  .el-affix__content {
+    padding: 8px;
+  }
+}
+
+.el-affix--padding-3 {
+  .el-affix__content {
+    padding: 12px;
+  }
+}
+
+.el-affix--padding-4 {
+  .el-affix__content {
+    padding: 16px;
+  }
+}
+
+.el-affix--padding-5 {
+  .el-affix__content {
+    padding: 20px;
+  }
+}
+
+// ==================== 固钉外边距 ====================
+
+.el-affix--margin-1 {
+  margin: 4px;
+}
+
+.el-affix--margin-2 {
+  margin: 8px;
+}
+
+.el-affix--margin-3 {
+  margin: 12px;
+}
+
+.el-affix--margin-4 {
+  margin: 16px;
+}
+
+.el-affix--margin-5 {
+  margin: 20px;
+}
+
+// ==================== 固钉自定义样式 ====================
+
+.el-affix--custom {
+  // 自定义样式可以在这里覆盖
+}
+
+// ==================== 固钉响应式 ====================
+
+@media (max-width: 768px) {
+  .el-affix--responsive {
+    .el-affix__content {
+      padding: 8px;
+      font-size: 12px;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .el-affix--responsive {
+    .el-affix__content {
+      padding: 10px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (min-width: 1025px) {
+  .el-affix--responsive {
+    .el-affix__content {
+      padding: 12px;
+      font-size: 14px;
+    }
+  }
+}
+
+// ==================== 固钉隐藏状态 ====================
+
+.el-affix.is-hidden {
+  display: none;
+}
+
+// ==================== 固钉显示状态 ====================
+
+.el-affix.is-visible {
+  display: block;
+}
+
+// ==================== 固钉透明度 ====================
+
+.el-affix--opacity-1 {
+  opacity: 0.1;
+}
+
+.el-affix--opacity-2 {
+  opacity: 0.25;
+}
+
+.el-affix--opacity-3 {
+  opacity: 0.5;
+}
+
+.el-affix--opacity-4 {
+  opacity: 0.75;
+}
+
+.el-affix--opacity-5 {
+  opacity: 1;
+}
+
+// ==================== 固钉变换 ====================
+
+.el-affix--scale-1 {
+  transform: scale(0.9);
+}
+
+.el-affix--scale-2 {
+  transform: scale(0.95);
+}
+
+.el-affix--scale-3 {
+  transform: scale(1);
+}
+
+.el-affix--scale-4 {
+  transform: scale(1.05);
+}
+
+.el-affix--scale-5 {
+  transform: scale(1.1);
+}
+
+// ==================== 固钉旋转 ====================
+
+.el-affix--rotate-1 {
+  transform: rotate(5deg);
+}
+
+.el-affix--rotate-2 {
+  transform: rotate(15deg);
+}
+
+.el-affix--rotate-3 {
+  transform: rotate(30deg);
+}
+
+.el-affix--rotate-4 {
+  transform: rotate(45deg);
+}
+
+.el-affix--rotate-5 {
+  transform: rotate(90deg);
+}
+
+// ==================== 固钉动画 ====================
+
+.el-affix--animated {
+  animation: affix-bounce 0.5s ease-in-out;
+}
+
+@keyframes affix-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// ==================== 固钉淡入淡出 ====================
+
+.el-affix--fade {
+  animation: affix-fade 0.3s ease-in-out;
+}
+
+@keyframes affix-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// ==================== 固钉滑动 ====================
+
+.el-affix--slide {
+  animation: affix-slide 0.3s ease-in-out;
+}
+
+@keyframes affix-slide {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+// ==================== 固钉缩放 ====================
+
+.el-affix--zoom {
+  animation: affix-zoom 0.3s ease-in-out;
+}
+
+@keyframes affix-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

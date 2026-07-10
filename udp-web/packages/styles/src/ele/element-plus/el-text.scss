@@ -1,0 +1,569 @@
+// ============================================
+// Element Plus Text 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-text.css
+// ============================================
+
+// ==================== 文本容器 ====================
+
+.el-text {
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+  word-break: break-word;
+
+  // ==================== 文本变体 ====================
+
+  &.is-primary {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-success {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-warning {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-danger {
+    color: hsl(var(--foreground));
+  }
+
+  &.is-info {
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 文本样式 ====================
+
+  &.is-bold {
+    font-weight: 600;
+  }
+
+  &.is-normal {
+    font-weight: 400;
+  }
+
+  &.is-light {
+    font-weight: 300;
+  }
+
+  // ==================== 文本对齐 ====================
+
+  &.is-left {
+    text-align: left;
+  }
+
+  &.is-center {
+    text-align: center;
+  }
+
+  &.is-right {
+    text-align: right;
+  }
+
+  &.is-justify {
+    text-align: justify;
+  }
+
+  // ==================== 文本换行 ====================
+
+  &.is-nowrap {
+    white-space: nowrap;
+  }
+
+  &.is-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &.is-clamp-1 {
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  &.is-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  &.is-clamp-3 {
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  // ==================== 文本大小 ====================
+
+  &.is-size-1 {
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  &.is-size-2 {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  &.is-size-3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  &.is-size-4 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  &.is-size-5 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  &.is-size-6 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  &.is-size-7 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  &.is-size-8 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  &.is-size-9 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  // ==================== 文本装饰 ====================
+
+  &.is-underline {
+    text-decoration: underline;
+  }
+
+  &.is-line-through {
+    text-decoration: line-through;
+  }
+
+  &.is-overline {
+    text-decoration: overline;
+  }
+
+  &.is-no-underline {
+    text-decoration: none;
+  }
+
+  // ==================== 文本转换 ====================
+
+  &.is-uppercase {
+    text-transform: uppercase;
+  }
+
+  &.is-lowercase {
+    text-transform: lowercase;
+  }
+
+  &.is-capitalize {
+    text-transform: capitalize;
+  }
+
+  // ==================== 文本间距 ====================
+
+  &.is-tracking-tighter {
+    letter-spacing: -0.05em;
+  }
+
+  &.is-tracking-tight {
+    letter-spacing: -0.025em;
+  }
+
+  &.is-tracking-normal {
+    letter-spacing: 0;
+  }
+
+  &.is-tracking-wide {
+    letter-spacing: 0.025em;
+  }
+
+  &.is-tracking-wider {
+    letter-spacing: 0.05em;
+  }
+
+  &.is-tracking-widest {
+    letter-spacing: 0.1em;
+  }
+
+  // ==================== 行高 ====================
+
+  &.is-leading-none {
+    line-height: 1;
+  }
+
+  &.is-leading-tight {
+    line-height: 1.25;
+  }
+
+  &.is-leading-snug {
+    line-height: 1.375;
+  }
+
+  &.is-leading-normal {
+    line-height: 1.5;
+  }
+
+  &.is-leading-relaxed {
+    line-height: 1.625;
+  }
+
+  &.is-leading-loose {
+    line-height: 2;
+  }
+
+  // ==================== 文本阴影 ====================
+
+  &.is-shadow-none {
+    text-shadow: none;
+  }
+
+  &.is-shadow-sm {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  }
+
+  &.is-shadow {
+    text-shadow:
+      0 1px 3px rgb(0 0 0 / 10%),
+      0 1px 2px rgb(0 0 0 / 6%);
+  }
+
+  &.is-shadow-md {
+    text-shadow:
+      0 4px 6px rgb(0 0 0 / 10%),
+      0 2px 4px rgb(0 0 0 / 6%);
+  }
+
+  &.is-shadow-lg {
+    text-shadow:
+      0 10px 15px rgb(0 0 0 / 10%),
+      0 4px 6px rgb(0 0 0 / 5%);
+  }
+}
+
+// ==================== 文本代码样式 ====================
+
+.el-text--code {
+  padding: 2px 6px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: calc(var(--radius) / 2);
+}
+
+// ==================== 文本标记样式 ====================
+
+.el-text--mark {
+  padding: 2px 4px;
+  background-color: hsl(var(--warning) / 30%);
+  border-radius: 2px;
+}
+
+// ==================== 文本删除线样式 ====================
+
+.el-text--del {
+  color: hsl(var(--foreground));
+  text-decoration: line-through;
+}
+
+// ==================== 文本键盘样式 ====================
+
+.el-text--kbd {
+  padding: 2px 6px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: calc(var(--radius) / 2);
+  box-shadow: 0 2px 0 hsl(var(--foreground));
+}
+
+// ==================== 文本强调样式 ====================
+
+.el-text--strong {
+  font-weight: 600;
+}
+
+.el-text--em {
+  font-style: italic;
+}
+
+// ==================== 文本小字样式 ====================
+
+.el-text--small {
+  font-size: 0.85em;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 文本引用样式 ====================
+
+.el-text--cite {
+  font-style: italic;
+  color: hsl(var(--foreground));
+
+  &::before {
+    content: '— ';
+  }
+}
+
+// ==================== 文本变量样式 ====================
+
+.el-text--var {
+  font-family: 'Courier New', Courier, monospace;
+  font-style: italic;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 文本缩写样式 ====================
+
+.el-text--abbr {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+// ==================== 文本下标样式 ====================
+
+.el-text--sub {
+  font-size: smaller;
+  vertical-align: sub;
+}
+
+// ==================== 文本上标样式 ====================
+
+.el-text--sup {
+  font-size: smaller;
+  vertical-align: super;
+}
+
+// ==================== 文本高亮样式 ====================
+
+.el-text--highlight {
+  padding: 2px 4px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--warning) / 30%);
+  border-radius: 2px;
+}
+
+// ==================== 文本链接样式 ====================
+
+.el-text--link {
+  color: hsl(var(--foreground));
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: hsl(var(--foreground));
+  }
+
+  &:active {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 文本禁用样式 ====================
+
+.el-text.is-disabled {
+  color: hsl(var(--foreground-disabled));
+  cursor: not-allowed;
+}
+
+// ==================== 文本反转样式 ====================
+
+.el-text--inverse {
+  padding: 2px 6px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border-radius: calc(var(--radius) / 2);
+}
+
+// ==================== 文本边框样式 ====================
+
+.el-text--border {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.el-text--border-left {
+  padding-left: 12px;
+  border-left: 3px solid hsl(var(--foreground));
+}
+
+.el-text--border-right {
+  padding-right: 12px;
+  border-right: 3px solid hsl(var(--foreground));
+}
+
+.el-text--border-top {
+  padding-top: 4px;
+  border-top: 3px solid hsl(var(--foreground));
+}
+
+.el-text--border-bottom {
+  padding-bottom: 4px;
+  border-bottom: 3px solid hsl(var(--foreground));
+}
+
+// ==================== 文本背景样式 ====================
+
+.el-text--bg-primary {
+  padding: 4px 8px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--primary) / 10%);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.el-text--bg-success {
+  padding: 4px 8px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--success) / 10%);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.el-text--bg-warning {
+  padding: 4px 8px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--warning) / 10%);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.el-text--bg-danger {
+  padding: 4px 8px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--destructive) / 10%);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.el-text--bg-info {
+  padding: 4px 8px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--info) / 10%);
+  border-radius: calc(var(--radius) / 2);
+}
+
+// ==================== 文本标签样式 ====================
+
+.el-text--label {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 20px;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border-radius: calc(var(--radius) / 2);
+}
+
+// ==================== 文本段落样式 ====================
+
+.el-text--paragraph {
+  margin-bottom: 16px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+// ==================== 文本标题样式 ====================
+
+.el-text--h1 {
+  margin-bottom: 16px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.el-text--h2 {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+}
+
+.el-text--h3 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.el-text--h4 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.el-text--h5 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.el-text--h6 {
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+// ==================== 文本动画 ====================
+
+.el-text--animate-pulse {
+  animation: text-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes text-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.el-text--animate-bounce {
+  animation: text-bounce 1s infinite;
+}
+
+@keyframes text-bounce {
+  0%,
+  100% {
+    transform: translateY(-5%);
+  }
+
+  50% {
+    transform: translateY(5%);
+  }
+}

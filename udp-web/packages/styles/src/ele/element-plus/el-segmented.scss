@@ -1,0 +1,403 @@
+// ============================================
+// Element Plus Segmented 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-segmented.css
+// ============================================
+
+// ==================== 分段控制器容器 ====================
+
+.el-segmented {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+  background-color: hsl(var(--background));
+  border-radius: var(--radius);
+
+  // ==================== 分段控制器组 ====================
+
+  .el-segmented__group {
+    position: relative;
+    z-index: 2;
+    display: flex;
+
+    // ==================== 分段选项 ====================
+
+    .el-segmented__item {
+      position: relative;
+      z-index: 2;
+      padding: 6px 16px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      white-space: nowrap;
+      cursor: pointer;
+      background-color: transparent;
+      border: none;
+      border-radius: calc(var(--radius) / 2);
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+
+      // ==================== 激活状态 ====================
+
+      &.is-selected {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+      }
+
+      // ==================== 禁用状态 ====================
+
+      &.is-disabled {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+
+        &:hover {
+          color: hsl(var(--foreground-disabled));
+        }
+      }
+
+      // ==================== 图标 ====================
+
+      .el-icon {
+        margin-right: 6px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  // ==================== 滑块指示器 ====================
+
+  .el-segmented__item-selected {
+    position: absolute;
+    top: 4px;
+    z-index: 1;
+    height: calc(100% - 8px);
+    background-color: hsl(var(--background));
+    border-radius: calc(var(--radius) / 2);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+}
+
+// ==================== 分段控制器尺寸变体 ====================
+
+.el-segmented--small {
+  padding: 3px;
+
+  .el-segmented__group {
+    .el-segmented__item {
+      padding: 4px 12px;
+      font-size: 12px;
+
+      .el-icon {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .el-segmented__item-selected {
+    top: 3px;
+    height: calc(100% - 6px);
+  }
+}
+
+.el-segmented--large {
+  padding: 5px;
+
+  .el-segmented__group {
+    .el-segmented__item {
+      padding: 8px 20px;
+      font-size: 16px;
+
+      .el-icon {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .el-segmented__item-selected {
+    top: 5px;
+    height: calc(100% - 10px);
+  }
+}
+
+// ==================== 分段控制器块级模式 ====================
+
+.el-segmented--block {
+  display: flex;
+  width: 100%;
+
+  .el-segmented__group {
+    display: flex;
+    flex: 1;
+
+    .el-segmented__item {
+      flex: 1;
+      text-align: center;
+    }
+  }
+}
+
+// ==================== 分段控制器图标模式 ====================
+
+.el-segmented--icon {
+  .el-segmented__group {
+    .el-segmented__item {
+      .el-icon {
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+// ==================== 分段控制器垂直模式 ====================
+
+.el-segmented--vertical {
+  flex-direction: column;
+  padding: 4px;
+
+  .el-segmented__group {
+    flex-direction: column;
+
+    .el-segmented__item {
+      padding: 8px 16px;
+      text-align: left;
+    }
+  }
+
+  .el-segmented__item-selected {
+    top: 4px;
+    left: 4px;
+    width: calc(100% - 8px);
+    height: auto;
+  }
+}
+
+// ==================== 分段控制器无动画 ====================
+
+.el-segmented--no-animation {
+  .el-segmented__item-selected {
+    transition: none;
+  }
+}
+
+// ==================== 分段控制器禁用 ====================
+
+.el-segmented.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+// ==================== 分段控制器加载状态 ====================
+
+.el-segmented.is-loading {
+  .el-segmented__item.is-selected {
+    .el-icon {
+      animation: rotating 1s linear infinite;
+    }
+  }
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==================== 分段控制器自定义宽度 ====================
+
+.el-segmented--width-fixed {
+  width: 100%;
+
+  .el-segmented__group {
+    display: flex;
+
+    .el-segmented__item {
+      flex: 1;
+    }
+  }
+}
+
+.el-segmented--width-auto {
+  width: auto;
+}
+
+// ==================== 分段控制器对齐 ====================
+
+.el-segmented--left {
+  justify-content: flex-start;
+}
+
+.el-segmented--center {
+  justify-content: center;
+}
+
+.el-segmented--right {
+  justify-content: flex-end;
+}
+
+// ==================== 分段控制器选项间距 ====================
+
+.el-segmented--gap-1 {
+  gap: 2px;
+}
+
+.el-segmented--gap-2 {
+  gap: 4px;
+}
+
+.el-segmented--gap-3 {
+  gap: 8px;
+}
+
+.el-segmented--gap-4 {
+  gap: 12px;
+}
+
+.el-segmented--gap-5 {
+  gap: 16px;
+}
+
+// ==================== 分段控制器边框 ====================
+
+.el-segmented--border {
+  border: 1px solid hsl(var(--border));
+}
+
+.el-segmented--no-border {
+  border: none;
+}
+
+// ==================== 分段控制器阴影 ====================
+
+.el-segmented--shadow {
+  box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
+}
+
+.el-segmented--no-shadow {
+  box-shadow: none;
+}
+
+// ==================== 分段控制器渐变 ====================
+
+.el-segmented--gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--muted)) 0%,
+    hsl(var(--accent)) 100%
+  );
+}
+
+// ==================== 分段控制器滑块样式 ====================
+
+.el-segmented--slider-primary {
+  .el-segmented__item-selected {
+    background-color: hsl(var(--background));
+  }
+
+  .el-segmented__item.is-selected {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-segmented--slider-success {
+  .el-segmented__item-selected {
+    background-color: hsl(var(--background));
+  }
+
+  .el-segmented__item.is-selected {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-segmented--slider-warning {
+  .el-segmented__item-selected {
+    background-color: hsl(var(--background));
+  }
+
+  .el-segmented__item.is-selected {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-segmented--slider-danger {
+  .el-segmented__item-selected {
+    background-color: hsl(var(--background));
+  }
+
+  .el-segmented__item.is-selected {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 分段控制器图标位置 ====================
+
+.el-segmented--icon-left {
+  .el-segmented__item {
+    .el-icon {
+      margin-right: 6px;
+      margin-left: 0;
+    }
+  }
+}
+
+.el-segmented--icon-right {
+  .el-segmented__item {
+    .el-icon {
+      margin-right: 0;
+      margin-left: 6px;
+    }
+  }
+}
+
+.el-segmented--icon-only {
+  .el-segmented__item {
+    .el-icon {
+      margin-right: 0;
+    }
+  }
+}
+
+// ==================== 分段控制器紧凑模式 ====================
+
+.el-segmented--compact {
+  padding: 2px;
+
+  .el-segmented__group {
+    .el-segmented__item {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+  }
+
+  .el-segmented__item-selected {
+    top: 2px;
+    height: calc(100% - 4px);
+  }
+}
+
+// ==================== 分段控制器选项最大宽度 ====================
+
+.el-segmented--max-width-1 {
+  .el-segmented__item {
+    max-width: 100px;
+  }
+}
+
+.el-segmented--max-width-2 {
+  .el-segmented__item {
+    max-width: 150px;
+  }
+}
+
+.el-segmented--max-width-3 {
+  .el-segmented__item {
+    max-width: 200px;
+  }
+}

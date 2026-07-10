@@ -1,0 +1,274 @@
+// ============================================
+// Element Plus DatePicker 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-date-picker.css
+// ============================================
+
+// ==================== 日期选择器 ====================
+
+.el-date-editor {
+  &.el-input {
+    width: 220px;
+
+    .el-input__wrapper {
+      &:hover {
+        border-color: hsl(var(--primary));
+      }
+
+      &.is-focus {
+        border-color: hsl(var(--primary));
+        box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+      }
+    }
+
+    .el-input__inner {
+      color: hsl(var(--foreground-placeholder));
+
+      &::placeholder {
+        color: hsl(var(--foreground-placeholder));
+      }
+    }
+
+    .el-input__prefix,
+    .el-input__suffix {
+      color: hsl(var(--foreground-secondary));
+    }
+
+    &.is-disabled {
+      .el-input__wrapper {
+        background-color: hsl(var(--input-background));
+        border-color: hsl(var(--border-disabled));
+      }
+
+      .el-input__inner {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+  }
+
+  // 范围选择器
+  &.el-input--large {
+    width: 400px;
+  }
+
+  &.el-input--small {
+    width: 180px;
+  }
+}
+
+// ==================== 日期面板 ====================
+
+.el-picker-panel {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--input-background));
+  border-color: hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+  // ==================== 面板头部 ====================
+
+  .el-date-picker__header {
+    color: hsl(var(--foreground));
+    border-bottom-color: hsl(var(--foreground));
+
+    .el-date-picker__header-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    button {
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+
+      &:disabled {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+  }
+
+  // ==================== 日历表格 ====================
+
+  .el-picker-panel__content {
+    .el-date-table {
+      font-size: 14px;
+
+      th {
+        padding: 8px 0;
+        font-size: 12px;
+        color: hsl(var(--foreground));
+        border-bottom-color: hsl(var(--foreground));
+      }
+
+      td {
+        padding: 4px 0;
+        font-size: 14px;
+        color: hsl(var(--foreground));
+
+        &.available:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--input-background));
+        }
+
+        &.in-range {
+          background-color: hsl(var(--input-background));
+        }
+
+        &.today {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+        }
+
+        &.current:not(.disabled) {
+          font-weight: 500;
+          color: hsl(var(--foreground-disabled));
+          background-color: hsl(var(--input-background));
+        }
+
+        &.disabled {
+          color: hsl(var(--foreground-disabled));
+          cursor: not-allowed;
+        }
+
+        &.prev-month,
+        &.next-month {
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+
+    // ==================== 月份表格 ====================
+
+    .el-month-table {
+      font-size: 14px;
+
+      td {
+        color: hsl(var(--foreground));
+
+        &.available:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--input-background));
+        }
+
+        &.today {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+        }
+
+        &.current:not(.disabled) {
+          font-weight: 500;
+          color: hsl(var(--foreground-disabled));
+          background-color: hsl(var(--input-background));
+        }
+      }
+    }
+
+    // ==================== 年份表格 ====================
+
+    .el-year-table {
+      font-size: 14px;
+
+      td {
+        color: hsl(var(--foreground));
+
+        &.available:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--input-background));
+        }
+
+        &.today {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+        }
+
+        &.current:not(.disabled) {
+          font-weight: 500;
+          color: hsl(var(--foreground-disabled));
+          background-color: hsl(var(--input-background));
+        }
+      }
+    }
+
+    // ==================== 时间选择器 ====================
+
+    .el-time-spinner {
+      .el-time-spinner__item {
+        color: hsl(var(--foreground));
+
+        &:hover {
+          background-color: hsl(var(--input-background));
+        }
+
+        &.active:not(.disabled) {
+          font-weight: 500;
+          color: hsl(var(--foreground-disabled));
+        }
+
+        &.disabled {
+          color: hsl(var(--foreground-disabled));
+        }
+      }
+    }
+  }
+
+  // ==================== 底部按钮 ====================
+
+  .el-picker-panel__footer {
+    border-top-color: hsl(var(--foreground));
+
+    .el-picker-panel__link-btn {
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+
+      &.is-disabled {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+  }
+
+  // ==================== 快捷选项 ====================
+
+  .el-picker-panel__sidebar {
+    background-color: hsl(var(--input-background));
+    border-right-color: hsl(var(--background));
+
+    button {
+      color: hsl(var(--foreground));
+
+      &:hover {
+        color: hsl(var(--foreground));
+      }
+
+      &.is-active {
+        font-weight: 500;
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
+// ==================== 日期范围选择器 ====================
+
+.el-date-range-picker {
+  &.el-input {
+    width: 400px;
+  }
+
+  &.el-input--large {
+    width: 500px;
+  }
+
+  &.el-input--small {
+    width: 320px;
+  }
+}

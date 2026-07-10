@@ -1,0 +1,126 @@
+// ============================================
+// Element Plus Dialog 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-dialog.css
+// ============================================
+
+.el-dialog {
+  // 默认对话框
+  --el-dialog-width: 640px;
+
+  background-color: hsl(var(--background));
+  border-radius: calc(var(--radius) * 2);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+
+  // ==================== 对话框头部 ====================
+
+  .el-dialog__header {
+    padding: 16px 24px;
+    margin: 0;
+    border-bottom-color: hsl(var(--foreground));
+  }
+
+  .el-dialog__title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 关闭按钮 ====================
+
+  .el-dialog__headerbtn {
+    top: 16px;
+    right: 24px;
+    width: 24px;
+    height: 24px;
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:focus {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  .el-dialog__close {
+    color: inherit;
+  }
+
+  // ==================== 对话框内容 ====================
+
+  .el-dialog__body {
+    padding: 24px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 对话框底部 ====================
+
+  .el-dialog__footer {
+    padding: 16px 24px;
+    text-align: right;
+    border-top-color: hsl(var(--foreground));
+
+    .el-button {
+      margin-left: 12px;
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+  }
+
+  // ==================== 对话框尺寸变体 ====================
+
+  // 小号对话框
+  &.el-dialog--small {
+    --el-dialog-width: 480px;
+  }
+
+  // 大号对话框
+  &.el-dialog--large {
+    --el-dialog-width: 800px;
+  }
+
+  // 全屏对话框
+  &.el-dialog--fullscreen {
+    --el-dialog-width: 100%;
+    --el-dialog-margin-top: 0;
+
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+// ==================== 遮罩层 ====================
+
+.el-overlay {
+  background-color: hsl(var(--background));
+
+  &.el-overlay-message {
+    background-color: transparent;
+  }
+}
+
+// ==================== 嵌套对话框 ====================
+
+.dialog-fade-enter-active .el-dialog,
+.dialog-fade-leave-active .el-dialog {
+  transform: translateY(0);
+}
+
+// ==================== 垂直居中对话框 ====================
+
+.el-dialog.is-align-center {
+  margin-top: auto !important;
+}
+
+// ==================== 对话框关闭前的回调 ====================
+
+.el-dialog__close-btn {
+  cursor: pointer;
+}

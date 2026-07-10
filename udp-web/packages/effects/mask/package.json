@@ -1,0 +1,29 @@
+{
+  "name": "@udp/mask",
+  "version": "8.1.3-beta",
+  "homepage": "https://github.com/vbenjs/vue-vben-admin",
+  "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vbenjs/vue-vben-admin.git",
+    "directory": "packages/effects/mask"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@udp/stores": "workspace:*",
+    "@udp/types": "workspace:*",
+    "@udp/utils": "workspace:*",
+    "vue": "catalog:"
+  }
+}
+

@@ -1,0 +1,137 @@
+// ============================================
+// Element Plus Drawer 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-drawer.css
+// ============================================
+
+// ==================== 抽屉容器 ====================
+
+.el-drawer {
+  // 默认抽屉
+  --el-drawer-width: 480px;
+
+  background-color: hsl(var(--background));
+
+  // ==================== 抽屉头部 ====================
+
+  .el-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    margin-bottom: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: hsl(var(--foreground));
+    border-bottom-color: hsl(var(--foreground));
+  }
+
+  // ==================== 抽屉标题 ====================
+
+  .el-drawer__title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 关闭按钮 ====================
+
+  .el-drawer__close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    i {
+      font-size: 16px;
+    }
+  }
+
+  // ==================== 抽屉内容 ====================
+
+  .el-drawer__body {
+    padding: 24px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 抽屉底部 ====================
+
+  .el-drawer__footer {
+    padding: 16px 24px;
+    font-size: 14px;
+    line-height: 22px;
+    color: hsl(var(--foreground));
+    text-align: right;
+    border-top-color: hsl(var(--foreground));
+
+    .el-button {
+      margin-left: 12px;
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+  }
+
+  // ==================== 抽屉尺寸变体 ====================
+
+  // 小号抽屉
+  &.el-drawer--small {
+    --el-drawer-width: 360px;
+  }
+
+  // 大号抽屉
+  &.el-drawer--large {
+    --el-drawer-width: 640px;
+  }
+
+  // 全屏抽屉
+  &.el-drawer--full {
+    --el-drawer-width: 100%;
+  }
+}
+
+// ==================== 抽屉方向 ====================
+
+// 从右滑出
+.el-drawer.rtl {
+  direction: rtl;
+}
+
+// ==================== 遮罩层 ====================
+
+.el-overlay {
+  background-color: hsl(var(--background));
+}
+
+// ==================== 抽屉进入/离开动画 ====================
+
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: transform 0.3s;
+}
+
+// RTL 从右侧
+.rtl.drawer-enter-active,
+.rtl.drawer-leave-active {
+  transition: transform 0.3s;
+}
+
+// LTR 从右侧
+.ltr.drawer-enter-active,
+.ltr.drawer-leave-active {
+  transition: transform 0.3s;
+}

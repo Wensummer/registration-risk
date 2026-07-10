@@ -1,0 +1,258 @@
+// ============================================
+// Element Plus Steps 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-steps.css
+// ============================================
+
+.el-steps {
+  display: flex;
+  font-size: 0;
+
+  // ==================== 步骤项 ====================
+
+  .el-step {
+    position: relative;
+    flex: 1;
+
+    // 头部/图标
+    .el-step__head {
+      .el-step__icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 30px;
+        color: hsl(var(--foreground-secondary));
+        text-align: center;
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+
+      .el-step__title {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+      }
+    }
+
+    // 内容
+    .el-step__main {
+      .el-step__title {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+      }
+
+      .el-step__description {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+      }
+    }
+
+    // 线条
+    .el-step__line {
+      top: 16px;
+      background-color: hsl(var(--background));
+
+      .el-step__line-inner {
+        background-color: hsl(var(--background));
+        transition: width 0.3s ease;
+      }
+    }
+
+    // ==================== 激活状态 ====================
+
+    &.is-process {
+      .el-step__head {
+        .el-step__icon {
+          color: hsl(var(--foreground-secondary));
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+
+      .el-step__title {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    // ==================== 完成状态 ====================
+
+    &.is-finish {
+      .el-step__head {
+        .el-step__icon {
+          color: hsl(var(--foreground-secondary));
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+
+      .el-step__title {
+        color: hsl(var(--foreground));
+      }
+
+      .el-step__line {
+        .el-step__line-inner {
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+
+    // ==================== 错误状态 ====================
+
+    &.is-error {
+      .el-step__head {
+        .el-step__icon {
+          color: hsl(var(--foreground-secondary));
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--destructive));
+        }
+      }
+
+      .el-step__title {
+        color: hsl(var(--foreground));
+      }
+    }
+
+    // ==================== 禁用状态 ====================
+
+    &.is-disabled {
+      .el-step__head {
+        .el-step__icon {
+          color: hsl(var(--foreground-disabled));
+          background-color: hsl(var(--input-background));
+          border-color: hsl(var(--foreground-disabled));
+        }
+      }
+
+      .el-step__title {
+        color: hsl(var(--foreground-disabled));
+      }
+
+      .el-step__description {
+        color: hsl(var(--foreground-disabled));
+      }
+    }
+  }
+
+  // ==================== 简单步骤条 ====================
+
+  &.el-steps--simple {
+    .el-step {
+      .el-step__title {
+        font-size: 14px;
+        font-weight: 500;
+        color: hsl(var(--foreground));
+      }
+
+      &.is-process .el-step__title {
+        color: hsl(var(--foreground));
+      }
+
+      &.is-finish .el-step__title {
+        color: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
+// ==================== 水平步骤条 ====================
+
+.el-steps--horizontal {
+  .el-step {
+    .el-step__line {
+      height: 2px;
+    }
+  }
+}
+
+// ==================== 垂直步骤条 ====================
+
+.el-steps--vertical {
+  flex-direction: column;
+
+  .el-step {
+    display: block;
+    flex: none;
+
+    .el-step__line {
+      top: 32px;
+      left: 15px;
+      width: 2px;
+    }
+  }
+}
+
+// ==================== 步骤条尺寸变体 ====================
+
+.el-steps--small {
+  .el-step {
+    .el-step__head {
+      .el-step__icon {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+        line-height: 22px;
+      }
+
+      .el-step__title {
+        font-size: 12px;
+        line-height: 20px;
+      }
+    }
+
+    .el-step__main {
+      .el-step__description {
+        font-size: 12px;
+      }
+    }
+
+    .el-step__line {
+      top: 12px;
+    }
+  }
+}
+
+.el-steps--large {
+  .el-step {
+    .el-step__head {
+      .el-step__icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        line-height: 38px;
+      }
+
+      .el-step__title {
+        font-size: 16px;
+        line-height: 24px;
+      }
+    }
+
+    .el-step__main {
+      .el-step__description {
+        font-size: 16px;
+      }
+    }
+
+    .el-step__line {
+      top: 20px;
+    }
+  }
+}
+
+// ==================== 中心对齐步骤条 ====================
+
+.el-steps--center {
+  text-align: center;
+
+  .el-step__title {
+    text-align: center;
+  }
+}

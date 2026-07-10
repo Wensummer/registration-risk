@@ -1,0 +1,248 @@
+// ============================================
+// Element Plus Select 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-select.css
+// ============================================
+
+.el-select {
+  // ==================== 选择器容器 ====================
+
+  .el-select__wrapper {
+    padding: 7px 12px;
+    font-size: 14px;
+    background-color: hsl(var(--input-background));
+    border-radius: var(--radius); // 使用 element-plus 原生边框颜色
+    transition: all 0.2s;
+
+    &:hover {
+      // 使用 element-plus 原生 hover 边框颜色
+    }
+
+    &.is-focus {
+      // 使用 element-plus 原生 focus 边框颜色
+      box-shadow: 0 0 0 2px hsl(var(--primary) / 10%);
+    }
+  }
+
+  // ==================== 禁用状态 ====================
+
+  &.is-disabled {
+    .el-select__wrapper {
+      background-color: hsl(var(--input-background));
+      // 使用 element-plus 原生禁用边框颜色
+    }
+
+    .el-select__selection,
+    .el-select__placeholder,
+    .el-select__input {
+      color: hsl(var(--foreground-disabled));
+    }
+  }
+
+  // ==================== 输入框内容 ====================
+
+  .el-select__selection {
+    color: hsl(var(--foreground));
+  }
+
+  .el-select__placeholder {
+    color: hsl(var(--foreground-placeholder));
+  }
+
+  .el-select__input {
+    color: hsl(var(--foreground));
+  }
+
+  // ==================== 尺寸变体 ====================
+
+  // 小号选择器
+  &--small {
+    .el-select__wrapper {
+      padding: 3px 12px;
+      font-size: 12px;
+    }
+  }
+
+  // 大号选择器
+  &--large {
+    .el-select__wrapper {
+      padding: 9px 12px;
+      font-size: 16px;
+    }
+  }
+
+  // ==================== 下拉箭头图标 ====================
+
+  .el-select__caret {
+    color: hsl(var(--foreground));
+
+    &.is-reverse {
+      transform: rotate(180deg);
+    }
+  }
+
+  // ==================== 多选标签 ====================
+
+  .el-select__tags {
+    .el-tag {
+      // 使用 element-plus 原生标签边框颜色
+      color: hsl(var(--foreground));
+      background-color: hsl(var(--input-background));
+
+      .el-tag__close {
+        color: hsl(var(--foreground));
+
+        &:hover {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--input-background));
+        }
+      }
+    }
+  }
+
+  // ==================== 清空按钮 ====================
+
+  .el-select__suffix .el-input__clear {
+    color: hsl(var(--foreground-secondary));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+  }
+
+  // ==================== 验证状态 ====================
+
+  &.is-error {
+    .el-select__wrapper {
+      // 使用 element-plus 原生错误边框颜色
+
+      &.is-focus {
+        box-shadow: 0 0 0 2px hsl(var(--destructive) / 10%);
+      }
+    }
+  }
+
+  &.is-success {
+    .el-select__wrapper {
+      // 使用 element-plus 原生成功边框颜色
+
+      &.is-focus {
+        box-shadow: 0 0 0 2px hsl(var(--success) / 10%);
+      }
+    }
+  }
+
+  &.is-warning {
+    .el-select__wrapper {
+      // 使用 element-plus 原生警告边框颜色
+
+      &.is-focus {
+        box-shadow: 0 0 0 2px hsl(var(--warning) / 10%);
+      }
+    }
+  }
+}
+
+// ==================== 下拉面板 ====================
+
+.el-select-dropdown {
+  background-color: hsl(var(--input-background));
+  // 使用 element-plus 原生下拉面板边框颜色
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+
+  // 空状态
+  .el-select-dropdown__empty {
+    padding: 16px 0;
+    color: hsl(var(--foreground));
+  }
+
+  // 加载中
+  .el-select-dropdown__loading {
+    padding: 16px 0;
+    color: hsl(var(--foreground));
+  }
+
+  // 最大高度提示
+  .el-select-dropdown__wrap {
+    max-height: 274px;
+  }
+
+  // 分组标题
+  .el-select-group__title {
+    padding: 8px 16px;
+    font-size: 12px;
+    color: hsl(var(--foreground));
+  }
+
+  // 分组分割线
+  .el-select-group__split {
+    height: 1px;
+    background-color: hsl(var(--input-background));
+  }
+
+  // 下拉项
+  .el-select-dropdown__item {
+    padding: 8px 16px;
+    font-size: 14px;
+    color: hsl(var(--foreground));
+    transition: all 0.2s;
+
+    &:hover {
+      background-color: hsl(var(--input-background));
+    }
+
+    &.is-selected {
+      font-weight: 500;
+      color: hsl(var(--foreground));
+      background-color: transparent;
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+
+    &.is-selected::after {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      width: 4px;
+      height: 4px;
+      content: '';
+      background-color: hsl(var(--input-background));
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+// ==================== 虚拟滚动 ====================
+
+.el-select-dropdown .el-vl-scrollbar {
+  .el-virtual-scrollbar {
+    &__thumb {
+      background-color: hsl(var(--input-background));
+
+      &:hover {
+        background-color: hsl(var(--input-background));
+      }
+    }
+  }
+}
+
+// ==================== 远程搜索加载 ====================
+
+.el-select .el-input.is-loading .el-input__icon {
+  animation: rotating 2s linear infinite;
+}
+
+@keyframes rotating {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

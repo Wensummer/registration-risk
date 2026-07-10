@@ -1,0 +1,358 @@
+// ============================================
+// Element Plus Calendar 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-calendar.css
+// ============================================
+
+// ==================== 日历容器 ====================
+
+.el-calendar {
+  font-size: 14px;
+  line-height: 22px;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+
+  // ==================== 日历头部 ====================
+
+  .el-calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid hsl(var(--foreground));
+
+    // ==================== 头部标题 ====================
+
+    .el-calendar__title {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: hsl(var(--foreground));
+
+      .el-calendar__button-group {
+        display: inline-flex;
+        gap: 8px;
+        margin-left: 16px;
+      }
+    }
+
+    // ==================== 按钮组 ====================
+
+    .el-calendar__btn-group {
+      display: flex;
+      gap: 8px;
+
+      .el-button {
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 22px;
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--background));
+        border-color: hsl(var(--border));
+        border-radius: calc(var(--radius) / 2);
+
+        &:hover {
+          color: hsl(var(--foreground));
+          border-color: hsl(var(--primary));
+        }
+
+        &.is-active {
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--background));
+          border-color: hsl(var(--border));
+        }
+      }
+    }
+  }
+
+  // ==================== 日历主体 ====================
+
+  .el-calendar__body {
+    padding: 8px 16px 16px;
+
+    // ==================== 日历表格 ====================
+
+    .el-calendar-table {
+      width: 100%;
+      table-layout: fixed;
+
+      // ==================== 表头 ====================
+
+      thead {
+        th {
+          padding: 8px 0;
+          font-size: 12px;
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          border-bottom: 1px solid hsl(var(--foreground));
+
+          &.prev-month,
+          &.next-month {
+            color: hsl(var(--foreground));
+          }
+        }
+      }
+
+      // ==================== 表体 ====================
+
+      tbody {
+        tr {
+          &:not(:last-child) {
+            td {
+              border-bottom: 1px solid hsl(var(--foreground));
+            }
+          }
+
+          td {
+            padding: 8px;
+            font-size: 14px;
+            line-height: 22px;
+            vertical-align: top;
+            color: hsl(var(--foreground));
+            cursor: pointer;
+            border-right: 1px solid hsl(var(--foreground));
+            transition: all 0.2s;
+
+            &:last-child {
+              border-right: none;
+            }
+
+            &:hover {
+              background-color: hsl(var(--background));
+            }
+
+            // ==================== 非本月日期 ====================
+
+            &.prev-month,
+            &.next-month {
+              color: hsl(var(--foreground));
+
+              .el-calendar-day {
+                color: hsl(var(--foreground));
+              }
+            }
+
+            // ==================== 今天 ====================
+
+            &.is-today {
+              .el-calendar-day {
+                font-weight: 500;
+                color: hsl(var(--foreground));
+              }
+            }
+
+            // ==================== 选中状态 ====================
+
+            &.is-selected {
+              .el-calendar-day {
+                font-weight: 500;
+                color: hsl(var(--foreground));
+                background-color: hsl(var(--background));
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // ==================== 日历日期单元格 ====================
+
+    .el-calendar-day {
+      box-sizing: border-box;
+      height: 80px;
+      padding: 8px;
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: hsl(var(--background));
+      }
+    }
+  }
+}
+
+// ==================== 尺寸变体 ====================
+
+.el-calendar--small {
+  font-size: 12px;
+
+  .el-calendar__title {
+    font-size: 14px;
+  }
+
+  .el-calendar-table {
+    thead th {
+      padding: 6px 0;
+      font-size: 11px;
+    }
+
+    tbody td {
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    .el-calendar-day {
+      height: 60px;
+      padding: 6px;
+    }
+  }
+
+  .el-button {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}
+
+.el-calendar--large {
+  font-size: 16px;
+
+  .el-calendar__title {
+    font-size: 18px;
+  }
+
+  .el-calendar-table {
+    thead th {
+      padding: 10px 0;
+      font-size: 13px;
+    }
+
+    tbody td {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .el-calendar-day {
+      height: 100px;
+      padding: 10px;
+    }
+  }
+
+  .el-button {
+    padding: 8px 16px;
+    font-size: 16px;
+  }
+}
+
+// ==================== 范围选择模式 ====================
+
+.el-calendar.is-range {
+  .el-calendar-table {
+    tbody td {
+      &.in-range {
+        .el-calendar-day {
+          background-color: hsl(var(--primary) / 10%);
+        }
+      }
+
+      &.start-date,
+      &.end-date {
+        .el-calendar-day {
+          font-weight: 500;
+          color: hsl(var(--foreground));
+          background-color: hsl(var(--background));
+        }
+      }
+    }
+  }
+}
+
+// ==================== 自定义内容 ====================
+
+.el-calendar-day {
+  .el-calendar-day__content {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    color: hsl(var(--foreground));
+
+    .el-calendar-day__event {
+      padding: 2px 6px;
+      margin-bottom: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: hsl(var(--foreground));
+      white-space: nowrap;
+      background-color: hsl(var(--background));
+      border-radius: calc(var(--radius) / 2);
+
+      &.is-primary {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--primary) / 10%);
+      }
+
+      &.is-success {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--success) / 10%);
+      }
+
+      &.is-warning {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--warning) / 10%);
+      }
+
+      &.is-danger {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--destructive) / 10%);
+      }
+    }
+  }
+}
+
+// ==================== 周模式 ====================
+
+.el-calendar--week {
+  .el-calendar-table {
+    thead th {
+      padding: 8px 0;
+    }
+
+    tbody td {
+      padding: 12px 8px;
+    }
+
+    .el-calendar-day {
+      height: 60px;
+    }
+  }
+}
+
+// ==================== 禁用日期 ====================
+
+.el-calendar-table {
+  tbody td {
+    &.is-disabled {
+      .el-calendar-day {
+        color: hsl(var(--foreground-disabled));
+        cursor: not-allowed;
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+}
+
+// ==================== 月份模式 ====================
+
+.el-calendar--month {
+  .el-calendar-table {
+    tbody td {
+      .el-calendar-day {
+        height: 100px;
+      }
+    }
+  }
+}
+
+// ==================== 年份模式 ====================
+
+.el-calendar--year {
+  .el-calendar-table {
+    tbody td {
+      .el-calendar-day {
+        height: 80px;
+      }
+    }
+  }
+}

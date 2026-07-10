@@ -1,0 +1,1515 @@
+._fc-designer {
+  --fc-drag-empty: '拖拽左侧列表中的组件到此处';
+  --fc-child-empty: '点击右下角 \e789  按钮添加一列';
+  --fc-tool-border-color: #2e73ff;
+
+  position: relative;
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  cursor: default;
+  background-color: #fff;
+}
+
+._fc-designer > .el-main {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+}
+
+._fc-l-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid #ececec;
+  border-right: 1px solid #ececec;
+}
+
+._fc-l-menu-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  cursor: pointer;
+}
+
+._fc-l-menu-item.active {
+  color: #2e73ff;
+}
+
+._fc-l-menu-form {
+  border-bottom: 1px solid #ececec;
+}
+
+._fc-l-menu-item i {
+  font-size: 22px;
+}
+
+._fc-l-menu-item i:hover {
+  color: #2e73ff;
+}
+
+._fc-l-menu-item .el-badge__content {
+  --el-badge-size: 15px;
+  --el-badge-padding: 4px;
+
+  background-color: #2e73ff;
+}
+
+._fc-l-label {
+  padding: 12px;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  color: #262626;
+}
+
+._fc-l-info {
+  padding: 0 12px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 17px;
+  color: #aaa;
+  text-align: left;
+}
+
+._fc-l > .el-container {
+  height: 100%;
+}
+
+._fc-m .form-create ._fc-l-item {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 30px;
+  padding-bottom: 0;
+  margin: 5px 0;
+  overflow: hidden;
+  color: #000;
+  background: #f5f5f5;
+  border: 1px dashed #000;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+._fc-m .form-create ._fc-l-item ._fc-l-icon {
+  display: inline-block !important;
+  padding: 0 4px;
+}
+
+._fc-m .form-create ._fc-l-item ._fc-l-name {
+  display: inline-block !important;
+  font-size: 12px;
+}
+
+._fc-l,
+._fc-m,
+._fc-r {
+  position: relative;
+  box-sizing: border-box;
+  overflow: unset;
+  background-color: #fff;
+  border-top: 1px solid #ececec;
+}
+
+._fc-l-close,
+._fc-r-close,
+._fc-l-open,
+._fc-r-open {
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 46px;
+  cursor: pointer;
+  background: #fff;
+  border-radius: 0 5px 5px 0;
+}
+
+._fc-l-open {
+  right: unset;
+  left: 0;
+}
+
+._fc-r-close {
+  right: unset;
+  left: -12px;
+  border-radius: 5px 0 0 5px;
+}
+
+._fc-r-open {
+  right: 0;
+  border-radius: 5px 0 0 5px;
+}
+
+._fc-l-close > i,
+._fc-r-open > i {
+  display: block;
+  font-size: 9px;
+  transform: rotate(-90deg);
+}
+
+._fc-r-close > i,
+._fc-l-open > i {
+  display: block;
+  font-size: 9px;
+  transform: rotate(90deg);
+}
+
+._fc-r {
+  --el-color-primary: #2e73ff;
+}
+
+._fc-r-tab-props {
+  position: relative;
+  padding: 0 20px;
+}
+
+._fc-r-tools-close {
+  position: absolute;
+  top: 12px;
+  right: 24px;
+  color: #666;
+  cursor: pointer;
+  transform: rotate(45deg);
+}
+
+._fc-r-no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+._fc-r-box {
+  display: flex;
+  align-items: center;
+}
+
+._fc-r-box:hover {
+  background-color: #f5f5f5;
+}
+
+._fc-r-box .fc-icon {
+  font-size: 18px;
+}
+
+._fc-r-title {
+  flex-shrink: 0;
+  margin-left: 5px;
+  font-size: 16px;
+  color: #333;
+}
+
+._fc-r-title-form {
+  flex-shrink: 0;
+  width: 125px;
+  font-size: 12px;
+  color: #333;
+}
+
+._fc-r-sub ._fc-r-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+._fc-r-config-title {
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+._fc-r-sub .fc-icon {
+  cursor: pointer;
+}
+
+._fc-r-sub ._fd-config-item + ._fd-config-item {
+  margin-top: 8px;
+}
+
+._fc-r-sub > ._fd-config-item > ._fd-ci-head {
+  position: relative;
+  padding-left: 8px;
+}
+
+._fc-r-sub > ._fd-config-item > ._fd-ci-head::before {
+  position: absolute;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  content: ' ';
+  background-color: #333;
+  border-radius: 25px;
+}
+
+._fc-r-config {
+  grid-template-areas: 'base' 'props' 'style' 'event';
+
+  /* display: grid; */
+  grid-template-columns: 295px;
+}
+
+._fc-r-name-input .el-input-group__append {
+  width: 25px;
+  padding: 0;
+  margin: 0;
+  color: #606266;
+  cursor: pointer;
+}
+
+._fc-r-name-input .icon-group {
+  cursor: pointer;
+}
+
+._fc-r-name-input .icon-group:hover {
+  color: #2e73ff;
+}
+
+._fc-r .el-main {
+  padding-bottom: 100px;
+}
+
+._fc-l .el-main {
+  padding: 0;
+}
+
+._fc-l .el-tree-node__label {
+  padding: 3px;
+  font-weight: 400;
+  color: #333;
+}
+
+._fc-l .el-tree-node__content {
+  height: 30px;
+  margin-top: 5px;
+}
+
+._fc-l .el-tree-node__content > .el-tree-node__expand-icon {
+  color: #333;
+}
+
+._fc-l .el-tree-node__expand-icon.is-leaf {
+  color: transparent;
+}
+
+@keyframes rotating {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+._fc-loading {
+  animation: rotating 2s linear infinite;
+}
+
+._fc-tree-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 26px;
+  padding-right: 5px;
+  line-height: 26px;
+}
+
+._fc-tree-node.active,
+._fc-tree-node.active .icon-more {
+  color: #2e73ff;
+}
+
+._fc-tree-label {
+  display: flex;
+  align-items: center;
+}
+
+._fc-tree-label > i {
+  margin-right: 5px;
+  font-weight: 700;
+}
+
+._fc-tree-more {
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  font-weight: 700;
+}
+
+._fc-l-tabs {
+  display: flex;
+  padding: 0;
+  border-bottom: 1px solid #ececec;
+}
+
+._fc-l-tab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: 1;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 40px;
+  color: #303133;
+  text-align: center;
+  list-style: none;
+}
+
+._fc-l ._fc-l-tab.active {
+  color: var(--el-color-primary);
+  border-bottom: 2px solid var(--el-color-primary);
+}
+
+._fc-l-group {
+  /* border: 1px solid #eeeeee; */
+  padding: 0;
+  margin: 12px 0;
+  user-select: none;
+}
+
+._fc-l-group ._fc-l-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  padding: 10px;
+}
+
+._fc-l-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+._fc-l-title i {
+  font-size: 14px;
+}
+
+._fc-l-title i.down {
+  transform: rotate(90deg);
+}
+
+._fc-l-item {
+  display: flex;
+
+  /* padding-bottom: 10px; */
+  align-items: center;
+  justify-content: start;
+  color: #000;
+
+  /* line-height: 1; */
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+._fc-l-item i {
+  display: inline-block;
+  font-size: 21px;
+}
+
+._fc-l-item ._fc-l-name {
+  font-size: 12px;
+}
+
+._fc-l-item ._fc-l-icon {
+  padding: 7px 5px;
+}
+
+._fc-l-item:hover {
+  color: #fff;
+  background: #2e73ff;
+}
+
+._fc-m-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  white-space: nowrap;
+  border: 1px solid #ececec;
+  border-top: 0 none;
+}
+
+._fc-m-tools-l,
+._fc-m-tools-r {
+  display: flex;
+  align-items: center;
+}
+
+._fc-m-tools-r {
+  overflow: auto;
+}
+
+._fc-m-tools-l .devices .fc-icon {
+  width: 18px;
+  cursor: pointer;
+}
+
+._fc-m-tools-l .devices .fc-icon.active {
+  color: #2e73ff;
+}
+
+._fc-m-tools-l .devices .fc-icon + .fc-icon {
+  margin-left: 5px;
+}
+
+._fc-m-tools .line {
+  width: 1px;
+  height: 24px;
+  margin: 0 10px;
+  background: #d8d8d8;
+}
+
+._fc-m-tools .el-button {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+._fc-m-tools .el-button > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+._fc-m-tools .el-dropdown,
+._fc-m-tools .el-button + .el-button {
+  margin-left: 10px;
+}
+
+._fc-m-tools ._fd-m-extend {
+  padding: 5px;
+  color: #666;
+  background-color: #f1f1f1;
+  border-color: #ccc;
+  border-radius: 5px;
+}
+
+._fc-m-tools ._fd-m-extend .fc-icon {
+  margin-right: 0;
+}
+
+._fc-m-tools ._fd-input-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+._fc-m-tools ._fd-input-btn .el-switch__action {
+  left: 2px;
+  width: 18px;
+  height: 18px;
+}
+
+._fc-m-tools ._fd-input-btn .is-checked .el-switch__action {
+  --el-color-white: #2e73ff;
+
+  left: calc(100% - 20px);
+}
+
+._fc-m-tools ._fd-input-btn .el-switch__core {
+  --el-switch-on-color: var(--el-switch-off-color);
+
+  width: 46px;
+  height: 24px;
+  border-radius: 16px;
+}
+
+._fc-m-tools ._fd-input-btn .is-checked .el-switch__core {
+  --el-switch-on-color: var(--el-switch-off-color);
+
+  width: 46px;
+  height: 24px;
+  border-radius: 16px;
+}
+
+._fc-m-tools-r .fc-icon {
+  font-size: 14px;
+}
+
+._fc-m-tools-l .fc-icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+._fc-m-tools-l .fc-icon + .fc-icon {
+  margin-left: 10px;
+}
+
+._fc-m-tools-l .fc-icon.disabled {
+  color: #999;
+  cursor: not-allowed;
+}
+
+._fc-r .el-tabs__nav-wrap::after {
+  height: 1px;
+  background-color: #ececec;
+}
+
+._fc-r ._fc-r-tabs {
+  display: flex;
+  padding: 0;
+  border-bottom: 1px solid #ececec;
+}
+
+._fc-r .el-table__cell .cell,
+._fc-r .el-button,
+._fc-r .el-radio-button__inner {
+  font-weight: 400;
+}
+
+._fc-r ._fc-r-tab {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: 1;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 40px;
+  color: #303133;
+  text-align: center;
+  list-style: none;
+}
+
+._fc-r ._fc-r-tab.active {
+  color: var(--el-color-primary);
+  border-bottom: 2px solid var(--el-color-primary);
+}
+
+._fc-m-con {
+  position: relative;
+  padding: 20px 20px 36px;
+  background: #f5f5f5;
+}
+
+._fc-m-drag {
+  box-sizing: border-box;
+  padding: 2px;
+  margin: 0 auto;
+  overflow: auto;
+}
+
+._fc-m-input {
+  padding: 5px 5px 80px;
+}
+
+._fc-m-input-handle {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  z-index: 99;
+  padding: 12px;
+  margin: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 2px 10px 0 rgb(0 0 0 / 5%);
+}
+
+._fc-m-drag.mobile {
+  width: 400px;
+}
+
+._fc-m-drag.pad {
+  width: 770px;
+}
+
+._fc-m-drag,
+.draggable-drag {
+  position: relative;
+  height: 100%;
+  background: #fff;
+}
+
+._fc-m-drag > form,
+._fc-m-drag > form > .el-row {
+  height: 100%;
+}
+
+._fc-m-drag .el-tree {
+  width: 100%;
+}
+
+._fd-drag-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: baseline;
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  transition:
+    padding-bottom,
+    padding-top 0.3s ease;
+}
+
+._fd-drag-box > div[data-draggable] {
+  margin-bottom: 1px;
+}
+
+._fc-r ._fc-group-container + ._fc-group-container {
+  margin-top: 20px;
+}
+
+._fc-r ._fc-group-container {
+  padding: 10px;
+  margin: 0;
+}
+
+._fc-r ._fc-group-handle {
+  right: 15px;
+}
+
+._fc-r .el-form-item {
+  margin-bottom: 10px !important;
+}
+
+._fc-r .el-form-item__label {
+  color: #333;
+}
+
+/* 中部预览区域 label 样式：使用 flex 布局，确保文本和图标在同一行 */
+._fc-m-drag .el-form-item__label {
+  /* display: flex !important; */
+
+  /* flex-direction: row !important; */
+
+  /* align-items: center !important; */
+
+  /* flex-wrap: nowrap !important; */
+
+  /* gap: 4px; */
+
+  /* vertical-align: top; */
+
+  /* box-sizing: border-box; */
+
+  /* 不覆盖 label 的宽度，保持 Element UI 的原始宽度设置 */
+}
+
+/* ============================================ */
+
+/* 通用样式：fc-form-title - 适用于所有 formCreate 渲染场景 */
+
+/* ============================================ */
+
+/*
+ * fc-form-title（包含图标的容器，第一个子元素）
+ * 作用：确保提示图标和字段名称在同一行显示
+ * 适用：设计器、预览对话框、以及所有使用 formCreate 渲染表单的场景
+ */
+.el-form-item__label > .fc-form-title {
+  /* display: inline-flex !important; */
+
+  /* flex-shrink: 0 !important; */
+
+  /* flex-grow: 0 !important; */
+
+  /* align-self: center !important; */
+
+  /* align-items: center; */
+
+  /* vertical-align: middle !important; */
+
+  /* width: auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* max-width: fit-content !important; */
+
+  /* padding: 0; */
+
+  /* margin: 0; */
+}
+
+/* 图标本身：只占用图标大小 */
+
+.el-form-item__label > .fc-form-title > i.el-icon {
+  /* width: auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* max-width: 16px !important; */
+
+  /* flex-grow: 0 !important; */
+
+  /* flex-shrink: 0 !important; */
+}
+
+/* ============================================ */
+
+/* 设计器特定样式：保留原有定义以兼容旧代码 */
+
+/* ============================================ */
+
+/* fc-form-title（包含图标的容器，第一个子元素）：不收缩，只占用图标本身大小 */
+._fc-m-drag .el-form-item__label > .fc-form-title {
+  /* 样式已在通用样式中定义，此处保留注释以说明结构 */
+}
+
+/* 图标本身：只占用图标大小 */
+._fc-m-drag .el-form-item__label > .fc-form-title > i.el-icon {
+  /* 样式已在通用样式中定义，此处保留注释以说明结构 */
+}
+
+/* 文本部分（_fc-label-text，第二个子元素）：自动宽度，超出显示省略号 */
+
+/* ._fc-m-drag .el-form-item__label > ._fc-label-text { */
+
+/*  flex: 1 1 auto !important; */
+
+/*  min-width: 0 !important; */
+
+/*  overflow: hidden !important; */
+
+/*  display: inline-block !important; */
+
+/*  text-overflow: ellipsis !important; */
+
+/*  white-space: nowrap !important; */
+
+/*  box-sizing: border-box !important; */
+
+/* } */
+
+/* 直接作用在 _fc-label-text 元素本身 - 自动宽度，超出显示省略号 */
+
+/* ._fc-m-drag .el-form-item__label ._fc-label-text { */
+
+/*  width: auto !important; */
+
+/*  overflow: hidden !important; */
+
+/*  text-overflow: ellipsis !important; */
+
+/*  white-space: nowrap !important; */
+
+/*  display: inline-block !important; */
+
+/*  box-sizing: border-box !important; */
+
+/* } */
+
+/* 如果文本被 tooltip 包裹，自动宽度，超出显示省略号 */
+
+/* ._fc-m-drag .el-form-item__label > .el-tooltip { */
+
+/*  flex: 1 1 auto !important; */
+
+/*  min-width: 0 !important; */
+
+/*  overflow: hidden !important; */
+
+/*  display: inline-block !important; */
+
+/*  box-sizing: border-box !important; */
+
+/* } */
+
+/* tooltip 容器内的所有元素也要限制宽度 */
+._fc-m-drag .el-form-item__label .el-tooltip > * {
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* 如果没有图标（只有文本），则可以使用全部宽度 */
+._fc-m-drag .el-form-item__label > ._fc-label-text:only-child {
+  flex: 1 1 auto !important;
+  width: auto;
+  max-width: 100%;
+}
+
+/* tooltip 触发元素 - 自动宽度，超出显示省略号 */
+
+/* ._fc-m-drag .el-form-item__label .el-tooltip__trigger { */
+
+/*  display: inline-block !important; */
+
+/*  overflow: hidden !important; */
+
+/*  text-overflow: ellipsis !important; */
+
+/*  white-space: nowrap !important; */
+
+/*  box-sizing: border-box !important; */
+
+/* } */
+
+/* 预览对话框中的 label 样式：使用 flex 布局，确保文本和图标在同一行 */
+._fd-preview-dialog .el-form-item__label {
+  /* display: flex !important; */
+
+  /* flex-direction: row !important; */
+
+  /* align-items: center !important; */
+
+  /* flex-wrap: nowrap !important; */
+
+  /* gap: 4px; */
+
+  /* vertical-align: top; */
+
+  /* box-sizing: border-box; */
+
+  /* 不覆盖 label 的宽度，保持 Element UI 的原始宽度设置 */
+}
+
+/* fc-form-title（包含图标的容器，第一个子元素）：不收缩，只占用图标本身大小 */
+._fd-preview-dialog .el-form-item__label > .fc-form-title {
+  /* flex-shrink: 0 !important; */
+
+  /* flex-grow: 0 !important; */
+
+  /* width: auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* max-width: fit-content !important; */
+
+  /* display: inline-flex; */
+
+  /* align-items: center; */
+
+  /* line-height: 1; */
+
+  /* padding: 0; */
+
+  /* margin: 0; */
+}
+
+/* 图标本身：只占用图标大小 */
+._fd-preview-dialog .el-form-item__label > .fc-form-title > i.el-icon {
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 16px !important;
+}
+
+/* 文本部分（_fc-label-text，第二个子元素）：自动宽度，超出显示省略号 */
+._fd-preview-dialog .el-form-item__label > ._fc-label-text {
+  /* flex: 1 1 auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* overflow: hidden !important; */
+
+  /* display: inline-block !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* 直接作用在 _fc-label-text 元素本身 - 自动宽度，超出显示省略号 */
+._fd-preview-dialog .el-form-item__label ._fc-label-text {
+  /* width: auto !important; */
+
+  /* overflow: hidden !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* display: inline-block !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* 如果文本被 tooltip 包裹，自动宽度，超出显示省略号 */
+._fd-preview-dialog .el-form-item__label > .el-tooltip {
+  /* flex: 1 1 auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* overflow: hidden !important; */
+
+  /* display: inline-block !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* tooltip 容器内的所有元素也要限制宽度 */
+._fd-preview-dialog .el-form-item__label .el-tooltip > * {
+  /* max-width: 100% !important; */
+
+  /* overflow: hidden !important; */
+}
+
+/* 如果没有图标（只有文本），则可以使用全部宽度 */
+._fd-preview-dialog .el-form-item__label > ._fc-label-text:only-child {
+  /* flex: 1 1 auto !important; */
+
+  /* width: auto; */
+
+  /* max-width: 100%; */
+}
+
+/* tooltip 触发元素 - 自动宽度，超出显示省略号 */
+._fd-preview-dialog .el-form-item__label .el-tooltip__trigger {
+  /* display: inline-block !important; */
+
+  /* overflow: hidden !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+._fc-upload-preview {
+  display: inline-block;
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+._fc-tabs .el-tabs__item {
+  font-weight: 400;
+}
+
+._fc-tabs .el-tabs__content {
+  overflow: auto;
+}
+
+._fc-tabs .el-tabs__nav-scroll {
+  padding: 0 15px;
+}
+
+._fc-tabs .el-tab-pane {
+  margin-right: 15px;
+}
+
+._fc-tabs .el-tabs__nav-wrap::after {
+  height: 1px;
+}
+
+.form-create .fc-none {
+  display: none;
+}
+
+._fd-draggable-drag.drag-holder,
+._fd-tableFormColumn-drag.drag-holder,
+._fd-elTabPane-drag.drag-holder,
+._fd-group-drag.drag-holder,
+._fd-subForm-drag.drag-holder,
+._fd-elCard-drag.drag-holder,
+._fd-elCollapseItem-drag.drag-holder {
+  position: relative;
+  min-height: 90px;
+  background: #f5f5f5;
+  background-size: 0;
+}
+
+._fc-child-empty::after,
+._fd-draggable-drag.drag-holder::after,
+._fd-tableFormColumn-drag.drag-holder::after,
+._fd-elTabPane-drag.drag-holder::after,
+._fd-group-drag.drag-holder::after,
+._fd-subForm-drag.drag-holder::after,
+._fd-elCard-drag.drag-holder::after,
+._fd-elCollapseItem-drag.drag-holder::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #aaa;
+  content: var(--fc-drag-empty);
+}
+
+._fc-designer ._fc-m-drag ._fd-draggable-drag {
+  padding: 2px 2px 100px;
+  overflow: auto;
+}
+
+._fc-m-drag._fd-drop-hover ._fd-draggable-drag {
+  padding-top: 20px;
+}
+
+._fd-draggable-drag.drag-holder {
+  background-color: #fff;
+}
+
+._fd-draggable-drag.drag-holder::after {
+  font-size: 16px;
+}
+
+._fc-child-empty::after {
+  font-family: fc-icon !important;
+  content: var(--fc-child-empty);
+}
+
+.fc-configured {
+  margin-left: 5px;
+  color: #999;
+}
+
+._fc-manage-text {
+  margin-left: 4px;
+  font-size: 12px;
+  color: #2f73ff;
+  cursor: pointer;
+}
+
+._fc-manage-text i {
+  font-size: 12px;
+}
+
+._fc-message-error {
+  top: 16px;
+  z-index: 2116;
+  padding: 9px 13px;
+  background-color: #fff;
+  border-color: #fff;
+  border-radius: 8px;
+  box-shadow:
+    0 6px 16px 0 rgb(0 0 0 / 8%),
+    0 3px 6px -4px rgb(0 0 0 / 12%),
+    0 9px 28px 8px rgb(0 0 0 / 5%);
+}
+
+._fc-message-error > .el-icon {
+  font-size: 18px;
+}
+
+._fc-message-error .el-message__content {
+  font-size: 14px;
+  color: rgb(0 0 0 / 88%);
+}
+
+._fd-preview-copy {
+  position: absolute;
+  top: 65px;
+  right: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: #2e73ff;
+  cursor: pointer;
+  background: #2e73ff33;
+  border-radius: 10px;
+}
+
+._fd-preview-dialog {
+  min-height: 40%;
+  padding-top: 0;
+  border-radius: 6px;
+}
+
+/* 让dialog使用flex布局，确保footer始终在底部 */
+._fd-preview-dialog.el-dialog {
+  display: flex;
+  flex-direction: column;
+}
+
+._fd-preview-dialog .el-dialog__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* tabs区域不收缩 */
+._fd-preview-dialog ._fd-preview-tabs {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+
+/* 复制按钮不收缩 */
+._fd-preview-dialog ._fd-preview-copy {
+  flex-shrink: 0;
+}
+
+/* 预览表单包装器，可滚动 */
+._fd-preview-dialog ._fd-preview-form-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 代码预览区域可滚动 */
+._fd-preview-dialog ._fd-preview-code {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 标题增加上边距，更美观 */
+._fd-preview-dialog .el-dialog__header {
+  padding: 16px 0 10px;
+}
+
+._fd-preview-code {
+  max-height: 510px;
+  margin-top: 0;
+  overflow: auto;
+}
+
+._fd-preview-tabs .el-tabs__nav-wrap::after {
+  height: 1px;
+}
+
+._fd-preview-tabs .el-tabs__item {
+  height: 46px;
+}
+
+._fd-preview-code > code {
+  white-space: pre-wrap;
+}
+
+._fd-row-line {
+  width: 100%;
+  height: 1px;
+  margin: 10px 0;
+  background: #d8d8d8;
+}
+
+.CodeMirror-hints {
+  z-index: 999999;
+}
+
+._fd-drag-tool {
+  width: 100%;
+}
+
+._fd-drag-tool._fd-span-full,
+._fd-drag-tool._fd-span-threeQuarter,
+._fd-drag-tool._fd-span-twoThird,
+._fd-drag-tool._fd-span-half,
+._fd-drag-tool._fd-span-third,
+._fd-drag-tool._fd-span-quarter {
+  width: 100%;
+  max-width: 100%;
+  margin-right: 0;
+}
+
+._fd-drag-item._fd-span-full {
+  flex: 0 0 calc(100% - 10px);
+  width: calc(100% - 10px);
+  max-width: calc(100% - 10px);
+  margin-right: 10px;
+  transition:
+    flex 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+._fd-drag-item._fd-span-threeQuarter {
+  flex: 0 0 calc(75% - 10px);
+  width: calc(75% - 10px);
+  max-width: calc(75% - 10px);
+  margin-right: 10px;
+  transition:
+    flex 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+._fd-drag-item._fd-span-twoThird {
+  flex: 0 0 calc(66.6667% - 10px);
+  width: calc(66.6667% - 10px);
+  max-width: calc(66.6667% - 10px);
+  margin-right: 10px;
+  transition:
+    flex 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+._fd-drag-item._fd-span-half {
+  flex: 0 0 calc(50% - 10px);
+  width: calc(50% - 10px);
+  max-width: calc(50% - 10px);
+  margin-right: 10px;
+  transition:
+    flex 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fc-option-hidden {
+  display: none !important;
+}
+
+._fd-drag-item._fd-span-third {
+  flex: 0 0 calc(33.3333% - 10px);
+  width: calc(33.3333% - 10px);
+  max-width: calc(33.3333% - 10px);
+  margin-right: 10px;
+  transition:
+    flex 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+._fd-drag-item._fd-span-quarter {
+  flex: 0 0 calc(25% - 10px);
+  width: calc(25% - 10px);
+  max-width: calc(25% - 10px);
+  margin-right: 10px;
+  transition:
+    flex 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+._fc-m-drag ._fd-drag-item._fd-span-full .el-col,
+._fc-m-drag ._fd-drag-item._fd-span-threeQuarter .el-col,
+._fc-m-drag ._fd-drag-item._fd-span-twoThird .el-col,
+._fc-m-drag ._fd-drag-item._fd-span-half .el-col,
+._fc-m-drag ._fd-drag-item._fd-span-third .el-col,
+._fc-m-drag ._fd-drag-item._fd-span-quarter .el-col {
+  max-width: 100% !important;
+
+  /* flex: 0 0 100% !important; */
+}
+
+._fc-m-drag ._fd-drag-item .el-form-item,
+._fc-m-drag ._fd-drag-item .el-form-item__content,
+._fc-m-drag ._fd-drag-item .el-input,
+._fc-m-drag ._fd-drag-item .el-input__wrapper,
+._fc-m-drag ._fd-drag-item .el-input__inner,
+._fc-m-drag ._fd-drag-item .el-select,
+._fc-m-drag ._fd-drag-item .el-select__wrapper,
+._fc-m-drag ._fd-drag-item .el-select__inner {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* 单选按钮纵向排列样式 */
+.el-radio-group.fc-radio-vertical {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+.el-radio-group.fc-radio-vertical .el-radio {
+  margin-right: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+.el-radio-group.fc-radio-vertical .el-radio:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 兼容：如果 class 应用到 form-item 上 */
+.el-form-item.fc-radio-vertical .el-radio-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+.el-form-item.fc-radio-vertical .el-radio {
+  margin-right: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+.el-form-item.fc-radio-vertical .el-radio:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 属性面板中 radio-button 组的优化样式 */
+._fc-r .el-radio-group {
+  display: flex;
+  flex-wrap: nowrap; /* 强制不换行 */
+  width: 100%;
+}
+
+._fc-r .el-radio-button {
+  display: flex;
+  flex: 1; /* 每个按钮平均分配空间 */
+}
+
+._fc-r .el-radio-button__inner {
+  width: 100%;
+  padding: 8px 4px; /* 缩小内边距以容纳更多按钮 */
+  overflow: hidden;
+  text-overflow: ellipsis; /* 如果文字太长则显示省略号 */
+  font-size: 12px; /* 略微缩小字体 */
+  text-align: center;
+  white-space: nowrap; /* 防止文字换行 */
+}
+
+/* Label 文本样式，用于 tooltip 包裹 - 全局样式，最高优先级 */
+._fc-label-text {
+  /* display: block !important; */
+
+  /* max-width: 100% !important; */
+
+  /* overflow: hidden !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* 在 label 内的 _fc-label-text 自动宽度，超出显示省略号 - 最高优先级 */
+._fc-m-drag .el-form-item__label ._fc-label-text,
+._fc-m-drag .el-form-item__label span._fc-label-text,
+._fc-m-drag .el-form-item__label .el-tooltip ._fc-label-text,
+._fc-m-drag .el-form-item__label .el-tooltip__trigger ._fc-label-text,
+._fd-preview-dialog .el-form-item__label ._fc-label-text,
+._fd-preview-dialog .el-form-item__label span._fc-label-text,
+._fd-preview-dialog .el-form-item__label .el-tooltip ._fc-label-text,
+._fd-preview-dialog .el-form-item__label .el-tooltip__trigger ._fc-label-text {
+  /* width: auto !important; */
+
+  /* overflow: hidden !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* display: inline-block !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* ============================================ */
+
+/* 全局样式：适用于所有 formCreate 渲染场景（包括设计器、预览、实际渲染） */
+
+/* ============================================ */
+
+/* label 容器：使用 flex 布局，确保文本和图标在同一行显示 */
+.form-create .el-form-item__label {
+  /* display: flex !important; */
+
+  /* flex-direction: row !important; */
+
+  /* align-items: center !important; */
+
+  /* flex-wrap: nowrap !important; */
+
+  /* gap: 4px; */
+
+  /* vertical-align: top; */
+
+  /* box-sizing: border-box; */
+
+  /* 不覆盖 label 的宽度，保持 Element UI 的原始宽度设置 */
+}
+
+/* label 文本直接子元素：自动宽度，超出显示省略号 */
+.form-create .el-form-item__label > ._fc-label-text {
+  /* flex: 1 1 auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* display: inline-block !important; */
+
+  /* overflow: hidden !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* label 文本所有层级：自动宽度，超出显示省略号 */
+.form-create .el-form-item__label ._fc-label-text {
+  /* display: inline-block !important; */
+
+  /* width: auto !important; */
+
+  /* overflow: hidden !important; */
+
+  /* text-overflow: ellipsis !important; */
+
+  /* white-space: nowrap !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* tooltip 容器：自动宽度，超出显示省略号 */
+.form-create .el-form-item__label > .el-tooltip {
+  /* flex: 1 1 auto !important; */
+
+  /* min-width: 0 !important; */
+
+  /* overflow: hidden !important; */
+
+  /* display: inline-block !important; */
+
+  /* box-sizing: border-box !important; */
+}
+
+/* tooltip 内的所有元素 */
+
+/* .form-create .el-form-item__label .el-tooltip > * { */
+
+/*  max-width: 100% !important; */
+
+/*  overflow: hidden !important; */
+
+/* } */
+
+/* tooltip 触发元素：自动宽度，超出显示省略号 */
+
+/* .form-create .el-form-item__label .el-tooltip__trigger { */
+
+/*  display: inline-block !important; */
+
+/*  overflow: hidden !important; */
+
+/*  text-overflow: ellipsis !important; */
+
+/*  white-space: nowrap !important; */
+
+/*  box-sizing: border-box !important; */
+
+/* } */
+
+/* 如果没有图标（只有文本），则可以使用全部宽度 */
+
+/* .form-create .el-form-item__label > ._fc-label-text:only-child { */
+
+/*  flex: 1 1 auto !important; */
+
+/*  width: auto; */
+
+/*  max-width: 100%; */
+
+/* } */
+.line {
+  width: 100%;
+  height: 1px;
+  margin: 10px 0 20px;
+  background-color: #ccc;
+}

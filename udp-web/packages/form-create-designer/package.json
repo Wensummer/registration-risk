@@ -1,0 +1,64 @@
+{
+  "name": "@udp/form-create-designer",
+  "version": "8.1.3-beta",
+  "description": "",
+  "keywords": [],
+  "license": "MIT",
+  "author": "",
+  "type": "module",
+  "typings": "./types/index.d.ts",
+  "scripts": {
+    "build": "pnpm unbuild",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "development": "./src/index.js",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "default": "./dist/index.mjs"
+      }
+    }
+  },
+  "dependencies": {
+    "@form-create/component-wangeditor": "^3.2.14",
+    "@form-create/element-ui": "^3.2.30",
+    "@form-create/utils": "^3.2.23",
+    "@udp/request": "workspace:*",
+    "codemirror": "^6.65.7",
+    "element-plus": "catalog:",
+    "js-beautify": "^1.15.1",
+    "marked": "^17.0.0",
+    "signature_pad": "^5.0.10",
+    "vue-router": "catalog:",
+    "vuedraggable": "catalog:"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitejs/plugin-vue-jsx": "catalog:",
+    "@vue/babel-plugin-jsx": "^1.0.7",
+    "@vue/cli-plugin-babel": "^4.5.13",
+    "@vue/cli-service": "^4.5.3",
+    "@vue/compiler-sfc": "^3.0.11",
+    "babel-eslint": "^10.1.0",
+    "html-webpack-plugin": "^4.3.0",
+    "jsonlint-mod": "^1.7.6",
+    "lint-staged": "^10.2.11",
+    "rimraf": "catalog:",
+    "vite": "catalog:"
+  }
+}

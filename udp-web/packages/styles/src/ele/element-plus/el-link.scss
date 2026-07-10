@@ -1,0 +1,174 @@
+// ============================================
+// Element Plus Link 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-link.css
+// ============================================
+
+.el-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  // ==================== 默认链接 ====================
+
+  &.el-link--default {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:active {
+      color: #282697; // 链接激活色
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 主要链接 ====================
+
+  &.el-link--primary {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:active {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 成功链接 ====================
+
+  &.el-link--success {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:active {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 警告链接 ====================
+
+  &.el-link--warning {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:active {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 危险链接 ====================
+
+  &.el-link--danger {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+    }
+
+    &:active {
+      color: hsl(var(--foreground));
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 信息链接 ====================
+
+  &.el-link--info {
+    color: hsl(var(--foreground));
+
+    &:hover {
+      color: hsl(var(--foreground));
+      opacity: 0.8;
+    }
+
+    &:active {
+      color: hsl(var(--foreground));
+      opacity: 0.7;
+    }
+
+    &.is-disabled {
+      color: hsl(var(--foreground-disabled));
+      cursor: not-allowed;
+    }
+  }
+
+  // ==================== 下划线样式 ====================
+
+  &.is-underline {
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+
+  // ==================== 无下划线样式 ====================
+
+  &.is-no-underline {
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+  }
+
+  // ==================== 链接图标 ====================
+
+  .el-icon {
+    margin-right: 4px;
+    font-size: 14px;
+  }
+
+  // ==================== 禁用状态（通用） ====================
+
+  &.is-disabled {
+    text-decoration: none;
+    cursor: not-allowed;
+  }
+}
+
+// ==================== 链接尺寸变体 ====================
+
+.el-link--small {
+  font-size: 12px;
+}
+
+.el-link--large {
+  font-size: 16px;
+}

@@ -1,0 +1,67 @@
+// ============================================
+// Element Plus Button 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-button.css
+// ============================================
+
+.el-button {
+  --button-text-size: calc(var(--font-size-base) - 2px);
+  --el-button-size: var(--base-height);
+
+  height: var(--el-button-size);
+  padding: 7px 16px;
+  font-size: var(--button-text-size);
+  font-weight: 500;
+  line-height: 22px;
+
+  // ==================== 尺寸变体 ====================
+
+  // 默认按钮
+  border-radius: 6px;
+  transition: all 0.2s;
+
+  // 小号按钮
+  &--small {
+    --el-button-size: var(--small-height);
+    --button-text-size: calc(var(--font-size-base) - 4px);
+
+    padding: 3px 12px !important;
+    line-height: 22px;
+    border-radius: 4px;
+  }
+
+  // 大号按钮
+  &--large {
+    --button-text-size: var(--font-size-base);
+    --el-button-size: var(--large-height);
+
+    padding: 11px 20px;
+    line-height: 22px;
+    border-radius: 8px;
+  }
+
+  // 圆形图标按钮
+  &.is-circle {
+    width: var(--base-height);
+    padding: 10px;
+    border-radius: 50%;
+
+    &.el-button--small {
+      padding: 7px;
+    }
+
+    &.el-button--large {
+      padding: 13px;
+    }
+  }
+
+  .el-icon {
+    width: calc(var(--button-text-size) + 2px);
+    height: calc(var(--button-text-size) + 2px);
+
+    & > svg {
+      width: calc(var(--button-text-size) + 2px);
+      height: calc(var(--button-text-size) + 2px);
+    }
+  }
+}

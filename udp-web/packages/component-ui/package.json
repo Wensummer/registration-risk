@@ -1,0 +1,61 @@
+{
+  "name": "@udp/component-ui",
+  "version": "8.1.3-beta",
+  "homepage": "https://github.com/vbenjs/vue-vben-admin",
+  "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vbenjs/vue-vben-admin.git",
+    "directory": "packages/component-ui"
+  },
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm unbuild",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "default": "./dist/index.mjs"
+      }
+    }
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "catalog:",
+    "@iconify/vue": "catalog:",
+    "@udp-core/composables": "workspace:*",
+    "@udp-core/icons": "workspace:*",
+    "@udp-core/shadcn-ui": "workspace:*",
+    "@udp-core/shared": "workspace:*",
+    "@udp/stores": "workspace:*",
+    "@udp-core/typings": "workspace:*",
+    "@udp/access": "workspace:*",
+    "@udp/mask": "workspace:*",
+    "@udp/types": "workspace:*",
+    "@udp/ui": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "@wangeditor-next/editor": "catalog:",
+    "@wangeditor-next/editor-for-vue": "catalog:",
+    "cropperjs": "catalog:",
+    "element-plus": "catalog:",
+    "vue": "catalog:",
+    "vuedraggable": "catalog:",
+    "wang-editor-next-plugin-import-from-word": "catalog:"
+  }
+}

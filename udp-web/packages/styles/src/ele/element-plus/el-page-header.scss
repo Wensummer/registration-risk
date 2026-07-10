@@ -1,0 +1,440 @@
+// ============================================
+// Element Plus PageHeader 样式覆盖
+// 基于 UCD 翼构统一设计规范 26年3月
+// 对应原生文件: theme-chalk/el-page-header.css
+// ============================================
+
+// ==================== 页头容器 ====================
+
+.el-page-header {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background-color: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--background));
+
+  // ==================== 返回按钮 ====================
+
+  .el-page-header__left {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .el-page-header__back {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+      cursor: pointer;
+      background-color: hsl(var(--background));
+      border-color: hsl(var(--border));
+      border-radius: var(--radius);
+      transition: all 0.2s;
+
+      &:hover {
+        color: hsl(var(--foreground));
+        background-color: hsl(var(--primary) / 10%);
+        border-color: hsl(var(--primary));
+      }
+
+      &:active {
+        color: hsl(var(--foreground));
+        border-color: hsl(var(--border));
+      }
+
+      .el-icon {
+        font-size: 16px;
+      }
+    }
+
+    .el-page-header__separator {
+      margin: 0 4px;
+      font-size: 14px;
+      color: hsl(var(--foreground));
+    }
+
+    .el-breadcrumb {
+      font-size: 14px;
+      line-height: 22px;
+
+      .el-breadcrumb__item {
+        .el-breadcrumb__inner {
+          color: hsl(var(--foreground));
+
+          &:hover {
+            color: hsl(var(--foreground));
+          }
+
+          &.is-link {
+            color: hsl(var(--foreground));
+            cursor: pointer;
+
+            &:hover {
+              color: hsl(var(--foreground));
+            }
+          }
+        }
+
+        &:last-child {
+          .el-breadcrumb__inner {
+            font-weight: 500;
+            color: hsl(var(--foreground));
+            cursor: default;
+
+            &:hover {
+              color: hsl(var(--foreground));
+            }
+          }
+        }
+
+        .el-breadcrumb__separator {
+          margin: 0 8px;
+          color: hsl(var(--foreground));
+        }
+      }
+    }
+  }
+
+  // ==================== 页头内容 ====================
+
+  .el-page-header__content {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    color: hsl(var(--foreground));
+
+    .el-page-header__title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 26px;
+      color: hsl(var(--foreground));
+    }
+
+    .el-page-header__subtitle {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      color: hsl(var(--foreground));
+    }
+  }
+}
+
+// ==================== 页头尺寸变体 ====================
+
+.el-page-header--small {
+  padding: 12px 16px;
+
+  .el-page-header__left {
+    margin-bottom: 8px;
+
+    .el-page-header__back {
+      padding: 4px 10px;
+      font-size: 12px;
+      line-height: 20px;
+
+      .el-icon {
+        font-size: 14px;
+      }
+    }
+
+    .el-breadcrumb {
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+
+  .el-page-header__content {
+    font-size: 16px;
+    line-height: 24px;
+
+    .el-page-header__title {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .el-page-header__subtitle {
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+}
+
+.el-page-header--large {
+  padding: 20px 24px;
+
+  .el-page-header__left {
+    margin-bottom: 16px;
+
+    .el-page-header__back {
+      padding: 8px 16px;
+      font-size: 16px;
+      line-height: 24px;
+
+      .el-icon {
+        font-size: 18px;
+      }
+    }
+
+    .el-breadcrumb {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  .el-page-header__content {
+    font-size: 20px;
+    line-height: 28px;
+
+    .el-page-header__title {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    .el-page-header__subtitle {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+}
+
+// ==================== 页头附加内容 ====================
+
+.el-page-header__extra {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+// ==================== 页头标签 ====================
+
+.el-page-header__tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+
+  .el-tag {
+    height: 24px;
+    padding: 2px 8px;
+    font-size: 12px;
+    line-height: 20px;
+    border-radius: calc(var(--radius) / 2);
+  }
+}
+
+// ==================== 页头图标 ====================
+
+.el-page-header__icon {
+  margin-right: 8px;
+  font-size: 24px;
+  color: hsl(var(--foreground-secondary));
+}
+
+// ==================== 页头描述 ====================
+
+.el-page-header__description {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: hsl(var(--foreground));
+}
+
+// ==================== 页头操作按钮 ====================
+
+.el-page-header__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+
+  .el-button {
+    margin: 0;
+    border-radius: var(--radius);
+  }
+}
+
+// ==================== 页头无边框 ====================
+
+.el-page-header--no-border {
+  border-bottom: none;
+}
+
+// ==================== 页头背景变体 ====================
+
+.el-page-header--primary {
+  background-color: hsl(var(--primary) / 10%);
+
+  .el-page-header__title {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-page-header--success {
+  background-color: hsl(var(--success) / 10%);
+
+  .el-page-header__title {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-page-header--warning {
+  background-color: hsl(var(--warning) / 10%);
+
+  .el-page-header__title {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-page-header--danger {
+  background-color: hsl(var(--destructive) / 10%);
+
+  .el-page-header__title {
+    color: hsl(var(--foreground));
+  }
+}
+
+.el-page-header--info {
+  background-color: hsl(var(--info) / 10%);
+
+  .el-page-header__title {
+    color: hsl(var(--foreground));
+  }
+}
+
+// ==================== 页头卡片样式 ====================
+
+.el-page-header--card {
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--background));
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+}
+
+// ==================== 页头粘性定位 ====================
+
+.el-page-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: hsl(var(--background));
+}
+
+// ==================== 页头返回按钮隐藏 ====================
+
+.el-page-header--no-back {
+  .el-page-header__left {
+    .el-page-header__back {
+      display: none;
+    }
+  }
+}
+
+// ==================== 页头内容居中 ====================
+
+.el-page-header--center {
+  text-align: center;
+
+  .el-page-header__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .el-page-header__extra {
+    justify-content: center;
+  }
+}
+
+// ==================== 页头内容右对齐 ====================
+
+.el-page-header--right {
+  .el-page-header__content {
+    text-align: right;
+  }
+
+  .el-page-header__extra {
+    justify-content: flex-end;
+  }
+}
+
+// ==================== 页头紧凑模式 ====================
+
+.el-page-header--compact {
+  padding: 8px 16px;
+
+  .el-page-header__left {
+    margin-bottom: 4px;
+  }
+
+  .el-page-header__content {
+    font-size: 14px;
+    line-height: 22px;
+
+    .el-page-header__title {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .el-page-header__subtitle {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+}
+
+// ==================== 页头像形 ====================
+
+.el-page-header__avatar {
+  width: 48px;
+  height: 48px;
+  margin-right: 12px;
+  border-radius: 50%;
+
+  .el-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+}
+
+// ==================== 页头进度条 ====================
+
+.el-page-header__progress {
+  margin-top: 12px;
+
+  .el-progress {
+    margin-bottom: 0;
+  }
+}
+
+// ==================== 页头统计信息 ====================
+
+.el-page-header__stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+
+  .el-page-header__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .el-page-header__stat-label {
+      font-size: 12px;
+      line-height: 20px;
+      color: hsl(var(--foreground));
+    }
+
+    .el-page-header__stat-value {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      color: hsl(var(--foreground));
+    }
+  }
+}
