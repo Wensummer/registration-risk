@@ -14,7 +14,13 @@
  * });
  * ```
  */
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import {
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  toValue,
+  type MaybeRefOrGetter,
+} from 'vue';
 
 import { useDraggable } from '@vueuse/core';
 
@@ -25,8 +31,8 @@ export interface UseFabDraggableOptions {
   onTap?: () => void;
   /** 拖拽阈值（px），位移绝对值超过此值视为拖拽而非点击，默认 4 */
   dragThreshold?: number;
-  /** 被拖元素的边长（px），用于约束在视口内，默认 48 */
-  size?: number;
+  /** 被拖元素的边长（px 或其 ref/getter），用于约束在视口内，默认 48；2026年7月10日 fjl modify 支持动态尺寸（如随视口等比缩放） */
+  size?: MaybeRefOrGetter<number>;
 }
 
 export function useFabDraggable(options: UseFabDraggableOptions) {
@@ -40,8 +46,10 @@ export function useFabDraggable(options: UseFabDraggableOptions) {
 
   /** 把坐标限制在视口内 */
   function clampPos(x: number, y: number) {
-    const maxX = Math.max(0, window.innerWidth - size);
-    const maxY = Math.max(0, window.innerHeight - size);
+    // 2026年7月10日 fjl modify 实时读取 size，支持随视口变化的动态尺寸
+    const s = toValue(size);
+    const maxX = Math.max(0, window.innerWidth - s);
+    const maxY = Math.max(0, window.innerHeight - s);
     return {
       x: Math.max(0, Math.min(maxX, x)),
       y: Math.max(0, Math.min(maxY, y)),

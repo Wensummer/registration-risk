@@ -115,6 +115,8 @@ function emitPageHeight() {
 
 function onWindowResize() {
   pageHeight.value = window.innerHeight;
+  // 2026年7月10日 fjl modify 视口变化后重新计算悬浮球尺寸（等比缩放）
+  fabSize.value = computeFabSize();
   emitPageHeight();
 }
 
@@ -124,16 +126,24 @@ function onSubAppReady() {
   emitPageHeight();
 }
 
-// 2026年7月7日 fjl modify FAB_SIZE 必须与 .ai-agent-fab-wrapper 的 CSS 宽高一致，否则 clamp 视口约束会偏
-const FAB_SIZE = 65;
+// 2026年7月10日 fjl modify 悬浮球尺寸按设计稿基准等比缩放：1920 宽度下为 110×110px，其余分辨率按视口宽度等比缩放
+// fabSize 同时绑定到 .ai-agent-fab-wrapper 的宽高与 useFabDraggable 的 size，保证 clamp 视口约束与实际尺寸始终一致
+const FAB_BASE_SIZE = 110; // 1920 宽度基准边长（px）
+const FAB_BASE_WIDTH = 1920; // 基准视口宽度（px）
+function computeFabSize() {
+  return Math.round((FAB_BASE_SIZE * window.innerWidth) / FAB_BASE_WIDTH);
+}
+const fabSize = ref(computeFabSize());
+
 const { fabRef, fabX, fabY, isDragging, onClick: onFabClick } =
   useFabDraggable({
     // 初始置于右下角，距右、下边缘各 120px（按设计稿）
     initialValue: {
-      x: window.innerWidth - FAB_SIZE - 120,
-      y: window.innerHeight - FAB_SIZE - 120,
+      x: window.innerWidth - fabSize.value - 120,
+      y: window.innerHeight - fabSize.value - 120,
     },
-    size: FAB_SIZE,
+    // 2026年7月10日 fjl modify 用 getter 传入，resize 改变尺寸后 clamp 实时跟随
+    size: () => fabSize.value,
     onTap: openDrawer,
   });
 
@@ -180,7 +190,11 @@ onBeforeUnmount(() => {
   <!-- 2026年7月7日 fjl modify 左下角 AI 智能体悬浮图标，支持拖拽到任意位置 -->
   <span
     class="ai-agent-fab-wrapper"
-    :style="{ transform: `translate3d(${fabX}px, ${fabY}px, 0)` }"
+    :style="{
+      transform: `translate3d(${fabX}px, ${fabY}px, 0)`,
+      width: `${fabSize}px`,
+      height: `${fabSize}px`,
+    }"
   >
     <button
       ref="fabRef"
@@ -238,8 +252,7 @@ onBeforeUnmount(() => {
   top: 0;
   z-index: 999;
   display: inline-block;
-  width: 65px;
-  height: 65px;
+  /* 2026年7月10日 fjl modify 宽高改由 inline style（fabSize）按视口等比缩放：1920 宽度下 110×110px */
   /* 2026年7月7日 fjl modify 提示浏览器为 transform 开启独立合成层，减少拖拽时的回流 */
   will-change: transform;
 }
