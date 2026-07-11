@@ -125,6 +125,7 @@
       "esbuild": "0.25.3",
       "jiti": "2.6.1",
       "pinia": "catalog:",
+      "typescript": "5.9.3",
       "vue": "catalog:"
     },
     "neverBuiltDependencies": [
