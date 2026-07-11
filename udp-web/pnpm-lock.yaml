@@ -1188,7 +1188,14 @@ importers:
         specifier: 'catalog:'
         version: 1.0.7
 
-  packages/@core/base/design: {}
+  packages/@core/base/design:
+    devDependencies:
+      '@udp/vite-config':
+        specifier: workspace:*
+        version: link:../../../../internal/vite-config
+      vite:
+        specifier: 'catalog:'
+        version: 6.4.3(@types/node@26.1.1)(jiti@2.6.1)(sass@1.83.4)(terser@5.49.0)(yaml@2.9.0)
 
   packages/@core/base/icons:
     dependencies:

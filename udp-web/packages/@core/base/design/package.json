@@ -31,6 +31,10 @@
       "default": "./dist/design.css"
     }
   },
+  "devDependencies": {
+    "@udp/vite-config": "workspace:*",
+    "vite": "catalog:"
+  },
   "publishConfig": {
     "exports": {
       ".": {
