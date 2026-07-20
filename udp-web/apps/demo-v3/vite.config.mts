@@ -15,7 +15,7 @@ export default defineConfig(async (config) => {
     application: {},
     vite: {
       build: {
-        outDir: 'demo-v3-dist',
+        outDir: 'live-circle-dist',
       },
       optimizeDeps: {
         exclude: ['jiti'], // 排除 jiti 不进行优化

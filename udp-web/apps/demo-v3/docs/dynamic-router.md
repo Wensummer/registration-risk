@@ -172,7 +172,7 @@ function menuToRoute({ menu, parent }) {
   if (menu.url?.startsWith('http')) {
     path = `/${menu.id}`;
   } else if (appCode && isWujieMode()) {
-    // 无界模式：添加 appCode 前缀（如 /demo-v3/wgyManage）
+    // 无界模式：添加 appCode 前缀（如 /live-circle/wgyManage）
     path = menu.url
       ? `/${appCode}${menu.url}`
       : `/${appCode}/${menu.id}`;
@@ -288,7 +288,7 @@ generateAccessible() → 注册到 Root.children
 
 | 模式 | 路由示例 | 说明 |
 |------|---------|------|
-| 无界模式 | `/demo-v3/wgyManage` | 添加 `VITE_APP_CODE` 前缀 |
+| 无界模式 | `/live-circle/wgyManage` | 添加 `VITE_APP_CODE` 前缀 |
 | 独立运行 | `/wgyManage` | 不带前缀 |
 
 ### 布局切换
@@ -328,7 +328,7 @@ wujieBus.$on('route-change', ({ appCode, path }) => {
 
 ```env
 # 应用代码（用于路由前缀，必须与主应用配置一致）
-VITE_APP_CODE=demo-v3
+VITE_APP_CODE=live-circle
 
 # 路由模式
 VITE_ROUTER_HISTORY=hash

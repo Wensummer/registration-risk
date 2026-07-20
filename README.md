@@ -1,6 +1,6 @@
 # demo-application
 
-翼构前端子应用模板，基于 pnpm + turbo 的 monorepo 工程，核心子应用为 `demo-v3`。
+翼构前端子应用模板，基于 pnpm + turbo 的 monorepo 工程，核心子应用为 `live-circle`。
 
 ## 环境要求
 
@@ -22,8 +22,8 @@ pnpm install
 ### 启动
 
 ```bash
-# 启动 demo-v3 子应用（推荐）
-pnpm dev:demo-v3
+# 启动 live-circle 子应用（推荐）
+pnpm dev:live-circle
 
 # 启动全部应用
 pnpm dev
@@ -32,8 +32,8 @@ pnpm dev
 ### 打包
 
 ```bash
-# 打包 demo-v3 子应用（推荐）
-pnpm build:demo-v3
+# 打包 live-circle 子应用（推荐）
+pnpm build:live-circle
 
 # 打包全部应用
 pnpm build

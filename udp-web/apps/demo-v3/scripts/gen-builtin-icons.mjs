@@ -6,7 +6,9 @@
  *
  * 详见 docs/iconify-offline-guide.md
  */
-import { createRequire } from 'node:module';
+import {
+  createRequire
+} from 'node:module';
 import {
   mkdirSync,
   readFileSync,
@@ -16,13 +18,19 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { fileURLToPath } from 'node:url';
+import {
+  fileURLToPath
+} from 'node:url';
 
-import { getIcons } from '@iconify/utils';
+import {
+  getIcons
+} from '@iconify/utils';
 
-const require = createRequire(import.meta.url);
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const appRoot = path.resolve(__dirname, '..'); // demo-v3 项目根
+const require = createRequire(
+  import.meta.url);
+const __dirname = path.dirname(fileURLToPath(
+  import.meta.url));
+const appRoot = path.resolve(__dirname, '..'); // live-circle 项目根
 const monorepoRoot = path.resolve(appRoot, '../..'); // udp-web monorepo 根
 
 // 需要扫描的源码目录：自身 src + 所有会被打进 bundle 的共享 packages
@@ -34,7 +42,7 @@ const SCAN_EXT = new Set(['.vue', '.ts', '.tsx', '.js', '.jsx', '.mjs', '.mts'])
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.turbo', '.cache', 'coverage']);
 // 跳过示例 / 测试命名的文件或目录（demo-* / test / __tests__ 等），
 // 避免把仅 demo 用到的图标打进离线包。基于单个 entry 名判断，
-// 避免误伤项目路径里恰好含 "demo-" 的目录（如 demo-application / demo-v3）
+// 避免误伤项目路径里恰好含 "demo-" 的目录（如 demo-application / live-circle）
 const SKIP_NAME_RE = /^(demo|debug|stories|__tests__|test|playground)([-._]|$)/i;
 
 // 匹配 `prefix:name` 图标字面量；prefix 必须以字母开头
@@ -108,8 +116,8 @@ let totalIcons = 0;
 const missing = [];
 
 for (const [prefix, names] of [...found.entries()].sort((a, b) =>
-  a[0].localeCompare(b[0]),
-)) {
+    a[0].localeCompare(b[0]),
+  )) {
   const collection = loadCollection(prefix);
   if (!collection) continue;
   const namesArr = [...names].sort();
@@ -130,18 +138,20 @@ for (const [prefix, names] of [...found.entries()].sort((a, b) =>
 }
 
 const outPath = path.join(appRoot, 'src/assets/icons-builtin.json');
-mkdirSync(path.dirname(outPath), { recursive: true });
+mkdirSync(path.dirname(outPath), {
+  recursive: true
+});
 writeFileSync(outPath, `${JSON.stringify(result)}\n`);
 
 console.log(
   `[gen-builtin-icons] 扫描 ${allFiles.length} 个文件 -> ` +
-    `${result.length} 个集合，共 ${totalIcons} 个图标 -> ` +
-    `${path.relative(monorepoRoot, outPath)}`,
+  `${result.length} 个集合，共 ${totalIcons} 个图标 -> ` +
+  `${path.relative(monorepoRoot, outPath)}`,
 );
 if (missing.length > 0) {
   console.warn(
     `[gen-builtin-icons] 以下图标未在 @iconify/json 中找到（请检查拼写或已下架）：\n  ` +
-      missing.join('\n  '),
+    missing.join('\n  '),
   );
 }
 process.exit(0);
