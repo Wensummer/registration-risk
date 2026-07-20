@@ -1,0 +1,35 @@
+spring:
+  main:
+    # 此配置禁止放入 nacos 优先级不够
+    allow-circular-references: true
+    allow-bean-definition-overriding: true
+  application:
+    name: yg-demo
+
+  profiles:
+    active: dev
+
+  config:
+    import:
+      - optional:nacos:yg-common.yaml?group=DEFAULT_GROUP&namespace=${NACOS_NAMESPACE:f2781fa3-1b4a-4208-92d2-f9f4c1973ff9}
+      - optional:nacos:${spring.application.name}.yaml?group=DEFAULT_GROUP&namespace=${NACOS_NAMESPACE:f2781fa3-1b4a-4208-92d2-f9f4c1973ff9}
+  cloud:
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:10.2.9.208:8848}
+      username: ${NACOS_USERNAME:nacos}
+      password: ${NACOS_PASSWORD:4CEXu$dheq*p}
+      config:
+        enabled: true
+        namespace: ${NACOS_NAMESPACE:f2781fa3-1b4a-4208-92d2-f9f4c1973ff9}
+        group: DEFAULT_GROUP
+        file-extension: yaml
+        refresh-enabled: true
+        max-retry: 3
+        config-retry-time: 2000
+        config-long-poll-timeout: 10000
+
+      discovery:
+        namespace: ${NACOS_NAMESPACE:f2781fa3-1b4a-4208-92d2-f9f4c1973ff9}
+        group: DEFAULT_GROUP
+        enabled: true
+

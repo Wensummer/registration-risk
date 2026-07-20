@@ -51,13 +51,16 @@ async function viteImportMapPlugin(
   let installed = false;
   let installError: Error | null = null;
 
-  const options: pluginOptions = {
-    debug: false,
-    defaultProvider: 'jspm.io',
-    env: ['production', 'browser', 'module'],
-    importmap: [],
-    ...pluginOptions,
-  };
+  const options: pluginOptions = Object.assign(
+    {},
+    {
+      debug: false,
+      defaultProvider: 'jspm.io',
+      env: ['production', 'browser', 'module'],
+      importmap: [],
+    },
+    pluginOptions,
+  );
 
   generator = new Generator({
     ...options,

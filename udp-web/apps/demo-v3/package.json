@@ -1,0 +1,64 @@
+{
+  "name": "@udp/demo-v3",
+  "version": "8.1.0",
+  "homepage": "http://udp.web.wggl.devops.com",
+  "repository": {
+    "type": "git",
+    "url": "http://10.1.160.67/udp_public/udp-foundation.git",
+    "directory": "apps/wggl"
+  },
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "gen:icons": "node scripts/gen-builtin-icons.mjs",
+    "build": "pnpm gen:icons && pnpm vite build --mode production",
+    "build:analyze": "pnpm gen:icons && pnpm vite build --mode analyze",
+    "dev": "pnpm gen:icons && pnpm vite --mode development",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit --skipLibCheck"
+  },
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@amap/amap-jsapi-loader": "^1.0.1",
+    "@element-plus/icons-vue": "catalog:",
+    "@iconify/vue": "catalog:",
+    "@udp-core/shared": "workspace:*",
+    "@udp/access": "workspace:*",
+    "@udp/common-ui": "workspace:*",
+    "@udp/component-ui": "workspace:*",
+    "@udp/constants": "workspace:*",
+    "@udp/hooks": "workspace:*",
+    "@udp/icons": "workspace:*",
+    "@udp/layouts": "workspace:*",
+    "@udp/locales": "workspace:*",
+    "@udp/plugins": "workspace:*",
+    "@udp/preferences": "workspace:*",
+    "@udp/request": "workspace:*",
+    "@udp/stores": "workspace:*",
+    "@udp/styles": "workspace:*",
+    "@udp/types": "workspace:*",
+    "@udp/utils": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "axios": "catalog:",
+    "dayjs": "catalog:",
+    "echarts": "catalog:",
+    "element-plus": "catalog:",
+    "jsencrypt": "catalog:",
+    "leaflet": "^1.9.4",
+    "pinia": "catalog:",
+    "video.js": "^8.23.4",
+    "vue": "catalog:",
+    "vue-router": "catalog:",
+    "vxe-pc-ui": "catalog:"
+  },
+  "devDependencies": {
+    "@iconify/json": "catalog:",
+    "@iconify/utils": "catalog:",
+    "code-inspector-plugin": "catalog:",
+    "unplugin-auto-import": "catalog:",
+    "unplugin-element-plus": "catalog:",
+    "unplugin-vue-components": "catalog:"
+  }
+}

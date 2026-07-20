@@ -1,32 +1,47 @@
-# UDP-Foundation 编程前置规范
+# demo-application
 
-> 基于项目架构分析与Feign接口完善实践，制定本规范以确保代码质量与架构一致性
-## 🎯 核心架构原则
+翼构前端子应用模板，基于 pnpm + turbo 的 monorepo 工程，核心子应用为 `demo-v3`。
 
-### 1. **分层职责明确**
-```
-udp-api    -> 接口定义层：Feign接口、Request/Response对象
-udp-core   -> 业务实现层：Controller、Service、Mapper
-```
+## 环境要求
 
-### 2. **对象流转规范**
-```
-DO对象 -> 贯穿 Mapper、Service 二层
-Request/Response -> 只存在于 API和 controller 层
-DTO层 -> 省略，降低转换负担
-```
+- Node.js >= 20.10.0
+- pnpm >= 9.12.0（推荐使用项目锁定的 `pnpm@10.10.0`）
 
-### 3. **外部接口标准**
-- 对外返回必须转换成 Response 对象
-- Core 必须实现 API 中的 Feign 接口
-- 为未来微服务化做好准备
+## 前端命令
 
-### 4. **统一命名规范**
-```
-实体类: {Module}DO (如: UserDO, RoleDO)
-服务类: {Module}Service / {Module}ServiceImpl
-控制器: {Module}Controller
-映射器: {Module}Mapper
+所有命令均在 [udp-web/](udp-web/) 目录下执行。
+
+```bash
+# 进入前端目录
+cd udp-web
+
+# 安装依赖
+pnpm install
 ```
 
-> 其余参考必读-UDP-Foundation 编程规范.md及代码结构说明.md
+### 启动
+
+```bash
+# 启动 demo-v3 子应用（推荐）
+pnpm dev:demo-v3
+
+# 启动全部应用
+pnpm dev
+```
+
+### 打包
+
+```bash
+# 打包 demo-v3 子应用（推荐）
+pnpm build:demo-v3
+
+# 打包全部应用
+pnpm build
+```
+
+### 预览
+
+```bash
+# 预览打包产物
+pnpm preview
+```

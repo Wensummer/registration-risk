@@ -20,6 +20,7 @@ const DEFAULT_CONFIG = {
   // 需要忽略的包
   ignorePackages: [
     '@udp/backend-mock',
+    '@udp/commitlint-config',
     '@udp/eslint-config',
     '@udp/node-utils',
     '@udp/prettier-config',

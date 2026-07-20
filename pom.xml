@@ -3,20 +3,16 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>com.udp</groupId>
-        <artifactId>udp-framework-parent</artifactId>
-        <version>8.1.3-beta.2</version>
-        <relativePath/>
-    </parent>
-
     <groupId>com.udp</groupId>
-    <artifactId>udp-scaffold</artifactId>
-    <version>8.1.3-beta.2</version>
+    <artifactId>udp-foundation</artifactId>
+    <version>8.1.0</version>
     <packaging>pom</packaging>
 
     <modules>
-        <module>udp-be</module>
+        <module>udp-extension</module>
+	    <module>udp-backend</module>
+        <module>udp-microservices</module>
+        <module>udp-framework-plugin</module>
     </modules>
 
     <properties>

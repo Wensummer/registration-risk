@@ -59,27 +59,6 @@ function formatCircles(circles: CircularDependencyResult[]): void {
 }
 
 /**
- * 过滤并匹配 staged 文件中的循环依赖结果
- */
-async function filterStagedCircularDeps(
-  results: CircularDependencyResult[],
-  allowedExtensions: Set<string>,
-): Promise<CircularDependencyResult[]> {
-  let files = await getStagedFiles();
-  files = files.filter((file) => allowedExtensions.has(extname(file)));
-
-  const circularFiles: CircularDependencyResult[] = [];
-  for (const file of files) {
-    for (const result of results) {
-      if (result.flat().includes(file)) {
-        circularFiles.push(result);
-      }
-    }
-  }
-  return circularFiles;
-}
-
-/**
  * 检查项目中的循环依赖
  * @param options - 检查选项
  * @param options.staged - 是否只检查暂存区文件
@@ -119,13 +98,32 @@ async function checkCircular({
       ignore: [ignorePattern],
     });
 
-    const finalResults = staged
-      ? await filterStagedCircularDeps(results, new Set(finalConfig.allowedExtensions))
-      : results;
+    if (staged) {
+      let files = await getStagedFiles();
+      const allowedExtensions = new Set(finalConfig.allowedExtensions);
 
-    // 更新缓存
-    cache.set(cacheKey, finalResults);
-    verbose && formatCircles(finalResults);
+      // 过滤文件列表
+      files = files.filter((file) => allowedExtensions.has(extname(file)));
+
+      const circularFiles: CircularDependencyResult[] = [];
+
+      for (const file of files) {
+        for (const result of results) {
+          const resultFiles = result.flat();
+          if (resultFiles.includes(file)) {
+            circularFiles.push(result);
+          }
+        }
+      }
+
+      // 更新缓存
+      cache.set(cacheKey, circularFiles);
+      verbose && formatCircles(circularFiles);
+    } else {
+      // 更新缓存
+      cache.set(cacheKey, results);
+      verbose && formatCircles(results);
+    }
 
     // 如果发现循环依赖，只输出警告信息
     if (results.length > 0) {

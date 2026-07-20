@@ -4,7 +4,6 @@ import type { CSSProperties, SetupContext } from 'vue';
 import type { MenuRecordRaw } from '@udp/types';
 
 import { computed, useSlots, watch } from 'vue';
-import { useRoute } from 'vue-router';
 
 import { useRefresh } from '@udp/hooks';
 import { $t, i18n } from '@udp/locales';
@@ -256,42 +255,6 @@ const {
   sidebarVisible,
 } = useMixedMenu();
 
-// 2026年7月1日 fjl modify 指定应用内容区顶满（去除外层默认 padding）
-// 配合 access.ts 给路由 meta 打 hideContentPadding 标记
-const route = useRoute();
-const hideContentPadding = computed(
-  () => route.meta?.hideContentPadding as boolean,
-);
-
-// 2026年7月3日 被外层 iframe 嵌入且当前子应用为 sjcz-v3 时，隐藏顶部头部、标签栏与左侧菜单，
-// 让 ai-agent 的工单缩略图 / 详情弹窗只展示 sjcz-v3 表单本身，不带门户外壳。
-// 仅在 iframe 内生效，门户自身正常使用（window.top === window.self）完全不受影响。
-const EMBEDDED_HIDE_CHROME_APP_CODES = ['sjcz-v3'];
-const isEmbeddedMicroApp = computed(() => {
-  if (typeof window === 'undefined') return false;
-  if (window.top === window.self) return false; // 非嵌入，门户自身正常显示
-  const appCode = route.meta?.appCode as string | undefined;
-  if (appCode && EMBEDDED_HIDE_CHROME_APP_CODES.includes(appCode)) return true;
-  // 路由 meta 尚未注入时，按路径前缀 / 地址栏 hash 同步兜底，避免初次加载闪一下外壳
-  const pathOk =
-    typeof route.path === 'string' &&
-    EMBEDDED_HIDE_CHROME_APP_CODES.some((c) => route.path.startsWith(`/${c}`));
-  if (pathOk) return true;
-  const hash = typeof window !== 'undefined' ? window.location.hash || '' : '';
-  return EMBEDDED_HIDE_CHROME_APP_CODES.some((c) => hash.includes(`/${c}`));
-});
-
-// 复合 preferences 与嵌入态：嵌入 sjcz-v3 时强制隐藏头部/侧栏/标签栏
-const headerHidden = computed(
-  () => preferences.header.hidden || isEmbeddedMicroApp.value,
-);
-const sidebarHidden = computed(
-  () => preferences.sidebar.hidden || isEmbeddedMicroApp.value,
-);
-const tabbarEnabled = computed(
-  () => preferences.tabbar.enable && !isEmbeddedMicroApp.value,
-);
-
 // 侧边多列菜单
 const {
   extraActiveMenu,
@@ -368,16 +331,16 @@ const headerSlots = computed(() => {
     :breadcrumb-enable="preferences.breadcrumb.enable"
     :content-compact="preferences.app.contentCompact"
     :content-compact-width="preferences.app.contentCompactWidth"
-    :content-padding="hideContentPadding ? 0 : preferences.app.contentPadding"
-    :content-padding-bottom="hideContentPadding ? 0 : preferences.app.contentPaddingBottom"
-    :content-padding-left="hideContentPadding ? 0 : preferences.app.contentPaddingLeft"
-    :content-padding-right="hideContentPadding ? 0 : preferences.app.contentPaddingRight"
-    :content-padding-top="hideContentPadding ? 0 : preferences.app.contentPaddingTop"
+    :content-padding="preferences.app.contentPadding"
+    :content-padding-bottom="preferences.app.contentPaddingBottom"
+    :content-padding-left="preferences.app.contentPaddingLeft"
+    :content-padding-right="preferences.app.contentPaddingRight"
+    :content-padding-top="preferences.app.contentPaddingTop"
     :footer-enable="preferences.footer.enable"
     :footer-fixed="preferences.footer.fixed"
     :footer-height="preferences.footer.height"
     :header-height="preferences.header.height"
-    :header-hidden="headerHidden"
+    :header-hidden="preferences.header.hidden"
     :header-mode="preferences.header.mode"
     :header-theme="headerTheme"
     :header-toggle-sidebar-button="preferences.widget.sidebarToggle"
@@ -392,14 +355,14 @@ const headerSlots = computed(() => {
     :sidebar-expand-on-hover="preferences.sidebar.expandOnHover"
     :sidebar-extra-collapse="preferences.sidebar.extraCollapse"
     :sidebar-extra-collapsed-width="preferences.sidebar.extraCollapsedWidth"
-    :sidebar-hidden="sidebarHidden"
+    :sidebar-hidden="preferences.sidebar.hidden"
     :sidebar-background-color="sidebarBackgroundColor"
     :sidebar-background-image="sidebarBackgroundImage"
     :sidebar-mixed-width="preferences.sidebar.mixedWidth"
     :sidebar-theme="sidebarTheme"
     :sidebar-width="preferences.sidebar.width"
     :side-collapse-width="preferences.sidebar.collapseWidth"
-    :tabbar-enable="tabbarEnabled"
+    :tabbar-enable="preferences.tabbar.enable"
     :tabbar-height="preferences.tabbar.height"
     :tabbar-style-type="preferences.tabbar.styleType"
     :z-index="preferences.app.zIndex"

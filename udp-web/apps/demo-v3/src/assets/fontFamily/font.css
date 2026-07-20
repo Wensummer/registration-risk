@@ -1,0 +1,17 @@
+/* 优设雅黑 - 使用系统字体 */
+@font-face {
+  font-family: YouSheBiaoTiHei;
+  src: local("PingFang SC"), local("Microsoft YaHei"), local("微软雅黑"), local("sans-serif");
+}
+
+/* 微软雅黑 - 使用系统字体 */
+@font-face {
+  font-family: Microsoft YaHei;
+  src: local("Microsoft YaHei"), local("微软雅黑"), local("sans-serif");
+}
+
+/* 思源黑体 - 使用系统字体 */
+@font-face {
+  font-family: SourceHanSansCN;
+  src: local("PingFang SC"), local("Microsoft YaHei"), local("微软雅黑"), local("sans-serif");
+}

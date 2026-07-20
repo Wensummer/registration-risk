@@ -1,0 +1,15 @@
+{
+  "dashboard": {
+    "analytics": "分析页",
+    "title": "概览",
+    "workspace": "工作台"
+  },
+  "demoCase": {
+    "title": "使用案例",
+    "sealUsage": "电子签章案例"
+  },
+  "sys": {
+    "dict": "字典管理",
+    "user": "用户管理"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "dashboard": {
+    "analytics": "Analytics",
+    "title": "Dashboard",
+    "workspace": "Workspace"
+  },
+  "demoCase": {
+    "title": "Demo Cases",
+    "sealUsage": "Electronic Seal Case"
+  },
+  "sys": {
+    "dict": "Dict Manage",
+    "user": "User"
+  }
+}

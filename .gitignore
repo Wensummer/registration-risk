@@ -56,6 +56,7 @@ target
 # Gradle
 ######################
 .gradle/
+/build/
 
 ######################
 # Package Files
@@ -125,3 +126,24 @@ Desktop.ini
 # ESLint
 ######################
 .eslintcache
+
+./udp-web/node_modules
+.vscode
+.idea
+.DS_Store
+./udp-web/dist
+./udp-web/dist-ssr
+*.local
+./udp-web/dist*
+*-lock.*
+./udp-web/pnpm-debug
+./udp-web/stats.html
+/lefthook.yml
+/.starFactory/rules/config.json
+/.starFactory/rules/.config.json
+
+######################
+# Claude
+######################
+
+.claude

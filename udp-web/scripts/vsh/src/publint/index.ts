@@ -155,9 +155,8 @@ function printResult(
         // No default
       }
       const ruleUrl = `https://publint.dev/rules#${message.code.toLocaleLowerCase()}`;
-      const dimRuleUrl = colors.dim(' ' + ruleUrl);
       consola.log(
-        `  ${formatMessage(message, pkgJson)}${dimRuleUrl}`,
+        `  ${formatMessage(message, pkgJson)}${colors.dim(` ${ruleUrl}`)}`,
       );
     }
   }
