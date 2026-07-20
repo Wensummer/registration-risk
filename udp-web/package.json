@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=8192 turbo build",
+    "build:admin": "pnpm run build --filter=@udp/admin",
     "build:live-circle": "pnpm run build --filter=@udp/live-circle",
     "changeset": "pnpm exec changeset",
     "check": "pnpm run check:circular && pnpm run check:dep && pnpm run check:type && pnpm check:cspell",
@@ -16,6 +17,7 @@
     "clean": "node ./scripts/clean.mjs",
     "commit": "czg",
     "dev": "turbo-run dev",
+    "dev:admin": "pnpm -F @udp/admin run dev",
     "dev:live-circle": "pnpm -F @udp/live-circle run dev",
     "format": "vsh lint --format",
     "lint": "vsh lint",
