@@ -28,6 +28,7 @@ export const baseUrlMsgCenter = getBaseUrl('/micro-service/msg-center');
 export const baseUrlAI = getBaseUrl('/ai-function');
 export const baseUrlYgSjcz = getBaseUrl('/micro-service/yg-sjcz/');
 export const baseUrlUdpAdmin = getBaseUrl('/micro-service/udp-admin');
+export const baseUrlYgYkzshq = getBaseUrl('/micro-service/yg-ykzshq');
 export const baseUrlLocal = import.meta.env.VITE_GLOB_API_URL;
 
 function createRequestClient(baseURL: string, options?: RequestClientOptions) {
@@ -192,6 +193,10 @@ export const requestClientHome = createRequestClient(baseUrlYgSjcz, {
   timeout: 30_000,
 });
 export const requestClientUdpAdmin = createRequestClient(baseUrlUdpAdmin, {
+  responseReturn: 'data',
+  timeout: 30_000,
+});
+export const requestClientYgYkzshq = createRequestClient(baseUrlYgYkzshq, {
   responseReturn: 'data',
   timeout: 30_000,
 });
