@@ -1,0 +1,54 @@
+{
+  "name": "@udp/registration-risk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "gen:icons": "node scripts/gen-builtin-icons.mjs",
+    "build": "pnpm gen:icons && pnpm vite build --mode production",
+    "dev": "pnpm gen:icons && pnpm vite --mode development",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit --skipLibCheck"
+  },
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "catalog:",
+    "@iconify/vue": "catalog:",
+    "@udp-core/shared": "workspace:*",
+    "@udp/access": "workspace:*",
+    "@udp/common-ui": "workspace:*",
+    "@udp/component-ui": "workspace:*",
+    "@udp/constants": "workspace:*",
+    "@udp/hooks": "workspace:*",
+    "@udp/icons": "workspace:*",
+    "@udp/layouts": "workspace:*",
+    "@udp/locales": "workspace:*",
+    "@udp/plugins": "workspace:*",
+    "@udp/preferences": "workspace:*",
+    "@udp/request": "workspace:*",
+    "@udp/stores": "workspace:*",
+    "@udp/styles": "workspace:*",
+    "@udp/types": "workspace:*",
+    "@udp/utils": "workspace:*",
+    "@vueuse/core": "catalog:",
+    "axios": "catalog:",
+    "dayjs": "catalog:",
+    "echarts": "catalog:",
+    "element-plus": "catalog:",
+    "pinia": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "@iconify/json": "catalog:",
+    "@iconify/utils": "catalog:",
+    "@udp/vite-config": "workspace:*",
+    "code-inspector-plugin": "catalog:",
+    "unplugin-auto-import": "catalog:",
+    "unplugin-vue-components": "catalog:",
+    "vite": "catalog:"
+  }
+}

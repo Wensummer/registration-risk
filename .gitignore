@@ -1,0 +1,7 @@
+node_modules/
+/.turbo/
+/registration-risk-dist/
+/dist.zip
+/auto-imports.d.ts
+/components.d.ts
+*.local
