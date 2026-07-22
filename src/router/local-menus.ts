@@ -34,4 +34,12 @@ export const localMenus: MenuResponse[] = [
     orderBy: 40,
     url: '/rule-labels',
   },
+  {
+    id: 'registration-risk-topics',
+    icon: 'lucide:chart-no-axes-combined',
+    menuName: '专题下钻',
+    menuType: 1,
+    orderBy: 50,
+    url: '/topics',
+  },
 ];
